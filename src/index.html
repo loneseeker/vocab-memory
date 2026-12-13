@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; media-src 'self' https: data: blob:; connect-src 'self' https:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>单词记忆纸</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar" id="sidebar">
+        <header class="sidebar-header">
+          <h1>单词记忆纸</h1>
+          <button id="openSettingsBtn" type="button" class="btn ghost sm" title="设置">设置</button>
+        </header>
+
+        <section class="panel sheets-panel">
+          <div class="list-header row">
+            <h2>记忆纸</h2>
+            <div class="mini-actions">
+              <button id="newNormalBtn" type="button" class="btn ghost sm" title="看词记义">新建普通</button>
+              <button id="newHardBtn" type="button" class="btn ghost sm" title="难记词专用，预览加强调">新建难记</button>
+              <button id="newSpellBtn" type="button" class="btn ghost sm" title="看义写词，拼写留白">新建拼写</button>
+            </div>
+          </div>
+          <div class="sheet-name-row">
+            <label class="sheet-name-field">
+              <span>列表名称</span>
+              <input id="listTitleInput" type="text" autocomplete="off" />
+            </label>
+            <label class="sheet-name-field">
+              <span>打印标题</span>
+              <input id="printTitleInput" type="text" autocomplete="off" />
+            </label>
+          </div>
+          <div class="sheet-dropdown" id="sheetDropdown">
+            <button
+              id="sheetDropdownBtn"
+              type="button"
+              class="sheet-dropdown-btn"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+            >
+              <span id="sheetDropdownLabel" class="sheet-dropdown-label">选择记忆纸</span>
+              <span id="sheetExportedBadge" class="badge exported hidden" title="已导出为 PDF">已导出</span>
+              <span class="sheet-dropdown-caret" aria-hidden="true">▾</span>
+            </button>
+            <div id="sheetDropdownMenu" class="sheet-dropdown-menu hidden" role="listbox" aria-label="记忆纸列表">
+              <ul id="sheetList" class="sheet-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel lookup-panel">
+          <label class="field-label" for="wordInput">添加单词</label>
+          <div class="source-toggles">
+            <label class="toggle compact">
+              <input id="needZhToggle" type="checkbox" checked />
+              <span>英汉</span>
+            </label>
+            <label class="toggle compact">
+              <input id="needEnToggle" type="checkbox" />
+              <span>英英</span>
+            </label>
+          </div>
+          <div class="lookup-row">
+            <input
+              id="wordInput"
+              type="text"
+              placeholder="输入后回车查询"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="lookupBtn" type="button" class="btn primary">查询</button>
+          </div>
+          <p id="lookupStatus" class="status" aria-live="polite"></p>
+
+          <div id="candidateBox" class="candidate-box hidden">
+            <div class="field">
+              <label for="editWord">拼写</label>
+              <input id="editWord" type="text" />
+            </div>
+            <div id="phoneticUsField" class="field">
+              <div class="field-label-row">
+                <label for="editPhoneticUs">美式音标</label>
+                <button id="playUsBtn" type="button" class="btn sm ghost speak-btn" title="朗读美式发音" aria-label="朗读美式发音">
+                  <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                    <path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                  </svg>
+                </button>
+              </div>
+              <input id="editPhoneticUs" type="text" placeholder="/əˈbændən/" />
+            </div>
+            <div id="phoneticUkField" class="field hidden">
+              <div class="field-label-row">
+                <label for="editPhoneticUk">英式音标</label>
+                <button id="playUkBtn" type="button" class="btn sm ghost speak-btn" title="朗读英式发音" aria-label="朗读英式发音">
+                  <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                    <path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                  </svg>
+                </button>
+              </div>
+              <input id="editPhoneticUk" type="text" placeholder="/əˈbændən/" />
+            </div>
+            <div id="enField" class="field">
+              <span class="field-label">英义</span>
+              <div id="enChoices" class="choice-list"></div>
+            </div>
+            <div id="zhField" class="field">
+              <div class="field-label-row">
+                <span class="field-label">汉义</span>
+                <button id="clearZhChoicesBtn" type="button" class="btn sm ghost">取消全选</button>
+              </div>
+              <div id="zhChoices" class="choice-list"></div>
+            </div>
+            <div class="field">
+              <label for="editMeaning">最终释义</label>
+              <textarea id="editMeaning" rows="3" placeholder="勾选后汇总，可手改"></textarea>
+            </div>
+            <div class="actions">
+              <button id="addWordBtn" type="button" class="btn primary">加入列表</button>
+              <button id="cancelCandidateBtn" type="button" class="btn ghost">取消</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel options-panel">
+          <div class="quick-settings-bar">
+            <button
+              id="toggleQuickSettingsBtn"
+              type="button"
+              class="btn ghost sm quick-settings-toggle"
+              aria-expanded="true"
+              aria-controls="quickSettingsBody"
+              title="展开/收起常用设置"
+            >
+              常用设置
+              <span id="quickSettingsCaret" class="quick-settings-caret" aria-hidden="true">▾</span>
+            </button>
+          </div>
+          <div id="quickSettingsBody" class="quick-settings-body">
+            <label class="toggle" id="printMeaningToggleWrap">
+              <input id="printMeaningToggle" type="checkbox" checked />
+              <span id="printMeaningToggleLabel">打印时显示释义</span>
+            </label>
+            <div class="settings-toggles quick-phonetic-toggles">
+              <label class="toggle compact">
+                <input id="quickUseUsToggle" type="checkbox" checked />
+                <span>美式音标</span>
+              </label>
+              <label class="toggle compact">
+                <input id="quickUseUkToggle" type="checkbox" />
+                <span>英式音标</span>
+              </label>
+              <label class="toggle compact">
+                <input id="quickMarkAccentToggle" type="checkbox" checked />
+                <span>标注「英/美」</span>
+              </label>
+              <label class="toggle compact" title="单词与音标各成一列对齐">
+                <input id="quickPhoneticLeftToggle" type="checkbox" checked />
+                <span>音标分列对齐</span>
+              </label>
+            </div>
+            <div class="settings-toggles quick-export-import-toggles">
+              <label class="toggle compact" title="仅影响本次导出 PDF，不改列表顺序">
+                <input id="exportShuffleToggle" type="checkbox" />
+                <span>导出乱序</span>
+              </label>
+              <label class="toggle compact" title="练习页后附加完整释义答案页">
+                <input id="exportAnswerPageToggle" type="checkbox" />
+                <span>附带答案页</span>
+              </label>
+              <label class="toggle compact" title="关闭则按设置默认勾选释义条数自动加入">
+                <input id="importSelectMeaningsToggle" type="checkbox" />
+                <span>导入时逐一选择释义</span>
+              </label>
+            </div>
+          </div>
+          <p class="settings-hint import-hint">导入：每行或每列一个单词（文本/CSV/Word）</p>
+          <div class="actions wrap">
+            <button id="exportPdfBtn" type="button" class="btn primary">导出 PDF</button>
+            <button id="exportCsvBtn" type="button" class="btn ghost">导出 CSV</button>
+            <button id="importFileBtn" type="button" class="btn ghost">导入</button>
+            <button id="importClipboardBtn" type="button" class="btn ghost">导入剪贴板</button>
+            <button id="clearAllBtn" type="button" class="btn danger ghost">清空词条</button>
+          </div>
+          <p id="exportStatus" class="status muted" aria-live="polite"></p>
+          <p id="saveStatus" class="status muted"></p>
+        </section>
+      </aside>
+
+      <dialog id="settingsDialog" class="settings-dialog">
+        <form method="dialog" class="settings-form">
+          <header class="settings-header">
+            <h2>设置</h2>
+            <button id="closeSettingsBtn" type="submit" class="btn ghost sm" value="close" aria-label="关闭">关闭</button>
+          </header>
+          <div class="settings-body">
+            <section class="settings-section">
+              <h3>打印与侧栏</h3>
+              <div class="settings-toggles">
+                <label class="toggle compact" id="settingsPrintMeaningWrap">
+                  <input id="settingsPrintMeaningToggle" type="checkbox" checked />
+                  <span>打印时显示释义</span>
+                </label>
+                <label class="toggle compact" title="关闭后侧栏隐藏常用设置块，仍可在此调整">
+                  <input id="showHomeQuickSettingsToggle" type="checkbox" checked />
+                  <span>侧栏显示常用设置</span>
+                </label>
+              </div>
+              <p class="settings-hint">「打印时显示释义」针对当前记忆纸；拼写纸强制显示释义。</p>
+            </section>
+            <section class="settings-section">
+              <h3>音标显示</h3>
+              <div class="settings-toggles">
+                <label class="toggle compact">
+                  <input id="useUsToggle" type="checkbox" checked />
+                  <span>美式音标</span>
+                </label>
+                <label class="toggle compact">
+                  <input id="useUkToggle" type="checkbox" />
+                  <span>英式音标</span>
+                </label>
+                <label class="toggle compact">
+                  <input id="markAccentToggle" type="checkbox" checked />
+                  <span>标注「英/美」</span>
+                </label>
+                <label class="toggle compact" title="单词与音标各成一列对齐">
+                  <input id="phoneticLeftToggle" type="checkbox" checked />
+                  <span>音标分列对齐</span>
+                </label>
+              </div>
+            </section>
+            <section class="settings-section">
+              <h3>查询</h3>
+              <div class="settings-grid">
+                <label class="settings-field" for="defaultMeaningCountInput">
+                  <span>释义默认勾选前几条</span>
+                  <input
+                    id="defaultMeaningCountInput"
+                    type="number"
+                    min="1"
+                    max="12"
+                    step="1"
+                    value="1"
+                  />
+                </label>
+                <label class="settings-field" for="dictSourceSelect">
+                  <span>词典来源</span>
+                  <select id="dictSourceSelect">
+                    <option value="online" selected>在线接口（默认）</option>
+                    <option value="local">本地词库</option>
+                  </select>
+                </label>
+              </div>
+              <p class="settings-hint">汉义、英义查询结果均按此数量默认勾选（从第一条起）。</p>
+              <div id="localDictFields" class="local-dict-fields hidden">
+                <label class="settings-field" for="localDictPathInput">
+                  <span>本地词库路径</span>
+                  <div class="path-row">
+                    <input
+                      id="localDictPathInput"
+                      type="text"
+                      readonly
+                      placeholder="选择 ECDICT .db / .csv 或 JSON"
+                    />
+                    <button id="chooseLocalDictBtn" type="button" class="btn sm ghost">浏览…</button>
+                  </div>
+                </label>
+                <label class="toggle compact">
+                  <input id="localDictFallbackToggle" type="checkbox" checked />
+                  <span>本地未命中时回退在线</span>
+                </label>
+                <p class="settings-hint">
+                  推荐 ECDICT（skywind3000）的 stardict.db 或 CSV；也支持简易 JSON。完整库体积较大，首次打开 .db
+                  会载入内存。
+                </p>
+              </div>
+            </section>
+            <section class="settings-section">
+              <h3>纸张与版式</h3>
+              <div class="settings-grid">
+                <label class="settings-field span-2" for="paperSizeSelect">
+                  <span>纸张尺寸</span>
+                  <select id="paperSizeSelect">
+                    <option value="A4" selected>A4（210×297 mm）</option>
+                    <option value="A5">A5（148×210 mm）</option>
+                    <option value="B5">B5（176×250 mm）</option>
+                    <option value="Letter">Letter（216×279 mm）</option>
+                    <option value="Custom">自定义</option>
+                  </select>
+                </label>
+                <label class="settings-field" for="columnCountSelect">
+                  <span>每页列数</span>
+                  <select id="columnCountSelect">
+                    <option value="1">1 列</option>
+                    <option value="2" selected>2 列</option>
+                    <option value="3">3 列</option>
+                    <option value="4">4 列</option>
+                  </select>
+                </label>
+                <label class="settings-field" for="wordFontSizeInput">
+                  <span>单词字号（pt）</span>
+                  <input id="wordFontSizeInput" type="number" min="6" max="18" step="0.5" value="9.5" />
+                </label>
+                <label class="settings-field" for="pageMarginXInput">
+                  <span>左右留白（mm）</span>
+                  <input id="pageMarginXInput" type="number" min="2" max="40" step="0.5" value="8" />
+                </label>
+                <label class="settings-field" for="pageMarginYInput">
+                  <span>上下留白（mm）</span>
+                  <input id="pageMarginYInput" type="number" min="2" max="40" step="0.5" value="10" />
+                </label>
+              </div>
+              <div id="customPaperFields" class="custom-paper-fields hidden">
+                <label class="settings-field" for="customPaperWidthInput">
+                  <span>宽度（mm）</span>
+                  <input id="customPaperWidthInput" type="number" min="50" max="600" step="0.1" value="210" />
+                </label>
+                <label class="settings-field" for="customPaperHeightInput">
+                  <span>高度（mm）</span>
+                  <input id="customPaperHeightInput" type="number" min="50" max="600" step="0.1" value="297" />
+                </label>
+              </div>
+              <p class="settings-hint">默认 A4、双列、单词 9.5pt、左右 8mm / 上下 10mm。留白作用于预览与导出 PDF。</p>
+            </section>
+            <section class="settings-section">
+              <h3>CSV 导出</h3>
+              <div class="settings-toggles">
+                <label class="toggle compact">
+                  <input id="exportCsvWordToggle" type="checkbox" checked />
+                  <span>单词</span>
+                </label>
+                <label class="toggle compact">
+                  <input id="exportCsvPhoneticUkToggle" type="checkbox" checked />
+                  <span>英音</span>
+                </label>
+                <label class="toggle compact">
+                  <input id="exportCsvPhoneticUsToggle" type="checkbox" checked />
+                  <span>美音</span>
+                </label>
+                <label class="toggle compact">
+                  <input id="exportCsvMeaningToggle" type="checkbox" checked />
+                  <span>释义</span>
+                </label>
+              </div>
+              <label class="toggle compact" style="margin-top: 6px">
+                <input id="exportCsvConfirmDialogToggle" type="checkbox" />
+                <span>导出时弹出确认列设置</span>
+              </label>
+              <p class="settings-hint">默认四列全开（word → 英音 → 美音 → meaning）。关闭弹窗时直接按此处勾选导出。</p>
+            </section>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="csvExportDialog" class="settings-dialog">
+        <form method="dialog" class="settings-form" id="csvExportForm">
+          <header class="settings-header">
+            <h2>导出 CSV</h2>
+            <button type="submit" class="btn ghost sm" value="cancel" aria-label="取消">取消</button>
+          </header>
+          <div class="settings-body">
+            <section class="settings-section">
+              <h3>本次导出列</h3>
+              <div class="settings-toggles">
+                <label class="toggle compact">
+                  <input id="csvDlgWord" type="checkbox" checked />
+                  <span>单词</span>
+                </label>
+                <label class="toggle compact">
+                  <input id="csvDlgPhoneticUk" type="checkbox" checked />
+                  <span>英音</span>
+                </label>
+                <label class="toggle compact">
+                  <input id="csvDlgPhoneticUs" type="checkbox" checked />
+                  <span>美音</span>
+                </label>
+                <label class="toggle compact">
+                  <input id="csvDlgMeaning" type="checkbox" checked />
+                  <span>释义</span>
+                </label>
+              </div>
+              <p class="settings-hint">默认与设置一致，可临时调整；仅影响本次导出。</p>
+            </section>
+            <div class="actions wrap">
+              <button type="submit" class="btn primary" value="confirm" id="csvExportConfirmBtn">导出</button>
+              <button type="submit" class="btn ghost" value="cancel">取消</button>
+            </div>
+          </div>
+        </form>
+      </dialog>
+
+      <main class="preview-wrap">
+        <div class="preview-toolbar no-print">
+          <strong>预览</strong>
+          <div id="pageNav" class="page-nav hidden">
+            <button id="pagePrevBtn" type="button" class="btn sm ghost">上一页</button>
+            <span id="pageNavLabel">1 / 1</span>
+            <button id="pageNextBtn" type="button" class="btn sm ghost">下一页</button>
+          </div>
+          <p id="lookupFailBanner" class="lookup-fail-banner hidden" role="status"></p>
+        </div>
+        <div id="sheet" class="sheet-stack" aria-label="记忆纸预览"></div>
+      </main>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

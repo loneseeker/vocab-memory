@@ -1,0 +1,17 @@
+{
+  "abandon": {
+    "phonetic": "/əˈbændən/",
+    "meaningsZh": ["v. 放弃；遗弃"],
+    "meaningsEn": ["to leave a place, thing, or person forever"]
+  },
+  "benevolent": {
+    "phonetic": "/bəˈnevələnt/",
+    "meaningsZh": ["adj. 仁慈的；善意的"],
+    "meaningsEn": ["kind and helpful"]
+  },
+  "ephemeral": {
+    "phonetic": "/ɪˈfemərəl/",
+    "meaningsZh": ["adj. 短暂的；朝生暮死的"],
+    "meaningsEn": ["lasting for a very short time"]
+  }
+}
