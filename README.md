@@ -32,11 +32,10 @@ npm run dist          # 便携目录 + NSIS
 npm run dist:portable # 仅便携目录
 ```
 
-## 配置仓库地址（上传 GitHub 后）
+## 仓库
 
-1. 创建仓库（可先 **Private**），推送代码。  
-2. 编辑 `package.json`：把 `repository.url` / `homepage` / `bugs.url` 里的 `OWNER` 换成你的 GitHub 用户名或组织名。  
-3. 应用内「帮助 → 检查更新 / 项目主页」会自动使用该地址。
+- 源码：https://github.com/loneseeker/vocab-memory  
+- 应用内「帮助 → 检查更新 / 项目主页」读取 `package.json` 的 `repository.url`。
 
 ## 本地词库
 

@@ -19,10 +19,6 @@ npm run dist
 
 新增或升级 `dependencies` 后请跑一次 `npm run dist:portable`，确认 asar 内含 `sql.js` / `jszip` 等生产依赖。
 
-## 上传 GitHub 后
-
-把 `package.json` 中 `repository` / `homepage` / `bugs` 的 `OWNER` 换成真实用户名，应用内「检查更新」「项目主页」才会指向你的仓库。
-
 ## 范围
 
 本项目专注 **可打印的单词记忆纸**（查词 → 排版 → 预览 → PDF），不是 Anki / 打字练习替代品。新功能请尽量贴合「纸面复习」场景。

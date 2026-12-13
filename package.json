@@ -5,13 +5,13 @@
   "main": "src/main.js",
   "author": "PZH",
   "license": "MIT",
-  "homepage": "https://github.com/OWNER/vocab-memory#readme",
+  "homepage": "https://github.com/loneseeker/vocab-memory#readme",
   "bugs": {
-    "url": "https://github.com/OWNER/vocab-memory/issues"
+    "url": "https://github.com/loneseeker/vocab-memory/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/vocab-memory.git"
+    "url": "https://github.com/loneseeker/vocab-memory.git"
   },
   "scripts": {
     "start": "electron .",

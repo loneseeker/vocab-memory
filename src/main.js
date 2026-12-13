@@ -399,8 +399,8 @@ function buildAppMenu() {
               title: '检查更新',
               message: `当前版本 ${APP_VERSION}`,
               detail: [
-                '尚未配置 GitHub 仓库地址，因此无法打开 Releases。',
-                '上传仓库后，请把 package.json 里的 repository.url 改成真实地址（替换 OWNER）。',
+                '尚未配置可用的 GitHub Releases 地址。',
+                '请确认 package.json 的 repository.url 指向你的仓库。',
                 '',
                 '本地词库资源可参考 ECDICT：https://github.com/skywind3000/ECDICT',
               ].join('\n'),
@@ -423,7 +423,7 @@ function buildAppMenu() {
                 type: 'info',
                 title: '项目主页',
                 message: '尚未配置仓库地址',
-                detail: '请在 package.json 的 repository.url 中填写你的 GitHub 仓库（替换 OWNER）。',
+                detail: '请在 package.json 的 repository.url 中填写你的 GitHub 仓库地址。',
                 buttons: ['确定'],
               });
             }
