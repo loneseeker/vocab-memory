@@ -1248,8 +1248,9 @@
   }
 
   /**
-   * 音标分列：同视觉列内，有音标的词以「该列最长单词」为词列宽，音标对齐在其后；
-   * 无音标词条不参与对齐，避免长词组被固定词宽省略。
+   * 音标分列：同视觉列内，有音标词条统一词列宽 + 音标列宽，
+   * 使音标起点与释义/练习横线起点分别对齐。
+   * 无音标词条不参与，避免长词组被固定词宽省略。
    */
   function alignPhoneticWordColumns(root) {
     const scope = root || els.sheet;
@@ -1257,8 +1258,27 @@
     const phoneticLeft = document.body.classList.contains('phonetic-left');
     scope.querySelectorAll('.entry').forEach((entry) => {
       entry.style.removeProperty('--word-col-w');
+      entry.style.removeProperty('--phonetic-col-w');
     });
     if (!phoneticLeft) return;
+
+    function measureNaturalWidth(el, fallback = 0) {
+      if (!el) return fallback;
+      if (el.classList.contains('blank') || el.classList.contains('is-empty')) {
+        return Math.ceil(el.getBoundingClientRect().width) || fallback;
+      }
+      const prevWidth = el.style.width;
+      const prevMax = el.style.maxWidth;
+      const prevWhite = el.style.whiteSpace;
+      el.style.width = 'max-content';
+      el.style.maxWidth = 'none';
+      el.style.whiteSpace = 'nowrap';
+      const w = Math.ceil(el.scrollWidth);
+      el.style.width = prevWidth;
+      el.style.maxWidth = prevMax;
+      el.style.whiteSpace = prevWhite;
+      return w;
+    }
 
     scope.querySelectorAll('.sheet-page').forEach((page) => {
       const entries = [...page.querySelectorAll('.entry.has-phonetic')];
@@ -1273,26 +1293,21 @@
       }
 
       for (const group of groups.values()) {
-        let maxW = 0;
+        let maxWord = 0;
+        let maxPhonetic = 0;
         for (const entry of group) {
-          const word = entry.querySelector('.entry-word');
-          if (!word) continue;
-          if (word.classList.contains('blank')) {
-            maxW = Math.max(maxW, Math.ceil(word.getBoundingClientRect().width) || 72);
-            continue;
-          }
-          const prevWidth = word.style.width;
-          const prevMax = word.style.maxWidth;
-          word.style.width = 'max-content';
-          word.style.maxWidth = 'none';
-          maxW = Math.max(maxW, Math.ceil(word.scrollWidth));
-          word.style.width = prevWidth;
-          word.style.maxWidth = prevMax;
+          maxWord = Math.max(maxWord, measureNaturalWidth(entry.querySelector('.entry-word'), 72));
+          maxPhonetic = Math.max(
+            maxPhonetic,
+            measureNaturalWidth(entry.querySelector('.entry-phonetic'), 24)
+          );
         }
-        if (maxW < 1) continue;
-        const value = `${maxW}px`;
+        if (maxWord < 1) continue;
+        const wordValue = `${maxWord}px`;
+        const phoneticValue = `${Math.max(maxPhonetic, 1)}px`;
         for (const entry of group) {
-          entry.style.setProperty('--word-col-w', value);
+          entry.style.setProperty('--word-col-w', wordValue);
+          entry.style.setProperty('--phonetic-col-w', phoneticValue);
         }
       }
     });

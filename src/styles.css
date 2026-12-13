@@ -942,7 +942,7 @@ body[data-cols="4"] {
   --sheet-col-gap: 3.5mm;
 }
 
-/* 分列对齐时词列宽由 JS 按同列最长「有音标」单词写入 --word-col-w */
+/* 分列对齐：JS 写入 --word-col-w / --phonetic-col-w，使音标与释义横线同列起点对齐 */
 
 .entry {
   break-inside: avoid;
@@ -967,10 +967,10 @@ body[data-cols="4"] {
   min-height: 5mm;
 }
 
-/* 音标分列：有音标 → 词列=同列最长词宽，音标跟在其后；无音标 → 不占音标列，避免长词省略 */
+/* 音标分列：词列 + 音标列定宽 → 释义/横线起点对齐；无音标不占音标列 */
 body.phonetic-left .entry.has-phonetic .entry-row,
 body.phonetic-left.print-mode .entry.has-phonetic .entry-row {
-  grid-template-columns: var(--word-col-w, max-content) max-content minmax(0, 1fr) auto;
+  grid-template-columns: var(--word-col-w, max-content) var(--phonetic-col-w, max-content) minmax(0, 1fr) auto;
 }
 
 body.phonetic-left .entry.no-phonetic .entry-row,
@@ -1086,9 +1086,12 @@ body.phonetic-left .entry.no-phonetic .entry-word:not(.blank) {
 
 body.phonetic-left .entry.has-phonetic .entry-phonetic {
   width: auto;
+  max-width: 100%;
   justify-self: start;
   text-align: left;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
 }
 
 body.phonetic-left .entry.no-phonetic .entry-phonetic,
@@ -1170,7 +1173,7 @@ body.print-mode .entry-row {
   grid-template-columns: minmax(12mm, max-content) minmax(12mm, max-content) minmax(0, 1fr) auto;
 }
 
-/* print-mode 分列对齐沿用 .has-phonetic / .no-phonetic + --word-col-w */
+/* print-mode 分列对齐沿用 .has-phonetic / .no-phonetic + --word-col-w / --phonetic-col-w */
 
 body.print-mode #app {
   display: block;
@@ -1232,7 +1235,7 @@ body.print-mode .sheet-stack > .sheet-page:last-child {
   }
 
   body.phonetic-left .entry.has-phonetic .entry-row {
-    grid-template-columns: var(--word-col-w, max-content) max-content minmax(0, 1fr) auto;
+    grid-template-columns: var(--word-col-w, max-content) var(--phonetic-col-w, max-content) minmax(0, 1fr) auto;
   }
 
   body.phonetic-left .entry.no-phonetic .entry-row {
@@ -1246,7 +1249,7 @@ body.print-mode .sheet-stack > .sheet-page:last-child {
 
   body.phonetic-left .sheet.spell .entry.has-phonetic .entry-row,
   body.phonetic-left .sheet-page.spell .entry.has-phonetic .entry-row {
-    grid-template-columns: var(--word-col-w, max-content) max-content minmax(0, 1fr) auto;
+    grid-template-columns: var(--word-col-w, max-content) var(--phonetic-col-w, max-content) minmax(0, 1fr) auto;
   }
 
   body.phonetic-left .sheet.spell .entry.no-phonetic .entry-row,
