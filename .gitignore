@@ -6,7 +6,11 @@ release/
 *.log
 .DS_Store
 data/words.json
+data/fonts/
+data/backups/
+*.vocab-backup.json
 data/*.bak
+data/words-*.tmp
 data/*.corrupt-*
 *.lnk
 *.db

@@ -1,6 +1,8 @@
 const { app, BrowserWindow, ipcMain, dialog, Menu, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const { randomUUID } = require('node:crypto');
+const { pathToFileURL } = require('url');
 const { lookupLocal, clearLocalDictCache } = require('./local-dict');
 const { extractWordsFromText, extractTextFromDocxBuffer } = require('./word-list-parse');
 
@@ -38,10 +40,14 @@ const HELP_TEXT = [
   '单词记忆纸 — 把查词结果排成可打印的记忆纸（1/3/5 天勾选）。',
   '',
   '基本流程：新建记忆纸 → 查询单词并勾选释义 → 预览排版 → 导出 PDF。',
+  '首次启动会显示欢迎引导；之后可随时打开本说明。空记忆纸上也可「一键导入示例词」。',
   '',
-  '词典：默认使用在线接口（有道 / Free Dictionary）。可在「设置」改为本地 ECDICT（.db/.csv）或 JSON。',
+  '词典：默认在线「自动」（有道 + Free Dictionary），可只选其一或添加自定义 URL；也可改本地 ECDICT（.db/.csv）/ JSON。',
   'CSV：导入只需单词列（可有表头 word）；音标与释义按当前词典设置自动查询。导出仍为 word,phoneticUs,phoneticUk,meaning。',
-  '导出：可勾选「乱序」与「答案页」（练习页后附带完整释义）。',
+  '导出选项：乱序、答案页、主稿单词留白，也可附加指定数量的空白单词页。',
+  '导出预设：期末突击、每日背诵、拼写版。每份词数大于 0 时按份导出，可另外设置每份列数。',
+  '难词：预览点「难」标记；在难记纸上点「收集难词」追加未收录的难词（保留原标记）。',
+  '撤销：侧栏「撤销」或 Ctrl+Z（清空 / 删词 / 删纸 / 导入 / 合并 / 固定排序后可用；输入框内仍是文字编辑撤销）。',
   '',
   '数据默认保存在程序旁 data/words.json（便携）；安装到 Program Files 时写入用户目录。',
 ].join('\n');
@@ -54,7 +60,40 @@ function APP_ROOT() {
 }
 const DATA_DIR = () => path.join(APP_ROOT(), 'data');
 const DATA_FILE = () => path.join(DATA_DIR(), 'words.json');
+const FONTS_DIR = () => path.join(DATA_DIR(), 'fonts');
 const LEGACY_DATA_FILE = () => path.join(app.getPath('userData'), 'words.json');
+const FONT_EXTS = new Set(['.ttf', '.otf', '.woff', '.woff2']);
+
+function ensureFontsDir() {
+  const dir = FONTS_DIR();
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
+function fontFormatFromExt(ext) {
+  const e = String(ext || '').toLowerCase();
+  if (e === '.woff2') return 'woff2';
+  if (e === '.woff') return 'woff';
+  if (e === '.otf') return 'opentype';
+  return 'truetype';
+}
+
+function sanitizeFontFamilyName(name) {
+  const cleaned = String(name || '')
+    .replace(/\.[^.]+$/, '')
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return cleaned || 'Custom Font';
+}
+
+function resolveFontFile(fileName) {
+  const safe = path.basename(String(fileName || ''));
+  if (!safe || safe !== String(fileName || '') || safe.includes('..')) return null;
+  const full = path.join(ensureFontsDir(), safe);
+  if (!fs.existsSync(full)) return null;
+  return full;
+}
 
 function canWriteDir(dir) {
   const probe = path.join(dir, `.write-probe-${process.pid}`);
@@ -87,20 +126,41 @@ function defaultSettings() {
     customPaperWidthMm: 210,
     customPaperHeightMm: 297,
     wordFontSizePt: 9.5,
+    titleFontSizePt: 14,
+    legendFontSizePt: 8,
+    legendText: '□ 第1天 / □ 第3天 / □ 第5天',
+    checkBoxSizeMm: 3,
+    checkBoxGapMm: 1.2,
+    lastExportDir: '',
+    sheetSort: 'manual',
+    wordSort: 'manual',
+    importMode: 'append',
     pageMarginXMm: 8,
     pageMarginYMm: 10,
     dictSource: 'online',
+    onlineProvider: 'auto',
+    customOnlineApis: [],
     localDictPath: '',
-    localDictFallbackOnline: true,
+    localDictFallbackOnline: false,
+    titleFontFamily: 'simsun',
+    wordFontFamily: 'times',
+    meaningFontFamily: 'sheet',
+    customFonts: [],
     exportShuffle: false,
     exportAnswerPage: false,
+    exportBlankWords: false,
+    exportBlankPracticePages: 0,
+    exportChunkSize: 0,
+    exportChunkColumns: 2,
     importSelectMeanings: false,
     exportCsvWord: true,
     exportCsvPhoneticUk: true,
     exportCsvPhoneticUs: true,
     exportCsvMeaning: true,
     exportCsvConfirmDialog: false,
-    showHomeQuickSettings: true,
+    exportAskPathEveryTime: true,
+    showHomeQuickSettings: false,
+    onboardingDone: false,
   };
 }
 
@@ -139,7 +199,7 @@ function showHelpDialog() {
   });
 }
 
-/** Electron printToPDF 可用命名尺寸；其余用微米自定义 */
+/** Electron printToPDF 的自定义尺寸以英寸为单位。 */
 function resolvePdfPageSize(opts = {}) {
   const named = String(opts.paperSize || 'A4').trim();
   const known = new Set(['A3', 'A4', 'A5', 'Legal', 'Letter', 'Tabloid']);
@@ -149,8 +209,8 @@ function resolvePdfPageSize(opts = {}) {
   const hMm = Number(opts.pageHeightMm);
   if (Number.isFinite(wMm) && Number.isFinite(hMm) && wMm > 0 && hMm > 0) {
     return {
-      width: Math.round(wMm * 1000),
-      height: Math.round(hMm * 1000),
+      width: wMm / 25.4,
+      height: hMm / 25.4,
     };
   }
   return 'A4';
@@ -169,13 +229,14 @@ function emptyStore() {
 }
 
 function migrateStore(raw) {
-  if (!raw || typeof raw !== 'object') return emptyStore();
+  if (!raw || typeof raw !== 'object') throw new Error('词表格式无效');
 
   // 新格式
   if (Array.isArray(raw.sheets)) {
     return {
       sheets: raw.sheets,
       activeSheetId: raw.activeSheetId || (raw.sheets[0] && raw.sheets[0].id) || null,
+      pendingImports: Array.isArray(raw.pendingImports) ? raw.pendingImports : [],
       settings: { ...defaultSettings(), ...(raw.settings || {}) },
       updatedAt: raw.updatedAt || null,
     };
@@ -202,7 +263,7 @@ function migrateStore(raw) {
     };
   }
 
-  return emptyStore();
+  throw new Error('词表格式无效');
 }
 
 function ensureDataFile() {
@@ -212,15 +273,11 @@ function ensureDataFile() {
   if (!fs.existsSync(file)) {
     const legacy = LEGACY_DATA_FILE();
     const seed = bundledSeedFile();
-    try {
-      if (seed) {
-        fs.copyFileSync(seed, file);
-      } else if (fs.existsSync(legacy) && path.resolve(legacy) !== path.resolve(file)) {
-        fs.copyFileSync(legacy, file);
-      } else {
-        fs.writeFileSync(file, JSON.stringify(emptyStore(), null, 2), 'utf8');
-      }
-    } catch {
+    if (app.isPackaged && fs.existsSync(legacy) && path.resolve(legacy) !== path.resolve(file)) {
+      fs.copyFileSync(legacy, file);
+    } else if (seed) {
+      fs.copyFileSync(seed, file);
+    } else {
       fs.writeFileSync(file, JSON.stringify(emptyStore(), null, 2), 'utf8');
     }
   }
@@ -228,8 +285,9 @@ function ensureDataFile() {
 }
 
 function readStore() {
-  const file = ensureDataFile();
+  const file = DATA_FILE();
   try {
+    ensureDataFile();
     const raw = fs.readFileSync(file, 'utf8');
     return { ok: true, store: migrateStore(JSON.parse(raw)), path: file };
   } catch (err) {
@@ -255,11 +313,116 @@ function writeStore(store) {
   const payload = {
     sheets: Array.isArray(store.sheets) ? store.sheets : [],
     activeSheetId: store.activeSheetId || null,
+    pendingImports: Array.isArray(store.pendingImports) ? store.pendingImports : [],
     settings: { ...defaultSettings(), ...(store.settings || {}) },
     updatedAt: new Date().toISOString(),
   };
-  fs.writeFileSync(file, JSON.stringify(payload, null, 2), 'utf8');
+  writeAtomicJson(file, payload);
   return payload;
+}
+
+function writeAtomicJson(file, payload) {
+  const temporaryFile = path.join(path.dirname(file), `words-${randomUUID()}.tmp`);
+  try {
+    fs.writeFileSync(temporaryFile, JSON.stringify(payload, null, 2), { encoding: 'utf8', flush: true });
+    fs.renameSync(temporaryFile, file);
+  } finally {
+    fs.rmSync(temporaryFile, { force: true });
+  }
+}
+
+const BACKUP_FORMAT = 'vocab-memory-backup';
+const MAX_BACKUP_BYTES = 128 * 1024 * 1024;
+const BACKUP_FILTERS = [{ name: '单词记忆纸备份', extensions: ['json'] }];
+
+function describeBackup(store) {
+  return {
+    sheets: store.sheets.length,
+    words: store.sheets.reduce((count, sheet) => count + sheet.words.length, 0),
+  };
+}
+
+function buildBackup(store) {
+  const fonts = {};
+  let fontBytes = 0;
+  for (const { fileName } of store.settings.customFonts || []) {
+    const file = resolveFontFile(fileName);
+    if (!file || !FONT_EXTS.has(path.extname(file).toLowerCase())) {
+      throw new Error(`找不到已导入的字体：${fileName}`);
+    }
+    fontBytes += fs.statSync(file).size;
+    if (fontBytes * 4 / 3 >= MAX_BACKUP_BYTES) throw new Error('自定义字体超过备份大小上限');
+    fonts[fileName] = fs.readFileSync(file).toString('base64');
+  }
+  const backup = { format: BACKUP_FORMAT, version: 1, createdAt: new Date().toISOString(), store, fonts };
+  if (Buffer.byteLength(JSON.stringify(backup)) > MAX_BACKUP_BYTES) throw new Error('备份超过 128 MB');
+  return backup;
+}
+
+function readBackup(file) {
+  if (fs.statSync(file).size > MAX_BACKUP_BYTES) throw new Error('备份超过 128 MB');
+  const data = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+  if (data?.format !== BACKUP_FORMAT || data.version !== 1 || !Array.isArray(data.store?.sheets)) {
+    throw new Error('请选择本应用生成的整库备份文件');
+  }
+  const { store } = data;
+  const validList = (entries, validate) =>
+    Array.isArray(entries) && entries.every((entry) =>
+      entry && typeof entry.id === 'string' && entry.id && validate(entry)) &&
+    new Set(entries.map((entry) => entry.id)).size === entries.length;
+  if (!validList(store.sheets, (sheet) =>
+    Array.isArray(sheet.words) && sheet.words.every((word) => word && typeof word.word === 'string')) ||
+    !store.settings || typeof store.settings !== 'object' || Array.isArray(store.settings)) {
+    throw new Error('备份中的记忆纸或设置格式有误');
+  }
+  const metadata = store.settings.customFonts ?? [];
+  if (!validList(metadata, (item) => typeof item.fileName === 'string' &&
+    FONT_EXTS.has(path.extname(item.fileName).toLowerCase()))) {
+    throw new Error('备份中的字体信息有误');
+  }
+  const fonts = metadata.map((item) => {
+    const encoded = Object.hasOwn(data.fonts || {}, item.fileName) && data.fonts[item.fileName];
+    const bytes = typeof encoded === 'string' ? Buffer.from(encoded, 'base64') : Buffer.alloc(0);
+    if (!bytes.length || bytes.toString('base64') !== encoded) throw new Error(`备份缺少有效的字体：${item.fileName}`);
+    return { item, bytes };
+  });
+  return { store, fonts };
+}
+
+function restoreBackup(backup) {
+  const current = readStore();
+  let recoveryPath = current.backupPath;
+  if (current.ok) {
+    const directory = path.join(DATA_DIR(), 'backups');
+    fs.mkdirSync(directory, { recursive: true });
+    recoveryPath = path.join(directory, `恢复前-${formatStamp()}-${randomUUID().slice(0, 8)}.vocab-backup.json`);
+    writeAtomicJson(recoveryPath, buildBackup(current.store));
+  }
+  if (!recoveryPath) throw new Error('无法备份当前数据，恢复已停止');
+
+  const created = [];
+  try {
+    const customFonts = backup.fonts.map(({ item, bytes }) => {
+      const fileName = `restored-${randomUUID()}${path.extname(item.fileName).toLowerCase()}`;
+      const dest = path.join(ensureFontsDir(), fileName);
+      created.push(dest);
+      fs.writeFileSync(dest, bytes, { flag: 'wx' });
+      return { ...item, fileName };
+    });
+    const store = migrateStore({
+      ...backup.store,
+      settings: { ...backup.store.settings, customFonts },
+    });
+    if (!store.sheets.some((sheet) => sheet.id === store.activeSheetId)) {
+      store.activeSheetId = store.sheets[0]?.id || null;
+    }
+    const restored = writeStore(store);
+    clearLocalDictCache();
+    return { ok: true, store: restored, recoveryPath };
+  } catch (err) {
+    for (const file of created) fs.rmSync(file, { force: true });
+    throw err;
+  }
 }
 
 function createWindow() {
@@ -278,6 +441,32 @@ function createWindow() {
     },
   });
 
+  let closing = false;
+  win.on('close', (event) => {
+    event.preventDefault();
+    if (closing) return;
+    closing = true;
+    win.webContents.executeJavaScript('window.__flushStore ? window.__flushStore() : true')
+      .catch(() => false)
+      .then((saved) => {
+        if (win.isDestroyed()) return;
+        if (!saved) {
+          const choice = dialog.showMessageBoxSync(win, {
+            type: 'warning',
+            message: '未能保存最近的修改',
+            detail: '关闭窗口会丢失这次未保存的修改。',
+            buttons: ['返回应用', '关闭窗口'],
+            defaultId: 0,
+            cancelId: 0,
+          });
+          if (choice === 0) {
+            closing = false;
+            return;
+          }
+        }
+        win.destroy();
+      });
+  });
   win.loadFile(path.join(__dirname, 'index.html'));
   return win;
 }
@@ -324,8 +513,11 @@ function buildAppMenu() {
     {
       label: '编辑',
       submenu: [
-        { role: 'undo', label: '撤销' },
-        { role: 'redo', label: '重做' },
+        {
+          label: '撤销',
+          accelerator: 'CmdOrCtrl+Z',
+          click: () => sendMenuAction('app-undo'),
+        },
         { type: 'separator' },
         { role: 'cut', label: '剪切' },
         { role: 'copy', label: '复制' },
@@ -439,12 +631,13 @@ function buildAppMenu() {
               detail: [
                 '词表与设置保存在本机（data/words.json），不会上传到本应用服务器（本应用无后端）。',
                 '',
-                '在线查词时，输入的单词会发送到第三方公开接口：',
+                '在线查词时，输入的单词会发送到第三方公开接口（设置里可选自动或指定）：',
                 '· Free Dictionary API（dictionaryapi.dev）— 英英释义/音标',
                 '· 有道词典公开接口（dict.youdao.com）— 汉义/音标/发音',
+                '· 自定义接口 — 请求会发送到你配置的服务',
                 '',
                 '本地词库模式下，查词不访问网络（若开启「本地未命中回退在线」则例外）。',
-                '发音试听可能仍请求有道语音链接。',
+                '发音试听在「有道 / 自动」模式下可能请求有道语音链接。',
                 '',
                 '请勿将含隐私的自定义词表提交到公开仓库。',
               ].join('\n'),
@@ -465,7 +658,6 @@ function buildAppMenu() {
 }
 
 app.whenReady().then(() => {
-  ensureDataFile();
   Menu.setApplicationMenu(buildAppMenu());
   createWindow();
   app.on('activate', () => {
@@ -479,6 +671,64 @@ app.on('window-all-closed', () => {
 
 ipcMain.handle('load-data', async () => readStore());
 
+ipcMain.handle('backup-data', async (event) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+  try {
+    const chosen = await dialog.showSaveDialog(win || undefined, {
+      title: '备份全部数据',
+      defaultPath: `单词记忆纸-${formatStamp()}.vocab-backup.json`,
+      filters: BACKUP_FILTERS,
+    });
+    if (chosen.canceled || !chosen.filePath) return { canceled: true };
+    if (path.resolve(chosen.filePath).toLowerCase() === path.resolve(DATA_FILE()).toLowerCase()) {
+      throw new Error('请选择其他位置保存备份');
+    }
+    const current = readStore();
+    if (!current.ok) throw new Error(current.error);
+    writeAtomicJson(chosen.filePath, buildBackup(current.store));
+    return { ok: true, path: chosen.filePath };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+});
+
+ipcMain.handle('restore-backup', async (event) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+  try {
+    const chosen = await dialog.showOpenDialog(win || undefined, {
+      title: '选择整库备份',
+      properties: ['openFile'],
+      filters: BACKUP_FILTERS,
+    });
+    if (chosen.canceled || !chosen.filePaths[0]) return { canceled: true };
+    const backup = readBackup(chosen.filePaths[0]);
+    const counts = describeBackup(backup.store);
+    const choice = dialog.showMessageBoxSync(win || undefined, {
+      type: 'warning',
+      title: '从备份恢复',
+      message: `恢复 ${counts.sheets} 张记忆纸、${counts.words} 条词？`,
+      detail: `备份含 ${backup.fonts.length} 个自定义字体和应用设置。恢复会替换当前数据，并先保存一份恢复前的备份。`,
+      buttons: ['取消', '恢复'],
+      defaultId: 0,
+      cancelId: 0,
+    });
+    if (choice !== 1) return { canceled: true };
+    return restoreBackup(backup);
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+});
+
+ipcMain.handle('open-data-folder', async () => {
+  try {
+    fs.mkdirSync(DATA_DIR(), { recursive: true });
+    const error = await shell.openPath(DATA_DIR());
+    return error ? { ok: false, error } : { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+});
+
 ipcMain.handle('reset-data', async () => {
   const payload = writeStore(emptyStore());
   return { ok: true, path: DATA_FILE(), store: payload, updatedAt: payload.updatedAt };
@@ -489,6 +739,82 @@ ipcMain.handle('save-data', async (_event, data) => {
   return { ok: true, path: DATA_FILE(), updatedAt: payload.updatedAt };
 });
 
+function resolveExportDir(opts = {}) {
+  const storeForPath = readStore();
+  return String(
+    opts.lastExportDir ||
+      (((storeForPath.store || {}).settings || {}).lastExportDir) ||
+      ''
+  ).trim();
+}
+
+function resolveExportFilePath(win, opts, { title, defaultName, filters }) {
+  const askEveryTime = opts.exportAskPathEveryTime !== false;
+  const lastDir = resolveExportDir(opts);
+  const defaultPath = lastDir ? path.join(lastDir, defaultName) : defaultName;
+
+  if (!askEveryTime) {
+    if (!lastDir) {
+      return Promise.resolve({
+        ok: false,
+        error: '未设置默认导出目录：请在设置 → 导出中指定，或开启「每次导出选择地址」',
+      });
+    }
+    try {
+      if (!fs.existsSync(lastDir)) fs.mkdirSync(lastDir, { recursive: true });
+    } catch (err) {
+      return Promise.resolve({
+        ok: false,
+        error: `无法创建导出目录：${err && err.message ? err.message : err}`,
+      });
+    }
+    return Promise.resolve({ ok: true, filePath: path.join(lastDir, defaultName), exclusive: true });
+  }
+
+  return dialog
+    .showSaveDialog(win || undefined, {
+      title,
+      defaultPath,
+      filters,
+    })
+    .then(({ canceled, filePath }) => {
+      if (canceled || !filePath) return { ok: false, canceled: true };
+      return { ok: true, filePath };
+    });
+}
+
+function writeExportFile(target, contents) {
+  if (!target.exclusive) {
+    fs.writeFileSync(target.filePath, contents);
+    return target.filePath;
+  }
+  const { dir, name, ext } = path.parse(target.filePath);
+  for (let suffix = 1; ; suffix += 1) {
+    const filePath = suffix === 1 ? target.filePath : path.join(dir, `${name}_${suffix}${ext}`);
+    try {
+      fs.writeFileSync(filePath, contents, { flag: 'wx' });
+      return filePath;
+    } catch (err) {
+      if (err.code !== 'EEXIST') throw err;
+    }
+  }
+}
+
+ipcMain.handle('choose-export-dir', async (event) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+  const storeForPath = readStore();
+  const current = String(
+    (((storeForPath.store || {}).settings || {}).lastExportDir) || ''
+  ).trim();
+  const { canceled, filePaths } = await dialog.showOpenDialog(win || undefined, {
+    title: '选择默认导出目录',
+    properties: ['openDirectory', 'createDirectory'],
+    defaultPath: current || undefined,
+  });
+  if (canceled || !filePaths || !filePaths[0]) return { ok: false, canceled: true };
+  return { ok: true, path: filePaths[0] };
+});
+
 ipcMain.handle('export-pdf', async (event, opts = {}) => {
   const win = BrowserWindow.fromWebContents(event.sender);
   if (!win) return { ok: false, error: '窗口不可用' };
@@ -497,44 +823,249 @@ ipcMain.handle('export-pdf', async (event, opts = {}) => {
   const fallback =
     kind === 'hard' ? '难记单词记忆纸' : kind === 'spell' ? '看义写词记忆纸' : '单词记忆纸';
   const base = sanitizeFileBase(opts.fileBase) || fallback;
-
-  const { canceled, filePath } = await dialog.showSaveDialog(win, {
+  const defaultPdfName = `${base}_${formatStamp()}.pdf`;
+  const picked = await resolveExportFilePath(win, opts, {
     title: '导出 PDF',
-    defaultPath: `${base}_${formatStamp()}.pdf`,
+    defaultName: defaultPdfName,
     filters: [{ name: 'PDF', extensions: ['pdf'] }],
   });
-
-  if (canceled || !filePath) return { ok: false, canceled: true };
-
+  if (!picked.ok) {
+    if (picked.canceled) return { ok: false, canceled: true };
+    return { ok: false, error: picked.error || '无法确定导出路径' };
+  }
   const prepareArgs = JSON.stringify({
     shuffle: Boolean(opts.shuffle),
     answerPage: Boolean(opts.answerPage),
+    blankWords: Boolean(opts.blankWords),
+    extraPracticePages: opts.extraPracticePages,
+    chunkSize: Math.max(0, Number(opts.chunkSize) || 0),
+    columnCount: opts.columnCount != null ? Number(opts.columnCount) : null,
+    balancedColumns: Boolean(opts.balancedColumns),
   });
-  await event.sender.executeJavaScript(
-    `window.__prepareExport && window.__prepareExport(${prepareArgs})`
-  );
-  await new Promise((r) => setTimeout(r, 180));
-
   try {
+    await event.sender.executeJavaScript(
+      `window.__prepareExport && window.__prepareExport(${prepareArgs})`
+    );
+    await new Promise((r) => setTimeout(r, 180));
     const pdf = await win.webContents.printToPDF({
       pageSize: resolvePdfPageSize(opts),
       printBackground: true,
       landscape: false,
       preferCSSPageSize: true,
-      margins: {
-        marginType: 'none',
-      },
+      margins: { top: 0, bottom: 0, left: 0, right: 0 },
     });
-    fs.writeFileSync(filePath, pdf);
-    return { ok: true, path: filePath };
+    return { ok: true, path: writeExportFile(picked, pdf) };
   } catch (err) {
     return { ok: false, error: String(err && err.message ? err.message : err) };
   } finally {
-    await event.sender.executeJavaScript('window.__finishExport && window.__finishExport()');
+    if (!event.sender.isDestroyed()) {
+      await event.sender.executeJavaScript('window.__finishExport && window.__finishExport()');
+    }
   }
 });
 
-async function lookupOnline(word, needEn, needZh) {
+function normalizeCustomOnlineApis(list) {
+  if (!Array.isArray(list)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const item of list) {
+    if (!item || typeof item !== 'object') continue;
+    const id = String(item.id || '').trim();
+    const name = String(item.name || '').trim() || '自定义接口';
+    const urlTemplate = String(item.urlTemplate || item.url || '').trim();
+    if (!id || !urlTemplate || seen.has(id)) continue;
+    if (!/\{word\}/i.test(urlTemplate)) continue;
+    seen.add(id);
+    out.push({ id, name, urlTemplate });
+  }
+  return out;
+}
+
+function normalizeOnlineProvider(value, customApis = []) {
+  const raw = String(value || 'auto').trim();
+  const v = raw.toLowerCase();
+  if (v === 'youdao') return 'youdao';
+  if (v === 'free-dictionary' || v === 'freedictionary') return 'free-dictionary';
+  if (raw.startsWith('custom:')) {
+    const id = raw.slice('custom:'.length).trim();
+    if (id && normalizeCustomOnlineApis(customApis).some((a) => a.id === id)) {
+      return `custom:${id}`;
+    }
+  }
+  return 'auto';
+}
+
+function asStringList(value) {
+  if (Array.isArray(value)) return value.map((x) => String(x || '').trim()).filter(Boolean);
+  if (value == null) return [];
+  const s = String(value).trim();
+  return s ? [s] : [];
+}
+
+function mergeVocabMemoryLookupPayload(data, needEn, needZh, result) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
+  let hit = false;
+  if (data.phoneticUs) {
+    result.phoneticUs = wrapPhone(data.phoneticUs) || result.phoneticUs;
+    hit = true;
+  }
+  if (data.phoneticUk) {
+    result.phoneticUk = wrapPhone(data.phoneticUk) || result.phoneticUk;
+    hit = true;
+  }
+  if (data.phonetic && !result.phoneticUs && !result.phoneticUk) {
+    const p = wrapPhone(data.phonetic);
+    result.phoneticUs = p;
+    result.phoneticUk = p;
+    hit = true;
+  }
+  if (data.audioUs) {
+    result.audioUs = String(data.audioUs);
+    hit = true;
+  }
+  if (data.audioUk) {
+    result.audioUk = String(data.audioUk);
+    hit = true;
+  }
+  if (needZh) {
+    const zh = asStringList(data.meaningsZh).concat(asStringList(data.meaningZh));
+    if (data.meaning && !zh.length) zh.push(...splitZhGlosses(String(data.meaning)));
+    if (zh.length) {
+      result.meaningsZh = uniqueStrings(zh).slice(0, 12);
+      hit = true;
+    }
+  }
+  if (needEn) {
+    const en = asStringList(data.meaningsEn).concat(asStringList(data.meaningEn));
+    if (en.length) {
+      result.meaningsEn = uniqueStrings(en).slice(0, 8);
+      hit = true;
+    }
+  }
+  return hit;
+}
+
+function mergeFreeDictionaryPayload(enData, needEn, result) {
+  const entry = Array.isArray(enData) ? enData[0] : enData;
+  if (!entry || typeof entry !== 'object') return false;
+  let hit = false;
+  const pair = pickAccentPhonetics(entry);
+  if (pair.us) {
+    result.phoneticUs = pair.us;
+    hit = true;
+  }
+  if (pair.uk) {
+    result.phoneticUk = pair.uk;
+    hit = true;
+  }
+  if (pair.audioUs) {
+    result.audioUs = pair.audioUs;
+    hit = true;
+  }
+  if (pair.audioUk) {
+    result.audioUk = pair.audioUk;
+    hit = true;
+  }
+  if (needEn) {
+    const defs = [];
+    for (const m of entry.meanings || []) {
+      const pos = m.partOfSpeech || '';
+      for (const d of (m.definitions || []).slice(0, 2)) {
+        if (d.definition) defs.push(pos ? `${pos}. ${d.definition}` : d.definition);
+      }
+    }
+    if (defs.length) {
+      result.meaningsEn = defs.slice(0, 4);
+      hit = true;
+    }
+  }
+  return hit;
+}
+
+async function lookupCustomOnline(word, needEn, needZh, api, result) {
+  const template = String((api && api.urlTemplate) || '').trim();
+  if (!template || !/\{word\}/i.test(template)) return;
+  const url = template.replace(/\{word\}/gi, encodeURIComponent(word));
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return;
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return;
+
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (Array.isArray(data) || (data && Array.isArray(data.meanings))) {
+      mergeFreeDictionaryPayload(data, needEn, result);
+      return;
+    }
+    mergeVocabMemoryLookupPayload(data, needEn, needZh, result);
+  } catch {
+    // ignore
+  }
+}
+
+async function lookupFreeDictionary(word, needEn, result) {
+  try {
+    const enRes = await fetch(
+      `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`
+    );
+    if (!enRes.ok) return;
+    const enData = await enRes.json();
+    mergeFreeDictionaryPayload(enData, needEn, result);
+  } catch {
+    // ignore
+  }
+}
+
+async function lookupYoudao(word, needEn, needZh, result) {
+  try {
+    const zhRes = await fetch(`https://dict.youdao.com/jsonapi?q=${encodeURIComponent(word)}`);
+    if (!zhRes.ok) return;
+    const zhData = await zhRes.json();
+    const ec = zhData.ec && zhData.ec.word && zhData.ec.word[0];
+    if (ec) {
+      if (ec.usphone) result.phoneticUs = wrapPhone(ec.usphone);
+      if (ec.ukphone) result.phoneticUk = wrapPhone(ec.ukphone);
+      if (ec.usspeech) {
+        result.audioUs = `https://dict.youdao.com/dictvoice?audio=${ec.usspeech}`;
+      }
+      if (ec.ukspeech) {
+        result.audioUk = `https://dict.youdao.com/dictvoice?audio=${ec.ukspeech}`;
+      }
+      if (needZh) {
+        const zh = [];
+        for (const tr of ec.trs || []) {
+          if (tr.tr && tr.tr[0] && tr.tr[0].l && tr.tr[0].l.i) {
+            const parts = tr.tr[0].l.i;
+            const text = Array.isArray(parts) ? parts.join('') : String(parts);
+            if (text) zh.push(...splitZhGlosses(text));
+          }
+        }
+        result.meaningsZh = uniqueStrings(zh).slice(0, 12);
+      }
+    }
+
+    if (needEn && result.meaningsEn.length === 0) {
+      const ee = zhData.ee && zhData.ee.word && zhData.ee.word.trs;
+      if (Array.isArray(ee)) {
+        for (const item of ee.slice(0, 3)) {
+          if (item.pos && item.tr) result.meaningsEn.push(`${item.pos} ${item.tr}`);
+          else if (item.tr) result.meaningsEn.push(item.tr);
+        }
+      }
+    }
+  } catch {
+    // ignore
+  }
+}
+
+async function lookupOnline(word, needEn, needZh, provider = 'auto', customApis = []) {
+  const apis = normalizeCustomOnlineApis(customApis);
+  const onlineProvider = normalizeOnlineProvider(provider, apis);
   const result = {
     ok: true,
     word,
@@ -545,80 +1076,27 @@ async function lookupOnline(word, needEn, needZh) {
     meaningsEn: [],
     meaningsZh: [],
     source: 'online',
+    onlineProvider,
   };
 
-  if (needEn) {
-    try {
-      const enRes = await fetch(
-        `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`
-      );
-      if (enRes.ok) {
-        const enData = await enRes.json();
-        const entry = Array.isArray(enData) ? enData[0] : null;
-        if (entry) {
-          const pair = pickAccentPhonetics(entry);
-          result.phoneticUs = pair.us || result.phoneticUs;
-          result.phoneticUk = pair.uk || result.phoneticUk;
-          result.audioUs = pair.audioUs || result.audioUs;
-          result.audioUk = pair.audioUk || result.audioUk;
-          const defs = [];
-          for (const m of entry.meanings || []) {
-            const pos = m.partOfSpeech || '';
-            for (const d of (m.definitions || []).slice(0, 2)) {
-              if (d.definition) defs.push(pos ? `${pos}. ${d.definition}` : d.definition);
-            }
-          }
-          result.meaningsEn = defs.slice(0, 4);
-        }
-      }
-    } catch {
-      // ignore
-    }
+  if (onlineProvider.startsWith('custom:')) {
+    const id = onlineProvider.slice('custom:'.length);
+    const api = apis.find((a) => a.id === id);
+    if (api) await lookupCustomOnline(word, needEn, needZh, api, result);
+    return result;
   }
 
-  try {
-    const zhRes = await fetch(`https://dict.youdao.com/jsonapi?q=${encodeURIComponent(word)}`);
-    if (zhRes.ok) {
-      const zhData = await zhRes.json();
-      const ec = zhData.ec && zhData.ec.word && zhData.ec.word[0];
-      if (ec) {
-        if (ec.usphone) result.phoneticUs = wrapPhone(ec.usphone);
-        if (ec.ukphone) result.phoneticUk = wrapPhone(ec.ukphone);
-        if (ec.usspeech) {
-          result.audioUs = `https://dict.youdao.com/dictvoice?audio=${ec.usspeech}`;
-        }
-        if (ec.ukspeech) {
-          result.audioUk = `https://dict.youdao.com/dictvoice?audio=${ec.ukspeech}`;
-        }
-        if (needZh) {
-          const zh = [];
-          for (const tr of ec.trs || []) {
-            if (tr.tr && tr.tr[0] && tr.tr[0].l && tr.tr[0].l.i) {
-              const parts = tr.tr[0].l.i;
-              const text = Array.isArray(parts) ? parts.join('') : String(parts);
-              if (text) zh.push(...splitZhGlosses(text));
-            }
-          }
-          result.meaningsZh = uniqueStrings(zh).slice(0, 12);
-        }
-      }
+  const useFree = onlineProvider === 'auto' || onlineProvider === 'free-dictionary';
+  const useYoudao = onlineProvider === 'auto' || onlineProvider === 'youdao';
 
-      if (needEn && result.meaningsEn.length === 0) {
-        const ee = zhData.ee && zhData.ee.word && zhData.ee.word.trs;
-        if (Array.isArray(ee)) {
-          for (const item of ee.slice(0, 3)) {
-            if (item.pos && item.tr) result.meaningsEn.push(`${item.pos} ${item.tr}`);
-            else if (item.tr) result.meaningsEn.push(item.tr);
-          }
-        }
-      }
-    }
-  } catch {
-    // ignore
+  if (useFree) await lookupFreeDictionary(word, needEn, result);
+  if (useYoudao) await lookupYoudao(word, needEn, needZh, result);
+
+  // 发音：有道专线或自动模式可回落到有道 TTS；仅 Free Dictionary 时只用其自带音频
+  if (useYoudao) {
+    if (!result.audioUs) result.audioUs = youdaoVoiceUrl(word, 'us');
+    if (!result.audioUk) result.audioUk = youdaoVoiceUrl(word, 'uk');
   }
-
-  if (!result.audioUs) result.audioUs = youdaoVoiceUrl(word, 'us');
-  if (!result.audioUk) result.audioUk = youdaoVoiceUrl(word, 'uk');
   return result;
 }
 
@@ -645,6 +1123,15 @@ ipcMain.handle('lookup-word', async (_event, payload) => {
     (fromPayload && payload.dictSource != null ? payload.dictSource : saved.dictSource) === 'local'
       ? 'local'
       : 'online';
+  const customOnlineApis = normalizeCustomOnlineApis(
+    fromPayload && payload.customOnlineApis != null
+      ? payload.customOnlineApis
+      : saved.customOnlineApis
+  );
+  const onlineProvider = normalizeOnlineProvider(
+    fromPayload && payload.onlineProvider != null ? payload.onlineProvider : saved.onlineProvider,
+    customOnlineApis
+  );
   const localPath = String(
     (fromPayload && payload.localDictPath != null ? payload.localDictPath : saved.localDictPath) ||
       ''
@@ -652,7 +1139,7 @@ ipcMain.handle('lookup-word', async (_event, payload) => {
   const fallbackOnline =
     fromPayload && payload.localDictFallbackOnline != null
       ? Boolean(payload.localDictFallbackOnline)
-      : saved.localDictFallbackOnline !== false;
+      : saved.localDictFallbackOnline === true;
 
   if (!word) return { ok: false, error: '请输入单词' };
 
@@ -680,11 +1167,11 @@ ipcMain.handle('lookup-word', async (_event, payload) => {
     }
 
     if (!hasLookupContent(result) && fallbackOnline) {
-      result = await lookupOnline(word, needEn, needZh);
+      result = await lookupOnline(word, needEn, needZh, onlineProvider, customOnlineApis);
       if (hasLookupContent(result)) result.source = 'online-fallback';
     }
   } else {
-    result = await lookupOnline(word, needEn, needZh);
+    result = await lookupOnline(word, needEn, needZh, onlineProvider, customOnlineApis);
   }
 
   if (!hasLookupContent(result)) {
@@ -712,6 +1199,80 @@ ipcMain.handle('choose-local-dict', async (event) => {
   return { ok: true, path: filePaths[0] };
 });
 
+ipcMain.handle('import-custom-font', async (event) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+  const { canceled, filePaths } = await dialog.showOpenDialog(win || undefined, {
+    title: '导入自定义字体',
+    properties: ['openFile'],
+    filters: [
+      { name: '字体文件', extensions: ['ttf', 'otf', 'woff', 'woff2'] },
+      { name: '所有文件', extensions: ['*'] },
+    ],
+  });
+  if (canceled || !filePaths || !filePaths[0]) return { ok: false, canceled: true };
+
+  const src = filePaths[0];
+  const ext = path.extname(src).toLowerCase();
+  if (!FONT_EXTS.has(ext)) {
+    return { ok: false, error: '仅支持 .ttf / .otf / .woff / .woff2' };
+  }
+
+  try {
+    const id = `cf_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    const fileName = `${id}${ext}`;
+    const dest = path.join(ensureFontsDir(), fileName);
+    fs.copyFileSync(src, dest);
+    const family = sanitizeFontFamilyName(path.basename(src));
+    return {
+      ok: true,
+      font: {
+        id,
+        family,
+        fileName,
+        format: fontFormatFromExt(ext),
+        url: pathToFileURL(dest).href,
+      },
+    };
+  } catch (err) {
+    return { ok: false, error: String(err && err.message ? err.message : err) };
+  }
+});
+
+ipcMain.handle('resolve-custom-fonts', async (_event, fonts) => {
+  const list = Array.isArray(fonts) ? fonts : [];
+  const resolved = [];
+  for (const item of list) {
+    if (!item || typeof item !== 'object') continue;
+    const id = String(item.id || '').trim();
+    const fileName = String(item.fileName || '').trim();
+    const family = sanitizeFontFamilyName(item.family || fileName);
+    if (!id || !fileName) continue;
+    const full = resolveFontFile(fileName);
+    if (!full) continue;
+    const ext = path.extname(full).toLowerCase();
+    resolved.push({
+      id,
+      family,
+      fileName: path.basename(full),
+      format: item.format || fontFormatFromExt(ext),
+      url: pathToFileURL(full).href,
+    });
+  }
+  return { ok: true, fonts: resolved };
+});
+
+ipcMain.handle('remove-custom-font', async (_event, payload = {}) => {
+  const fileName = String((payload && payload.fileName) || '').trim();
+  const full = resolveFontFile(fileName);
+  if (!full) return { ok: true, missing: true };
+  try {
+    fs.unlinkSync(full);
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: String(err && err.message ? err.message : err) };
+  }
+});
+
 ipcMain.handle('export-csv', async (event, payload = {}) => {
   const win = BrowserWindow.fromWebContents(event.sender);
   const rows = Array.isArray(payload.rows) ? payload.rows : [];
@@ -723,13 +1284,16 @@ ipcMain.handle('export-csv', async (event, payload = {}) => {
   if (!columns.length) return { ok: false, error: '请至少选择一列导出' };
 
   const base = sanitizeFileBase(payload.fileBase) || '单词记忆纸';
-  const { canceled, filePath } = await dialog.showSaveDialog(win || undefined, {
+  const defaultCsvName = `${base}_${formatStamp()}.csv`;
+  const picked = await resolveExportFilePath(win, payload, {
     title: '导出 CSV',
-    defaultPath: `${base}_${formatStamp()}.csv`,
+    defaultName: defaultCsvName,
     filters: [{ name: 'CSV', extensions: ['csv'] }],
   });
-  if (canceled || !filePath) return { ok: false, canceled: true };
-
+  if (!picked.ok) {
+    if (picked.canceled) return { ok: false, canceled: true };
+    return { ok: false, error: picked.error || '无法确定导出路径' };
+  }
   const escapeCell = (v) => {
     const s = String(v == null ? '' : v);
     if (/[",\r\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
@@ -739,8 +1303,7 @@ ipcMain.handle('export-csv', async (event, payload = {}) => {
   for (const row of rows) {
     lines.push(columns.map((key) => escapeCell(row[key])).join(','));
   }
-  fs.writeFileSync(filePath, `\uFEFF${lines.join('\n')}\n`, 'utf8');
-  return { ok: true, path: filePath };
+  return { ok: true, path: writeExportFile(picked, `\uFEFF${lines.join('\n')}\n`) };
 });
 
 async function readImportFileAsText(filePath) {
@@ -799,6 +1362,29 @@ ipcMain.handle('parse-words-text', async (_event, text) => {
   }
 });
 
+
+ipcMain.handle('open-path', async (_event, targetPath) => {
+  const p = String(targetPath || '').trim();
+  if (!p) return { ok: false, error: '路径为空' };
+  try {
+    const err = await shell.openPath(p);
+    if (err) return { ok: false, error: err };
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: String(e && e.message ? e.message : e) };
+  }
+});
+
+ipcMain.handle('open-external', async (_event, url) => {
+  const u = String(url || '').trim();
+  if (!/^https?:\/\//i.test(u)) return { ok: false, error: '仅支持 http(s) 链接' };
+  try {
+    await shell.openExternal(u);
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: String(e && e.message ? e.message : e) };
+  }
+});
 
 ipcMain.handle('get-app-info', async () => ({
   ok: true,

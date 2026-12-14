@@ -6,18 +6,20 @@
     sheetExportedBadge: document.getElementById('sheetExportedBadge'),
     sheetDropdownMenu: document.getElementById('sheetDropdownMenu'),
     sheetList: document.getElementById('sheetList'),
+    newSheetMenu: document.getElementById('newSheetMenu'),
+    newSheetMenuBtn: document.getElementById('newSheetMenuBtn'),
+    newSheetMenuPanel: document.getElementById('newSheetMenuPanel'),
     newNormalBtn: document.getElementById('newNormalBtn'),
     newHardBtn: document.getElementById('newHardBtn'),
-    newSpellBtn: document.getElementById('newSpellBtn'),
     listTitleInput: document.getElementById('listTitleInput'),
     printTitleInput: document.getElementById('printTitleInput'),
-    printMeaningToggleWrap: document.getElementById('printMeaningToggleWrap'),
     printMeaningToggleLabel: document.getElementById('printMeaningToggleLabel'),
     wordInput: document.getElementById('wordInput'),
     lookupBtn: document.getElementById('lookupBtn'),
     needZhToggle: document.getElementById('needZhToggle'),
     needEnToggle: document.getElementById('needEnToggle'),
     lookupStatus: document.getElementById('lookupStatus'),
+    duplicateStatus: document.getElementById('duplicateStatus'),
     candidateBox: document.getElementById('candidateBox'),
     editWord: document.getElementById('editWord'),
     phoneticUsField: document.getElementById('phoneticUsField'),
@@ -37,7 +39,6 @@
     showHomeQuickSettingsToggle: document.getElementById('showHomeQuickSettingsToggle'),
     toggleQuickSettingsBtn: document.getElementById('toggleQuickSettingsBtn'),
     quickSettingsBody: document.getElementById('quickSettingsBody'),
-    quickSettingsCaret: document.getElementById('quickSettingsCaret'),
     useUsToggle: document.getElementById('useUsToggle'),
     useUkToggle: document.getElementById('useUkToggle'),
     markAccentToggle: document.getElementById('markAccentToggle'),
@@ -53,15 +54,75 @@
     customPaperHeightInput: document.getElementById('customPaperHeightInput'),
     columnCountSelect: document.getElementById('columnCountSelect'),
     wordFontSizeInput: document.getElementById('wordFontSizeInput'),
+    titleFontSizeInput: document.getElementById('titleFontSizeInput'),
+    legendFontSizeInput: document.getElementById('legendFontSizeInput'),
+    legendTextInput: document.getElementById('legendTextInput'),
+    checkBoxSizeInput: document.getElementById('checkBoxSizeInput'),
+    checkBoxGapInput: document.getElementById('checkBoxGapInput'),
+    resetSettingsDefaultsBtn: document.getElementById('resetSettingsDefaultsBtn'),
     pageMarginXInput: document.getElementById('pageMarginXInput'),
     pageMarginYInput: document.getElementById('pageMarginYInput'),
+    wordFilterInput: document.getElementById('wordFilterInput'),
+    wordFilterMeta: document.getElementById('wordFilterMeta'),
+    wordSortSelect: document.getElementById('wordSortSelect'),
+    applyWordSortBtn: document.getElementById('applyWordSortBtn'),
+    copySheetBtn: document.getElementById('copySheetBtn'),
+    sheetActionsMenu: document.getElementById('sheetActionsMenu'),
+    sheetActionsBtn: document.getElementById('sheetActionsBtn'),
+    sheetActionsPanel: document.getElementById('sheetActionsPanel'),
+    mergeSheetBtn: document.getElementById('mergeSheetBtn'),
+    mergeSourceSelect: document.getElementById('mergeSourceSelect'),
+    sheetSortSelect: document.getElementById('sheetSortSelect'),
+    importModeSelect: document.getElementById('importModeSelect'),
+    importModeSelectSettings: document.getElementById('importModeSelectSettings'),
+    settingsSearchInput: document.getElementById('settingsSearchInput'),
+    localDictEmpty: document.getElementById('localDictEmpty'),
+    openEcdictBtn2: document.getElementById('openEcdictBtn2'),
+    importMenu: document.getElementById('importMenu'),
+    importMenuBtn: document.getElementById('importMenuBtn'),
+    importMenuPanel: document.getElementById('importMenuPanel'),
+    retryFailedImportBtn: document.getElementById('retryFailedImportBtn'),
+    cancelImportBtn: document.getElementById('cancelImportBtn'),
+    undoBtn: document.getElementById('undoBtn'),
+    presetDefaultBtn: document.getElementById('presetDefaultBtn'),
+    dailyPresetFields: document.getElementById('dailyPresetFields'),
+    presetExamBtn: document.getElementById('presetExamBtn'),
+    presetDailyBtn: document.getElementById('presetDailyBtn'),
+    presetSpellingBtn: document.getElementById('presetSpellingBtn'),
+    sheetStatsMeta: document.getElementById('sheetStatsMeta'),
+    defaultExportDirInput: document.getElementById('defaultExportDirInput'),
+    chooseExportDirBtn: document.getElementById('chooseExportDirBtn'),
+    exportAskPathToggle: document.getElementById('exportAskPathToggle'),
+    openEcdictBtn: document.getElementById('openEcdictBtn'),
     dictSourceSelect: document.getElementById('dictSourceSelect'),
+    onlineProviderSelect: document.getElementById('onlineProviderSelect'),
+    onlineProviderField: document.getElementById('onlineProviderField'),
+    customApiNameInput: document.getElementById('customApiNameInput'),
+    customApiUrlInput: document.getElementById('customApiUrlInput'),
+    addCustomApiBtn: document.getElementById('addCustomApiBtn'),
+    cancelCustomApiBtn: document.getElementById('cancelCustomApiBtn'),
+    customOnlineApiPanel: document.getElementById('customOnlineApiPanel'),
+    customOnlineApiList: document.getElementById('customOnlineApiList'),
+    settingsDragHandle: document.getElementById('settingsDragHandle'),
+    settingsNav: document.getElementById('settingsNav'),
+
+    titleFontSelect: document.getElementById('titleFontSelect'),
+    wordFontSelect: document.getElementById('wordFontSelect'),
+    meaningFontSelect: document.getElementById('meaningFontSelect'),
+    importCustomFontBtn: document.getElementById('importCustomFontBtn'),
+    customFontList: document.getElementById('customFontList'),
     localDictFields: document.getElementById('localDictFields'),
     localDictPathInput: document.getElementById('localDictPathInput'),
     chooseLocalDictBtn: document.getElementById('chooseLocalDictBtn'),
     localDictFallbackToggle: document.getElementById('localDictFallbackToggle'),
     exportShuffleToggle: document.getElementById('exportShuffleToggle'),
     exportAnswerPageToggle: document.getElementById('exportAnswerPageToggle'),
+    exportBlankWordsToggle: document.getElementById('exportBlankWordsToggle'),
+    exportBlankPracticePagesInput: document.getElementById('exportBlankPracticePagesInput'),
+    settingsBlankPracticePagesInput: document.getElementById('settingsBlankPracticePagesInput'),
+    exportChunkSizeInput: document.getElementById('exportChunkSizeInput'),
+    exportChunkColsSelect: document.getElementById('exportChunkColsSelect'),
+    collectHardBtn: document.getElementById('collectHardBtn'),
     importSelectMeaningsToggle: document.getElementById('importSelectMeaningsToggle'),
     exportCsvWordToggle: document.getElementById('exportCsvWordToggle'),
     exportCsvPhoneticUkToggle: document.getElementById('exportCsvPhoneticUkToggle'),
@@ -76,15 +137,23 @@
     playUsBtn: document.getElementById('playUsBtn'),
     playUkBtn: document.getElementById('playUkBtn'),
     openSettingsBtn: document.getElementById('openSettingsBtn'),
-    closeSettingsBtn: document.getElementById('closeSettingsBtn'),
     settingsDialog: document.getElementById('settingsDialog'),
     exportPdfBtn: document.getElementById('exportPdfBtn'),
+    pdfOptionsMenu: document.getElementById('pdfOptionsMenu'),
+    pdfOptionsBtn: document.getElementById('pdfOptionsBtn'),
+    pdfOptionsPanel: document.getElementById('pdfOptionsPanel'),
+    pdfPresetsMenu: document.getElementById('pdfPresetsMenu'),
+    pdfPresetsBtn: document.getElementById('pdfPresetsBtn'),
+    pdfPresetsPanel: document.getElementById('pdfPresetsPanel'),
     exportCsvBtn: document.getElementById('exportCsvBtn'),
     importFileBtn: document.getElementById('importFileBtn'),
     importClipboardBtn: document.getElementById('importClipboardBtn'),
     clearAllBtn: document.getElementById('clearAllBtn'),
-    exportStatus: document.getElementById('exportStatus'),
+    exportStatus: document.getElementById('appStatus'),
     saveStatus: document.getElementById('saveStatus'),
+    welcomeDialog: document.getElementById('welcomeDialog'),
+    welcomeSampleBtn: document.getElementById('welcomeSampleBtn'),
+    welcomeStartBtn: document.getElementById('welcomeStartBtn'),
     pageNav: document.getElementById('pageNav'),
     pageNavLabel: document.getElementById('pageNavLabel'),
     pagePrevBtn: document.getElementById('pagePrevBtn'),
@@ -109,6 +178,361 @@
     },
   };
 
+  const FONT_STACKS = {
+    sheet: '"Georgia", "Times New Roman", "Songti SC", "SimSun", serif',
+    georgia: '"Georgia", "Times New Roman", serif',
+    times: '"Times New Roman", "Times", "SimSun", serif',
+    arial: 'Arial, "Helvetica Neue", Helvetica, "Microsoft YaHei", sans-serif',
+    calibri: 'Calibri, "Segoe UI", "Microsoft YaHei", sans-serif',
+    yahei: '"Microsoft YaHei", "PingFang SC", sans-serif',
+    simsun: '"SimSun", "Songti SC", "STSong", serif',
+    simhei: '"SimHei", "Heiti SC", "Microsoft YaHei", sans-serif',
+    kaiti: '"KaiTi", "STKaiti", "Kaiti SC", serif',
+    fangsong: '"FangSong", "STFangsong", serif',
+    consolas: 'Consolas, "Courier New", monospace',
+  };
+
+  const BUILTIN_FONT_OPTIONS = [
+    { value: 'sheet', label: '混合衬线' },
+    { value: 'georgia', label: 'Georgia' },
+    { value: 'times', label: 'Times New Roman' },
+    { value: 'arial', label: 'Arial' },
+    { value: 'calibri', label: 'Calibri' },
+    { value: 'yahei', label: '微软雅黑' },
+    { value: 'simsun', label: '宋体' },
+    { value: 'simhei', label: '黑体' },
+    { value: 'kaiti', label: '楷体' },
+    { value: 'fangsong', label: '仿宋' },
+    { value: 'consolas', label: 'Consolas' },
+  ];
+
+  /** @type {{ id: string, family: string, fileName: string, format?: string, url?: string }[]} */
+  let customFontsResolved = [];
+
+  function customFontKey(id) {
+    return `custom:${String(id || '').trim()}`;
+  }
+
+  function normalizeCustomFonts(list) {
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    const seen = new Set();
+    for (const item of list) {
+      if (!item || typeof item !== 'object') continue;
+      const id = String(item.id || '').trim();
+      const fileName = pathBasenameSafe(item.fileName);
+      const family = String(item.family || '').trim() || fileName || 'Custom Font';
+      if (!id || !fileName || seen.has(id)) continue;
+      seen.add(id);
+      out.push({
+        id,
+        family,
+        fileName,
+        format: String(item.format || '').trim() || undefined,
+      });
+    }
+    return out;
+  }
+
+  function pathBasenameSafe(name) {
+    return String(name || '')
+      .replace(/^.*[/\\]/, '')
+      .trim();
+  }
+
+  function findCustomFont(value) {
+    const raw = String(value || '');
+    const id = raw.startsWith('custom:') ? raw.slice(7) : '';
+    if (!id) return null;
+    return (
+      customFontsResolved.find((f) => f.id === id) ||
+      normalizeCustomFonts(settings.customFonts).find((f) => f.id === id) ||
+      null
+    );
+  }
+
+  function normalizeFontFamily(value, fallback = 'sheet') {
+    let key = String(value || fallback).trim();
+    const lower = key.toLowerCase();
+    // 旧版 default → 混合衬线；产品默认标题/单词另见 settings
+    if (lower === 'default') key = 'sheet';
+    else key = lower;
+    if (Object.prototype.hasOwnProperty.call(FONT_STACKS, key)) return key;
+    if (findCustomFont(String(value || ''))) {
+      const raw = String(value || '');
+      return raw.startsWith('custom:') ? raw : customFontKey(raw);
+    }
+    return fallback;
+  }
+
+  function quoteCssFontFamily(name) {
+    const safe = String(name || 'Custom Font').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+    return `"${safe}"`;
+  }
+
+  function fontStack(value, fallback = 'sheet') {
+    const key = normalizeFontFamily(value, fallback);
+    if (FONT_STACKS[key]) return FONT_STACKS[key];
+    const custom = findCustomFont(key);
+    if (custom) return `${quoteCssFontFamily(custom.family)}, "Microsoft YaHei", sans-serif`;
+    return FONT_STACKS[fallback] || FONT_STACKS.sheet;
+  }
+
+  function ensureCustomFontStyleEl() {
+    let el = document.getElementById('custom-font-faces');
+    if (!el) {
+      el = document.createElement('style');
+      el.id = 'custom-font-faces';
+      document.head.appendChild(el);
+    }
+    return el;
+  }
+
+  function injectCustomFontFaces() {
+    const rules = customFontsResolved
+      .filter((f) => f.url && f.family)
+      .map((f) => {
+        const format = f.format ? ` format('${f.format}')` : '';
+        return `@font-face{font-family:${quoteCssFontFamily(f.family)};src:url('${f.url}')${format};font-display:swap;}`;
+      });
+    ensureCustomFontStyleEl().textContent = rules.join('\n');
+  }
+
+  function rebuildFontSelects() {
+    const selects = [
+      { el: els.titleFontSelect, meaningDefault: false },
+      { el: els.wordFontSelect, meaningDefault: false },
+      { el: els.meaningFontSelect, meaningDefault: true },
+    ];
+    for (const { el, meaningDefault } of selects) {
+      if (!el) continue;
+      const current = el.value;
+      el.innerHTML = '';
+      for (const opt of BUILTIN_FONT_OPTIONS) {
+        const option = document.createElement('option');
+        option.value = opt.value;
+        option.textContent =
+          meaningDefault && opt.value === 'sheet' ? '默认（随纸面）' : opt.label;
+        el.appendChild(option);
+      }
+      if (customFontsResolved.length) {
+        const group = document.createElement('optgroup');
+        group.label = '已导入';
+        for (const font of customFontsResolved) {
+          const option = document.createElement('option');
+          option.value = customFontKey(font.id);
+          option.textContent = font.family;
+          option.style.fontFamily = quoteCssFontFamily(font.family);
+          group.appendChild(option);
+        }
+        el.appendChild(group);
+      }
+      const fallback = el === els.titleFontSelect ? 'simsun' : el === els.wordFontSelect ? 'times' : 'sheet';
+      const next = normalizeFontFamily(current, fallback);
+      el.value = next;
+      if (el.value !== next) el.value = fallback;
+    }
+  }
+
+  function renderCustomFontList() {
+    if (!els.customFontList) return;
+    els.customFontList.innerHTML = '';
+    for (const font of customFontsResolved) {
+      const li = document.createElement('li');
+      li.className = 'custom-font-item';
+      li.innerHTML = `
+        <span class="font-name is-preview" style="font-family:${quoteCssFontFamily(font.family)}, sans-serif">${escapeHtml(
+          font.family
+        )}</span>
+        <button type="button" class="btn sm ghost" data-remove-font="${escapeAttr(font.id)}">移除</button>
+      `;
+      els.customFontList.appendChild(li);
+    }
+  }
+
+  async function syncCustomFontsFromSettings() {
+    settings.customFonts = normalizeCustomFonts(settings.customFonts);
+    let resolved = [];
+    try {
+      const res = await window.api.resolveCustomFonts(settings.customFonts);
+      if (res && res.ok && Array.isArray(res.fonts)) resolved = res.fonts;
+    } catch {
+      resolved = [];
+    }
+    customFontsResolved = resolved;
+    // 丢弃磁盘上已不存在的记录
+    const okIds = new Set(resolved.map((f) => f.id));
+    settings.customFonts = settings.customFonts.filter((f) => okIds.has(f.id));
+    settings.titleFontFamily = normalizeFontFamily(settings.titleFontFamily, 'simsun');
+    settings.wordFontFamily = normalizeFontFamily(settings.wordFontFamily, 'times');
+    settings.meaningFontFamily = normalizeFontFamily(settings.meaningFontFamily, 'sheet');
+    injectCustomFontFaces();
+    rebuildFontSelects();
+    renderCustomFontList();
+    if (els.titleFontSelect) els.titleFontSelect.value = settings.titleFontFamily;
+    if (els.wordFontSelect) els.wordFontSelect.value = settings.wordFontFamily;
+    if (els.meaningFontSelect) els.meaningFontSelect.value = settings.meaningFontFamily;
+  }
+
+  function normalizeCustomOnlineApis(list) {
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    const seen = new Set();
+    for (const item of list) {
+      if (!item || typeof item !== 'object') continue;
+      const id = String(item.id || '').trim();
+      const name = String(item.name || '').trim() || '自定义接口';
+      const urlTemplate = String(item.urlTemplate || item.url || '').trim();
+      if (!id || !urlTemplate || seen.has(id)) continue;
+      if (!/\{word\}/i.test(urlTemplate)) continue;
+      seen.add(id);
+      out.push({ id, name, urlTemplate });
+    }
+    return out;
+  }
+
+  function normalizeOnlineProvider(value) {
+    const raw = String(value || 'auto').trim();
+    const v = raw.toLowerCase();
+    if (v === 'youdao') return 'youdao';
+    if (v === 'free-dictionary') return 'free-dictionary';
+    if (raw.startsWith('custom:')) {
+      const id = raw.slice('custom:'.length).trim();
+      if (id && normalizeCustomOnlineApis(settings.customOnlineApis).some((a) => a.id === id)) {
+        return `custom:${id}`;
+      }
+    }
+    return 'auto';
+  }
+
+  function onlineProviderLabel(value) {
+    const v = normalizeOnlineProvider(value);
+    if (v === 'youdao') return '有道';
+    if (v === 'free-dictionary') return 'Free Dictionary';
+    if (v.startsWith('custom:')) {
+      const id = v.slice('custom:'.length);
+      const api = normalizeCustomOnlineApis(settings.customOnlineApis).find((a) => a.id === id);
+      return api ? api.name : '自定义';
+    }
+    return '自动';
+  }
+
+  function rebuildOnlineProviderSelect(preferred) {
+    const sel = els.onlineProviderSelect;
+    if (!sel) return;
+    const current = normalizeOnlineProvider(
+      preferred != null ? preferred : settings.onlineProvider || sel.value
+    );
+    const apis = normalizeCustomOnlineApis(settings.customOnlineApis);
+    sel.innerHTML = '';
+    const builtins = [
+      { value: 'auto', label: '自动（有道 + Free Dictionary）' },
+      { value: 'youdao', label: '有道' },
+      { value: 'free-dictionary', label: 'Free Dictionary' },
+    ];
+    for (const opt of builtins) {
+      const option = document.createElement('option');
+      option.value = opt.value;
+      option.textContent = opt.label;
+      sel.appendChild(option);
+    }
+    // 自定义接口直接出现在同一下拉列表中
+    for (const api of apis) {
+      const option = document.createElement('option');
+      option.value = `custom:${api.id}`;
+      option.textContent = `自定义 · ${api.name}`;
+      sel.appendChild(option);
+    }
+    const addOpt = document.createElement('option');
+    addOpt.value = '__add_custom__';
+    addOpt.textContent = '＋ 添加自定义接口…';
+    sel.appendChild(addOpt);
+
+    const next = normalizeOnlineProvider(current);
+    sel.value = next;
+    if (sel.value !== next) sel.value = 'auto';
+    settings.onlineProvider = normalizeOnlineProvider(sel.value);
+    syncCustomApiPanelVisibility(false);
+  }
+
+  function syncCustomApiPanelVisibility(forceShowAdd) {
+    if (!els.customOnlineApiPanel) return;
+    const show = Boolean(forceShowAdd);
+    els.customOnlineApiPanel.classList.toggle('hidden', !show);
+    if (!show && els.customApiNameInput) els.customApiNameInput.value = '';
+    if (!show && els.customApiUrlInput) els.customApiUrlInput.value = '';
+  }
+
+  function renderCustomOnlineApiList() {
+    if (!els.customOnlineApiList) return;
+    const apis = normalizeCustomOnlineApis(settings.customOnlineApis);
+    els.customOnlineApiList.innerHTML = '';
+    // 仅在有自定义项时显示精简管理列表（下拉已可选）
+    for (const api of apis) {
+      const li = document.createElement('li');
+      li.className = 'custom-online-api-item';
+      li.innerHTML = `
+        <div class="api-meta">
+          <span class="api-name">${escapeHtml(api.name)}</span>
+          <button type="button" class="btn sm ghost" data-remove-api="${escapeAttr(api.id)}">移除</button>
+        </div>
+        <div class="api-url">${escapeHtml(api.urlTemplate)}</div>
+      `;
+      els.customOnlineApiList.appendChild(li);
+    }
+  }
+
+  function setupSettingsDialogDrag() {
+    const dialog = els.settingsDialog;
+    const handle = els.settingsDragHandle || (dialog && dialog.querySelector('.settings-header'));
+    if (!dialog || !handle) return;
+
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+    let originLeft = 0;
+    let originTop = 0;
+
+    const onMove = (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      const maxLeft = Math.max(8, window.innerWidth - dialog.offsetWidth - 8);
+      const maxTop = Math.max(8, window.innerHeight - Math.min(dialog.offsetHeight, window.innerHeight - 16) - 8);
+      const left = Math.min(maxLeft, Math.max(8, originLeft + dx));
+      const top = Math.min(maxTop, Math.max(8, originTop + dy));
+      dialog.style.left = `${left}px`;
+      dialog.style.top = `${top}px`;
+      dialog.style.right = 'auto';
+    };
+
+    const onUp = () => {
+      if (!dragging) return;
+      dragging = false;
+      handle.classList.remove('is-dragging');
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+
+    handle.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      if (e.target.closest('button, a, input, select, textarea, label')) return;
+      const rect = dialog.getBoundingClientRect();
+      dragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      originLeft = rect.left;
+      originTop = rect.top;
+      dialog.style.left = `${rect.left}px`;
+      dialog.style.top = `${rect.top}px`;
+      dialog.style.right = 'auto';
+      handle.classList.add('is-dragging');
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      e.preventDefault();
+    });
+  }
+
   let settings = {
     needZh: true,
     needEn: false,
@@ -122,22 +546,46 @@
     customPaperWidthMm: 210,
     customPaperHeightMm: 297,
     wordFontSizePt: 9.5,
+    titleFontSizePt: 14,
+    legendFontSizePt: 8,
+    legendText: '□ 第1天 / □ 第3天 / □ 第5天',
+    checkBoxSizeMm: 3,
+    checkBoxGapMm: 1.2,
+    lastExportDir: '',
+    sheetSort: 'manual',
+    wordSort: 'manual',
+    importMode: 'append',
     pageMarginXMm: 8,
     pageMarginYMm: 10,
     dictSource: 'online',
+    onlineProvider: 'auto',
+    customOnlineApis: [],
     localDictPath: '',
-    localDictFallbackOnline: true,
+    localDictFallbackOnline: false,
+    titleFontFamily: 'simsun',
+    wordFontFamily: 'times',
+    meaningFontFamily: 'sheet',
+    customFonts: [],
     exportShuffle: false,
     exportAnswerPage: false,
+    exportBlankWords: false,
+    exportBlankPracticePages: 0,
+    exportChunkSize: 0,
+    exportChunkColumns: 2,
+    printPreset: null,
     importSelectMeanings: false,
     exportCsvWord: true,
     exportCsvPhoneticUk: true,
     exportCsvPhoneticUs: true,
     exportCsvMeaning: true,
     exportCsvConfirmDialog: false,
-    showHomeQuickSettings: true,
+    exportAskPathEveryTime: true,
+    showHomeQuickSettings: false,
+    onboardingDone: false,
   };
   let saveTimer = null;
+  let hasUnsavedChanges = false;
+  let savesInProgress = 0;
   let meaningManual = false;
   let editingWordId = null;
   let csvImporting = false;
@@ -145,7 +593,7 @@
   let importChoiceResolver = null;
   let previewPageIndex = 0;
   let previewPageCount = 1;
-  let allowPersist = true;
+  let allowPersist = false;
   let printTitlePreviewTimer = null;
   let titleInputComposing = false;
   /** 最近一次成功查询的词（用于搜索框 Enter：未改词则加入，改了则重查） */
@@ -154,6 +602,14 @@
   let audioUkUrl = '';
   /** @type {HTMLAudioElement | null} */
   let activeAudio = null;
+  /** @type {{type:string,payload:any}[]} */
+  let undoStack = [];
+  let importAbortRequested = false;
+  let wordFilterQuery = '';
+  let lastExportPath = '';
+  /** @type {string[]} 最近一次导入失败并已移除的单词，供重试 */
+  const pendingImportReviews = new Map();
+  let reviewSheetId = null;
 
   function uid(prefix = 'id') {
     return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -226,7 +682,7 @@
 
   function exportedBadgeHtml(sheet) {
     if (!isPdfExported(sheet)) return '';
-    return '<span class="badge exported" title="已导出为 PDF">已导出</span>';
+    return '<span class="badge exported-dot-badge" title="已导出为 PDF" aria-label="已导出"></span>';
   }
 
   function syncExportedBadgeUi(sheet = activeSheet()) {
@@ -235,14 +691,16 @@
     }
   }
 
-  /** 纸张内容变动后去掉「已导出」角标 */
+  /** 纸张内容变动：更新时间；若已导出则去掉「已导出」角标 */
   function noteSheetContentChanged(sheet = activeSheet()) {
-    if (!sheet || !sheet.pdfExported) return false;
+    if (!sheet) return false;
+    sheet.updatedAt = new Date().toISOString();
+    if (!sheet.pdfExported) return false;
     sheet.pdfExported = false;
     syncExportedBadgeUi(sheet);
     const row = els.sheetList && els.sheetList.querySelector(`.sheet-item[data-id="${sheet.id}"]`);
     if (row) {
-      const badge = row.querySelector('.badge.exported');
+      const badge = row.querySelector('.badge.exported, .exported-dot-badge');
       if (badge) badge.remove();
     }
     return true;
@@ -267,8 +725,28 @@
 
   function setStatus(el, text, type = '') {
     el.textContent = text || '';
+    el.title = text || '';
     el.classList.toggle('error', type === 'error');
     el.classList.toggle('muted', type === 'muted');
+  }
+
+  function wordKey(word) {
+    return String(word || '').trim().toLowerCase();
+  }
+
+  function countMatchingWords(sheet, word, excludedId) {
+    const key = wordKey(word);
+    if (!sheet || !key) return 0;
+    return sheet.words.filter((entry) => entry.id !== excludedId && wordKey(entry.word) === key).length;
+  }
+
+  function syncDuplicateStatus() {
+    const word = els.editWord.value.trim();
+    const count = els.candidateBox.classList.contains('hidden')
+      ? 0
+      : countMatchingWords(activeSheet(), word, editingWordId);
+    const action = editingWordId ? '可继续保存' : '可继续加入';
+    setStatus(els.duplicateStatus, count ? `「${word}」已有 ${count} 条重复词条，${action}` : '', 'muted');
   }
 
   function clampMeaningCount(n) {
@@ -300,6 +778,375 @@
     const v = Number(n);
     if (!Number.isFinite(v)) return 9.5;
     return Math.round(Math.min(18, Math.max(6, v)) * 2) / 2;
+  }
+
+  function clampTitleFontPt(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return 14;
+    return Math.round(Math.min(28, Math.max(8, v)) * 2) / 2;
+  }
+
+  function clampLegendFontPt(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return 8;
+    return Math.round(Math.min(16, Math.max(6, v)) * 2) / 2;
+  }
+
+  function normalizeLegendLabel(value, fallback) {
+    const s = String(value == null ? '' : value).trim();
+    if (!s) return fallback;
+    return s.slice(0, 12);
+  }
+
+  function clampCheckMm(n, fallback, min = 1.5, max = 8) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return fallback;
+    return Math.round(Math.min(max, Math.max(min, v)) * 10) / 10;
+  }
+
+  const DEFAULT_LEGEND_TEXT = '□ 第1天 / □ 第3天 / □ 第5天';
+  const LEGEND_BOX_TOKEN = '(?:□|☐|◻|▢|\\[\\s?\\]|【\\s?】)';
+
+  function hasLegendBoxMarker(text) {
+    return new RegExp(LEGEND_BOX_TOKEN).test(String(text || ''));
+  }
+
+  function stripLegendBoxes(text) {
+    return String(text == null ? '' : text)
+      .replace(new RegExp(LEGEND_BOX_TOKEN, 'g'), ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function legendPartsFromText(text) {
+    const defaults = ['第1天', '第3天', '第5天'];
+    const raw = stripLegendBoxes(text);
+    const parts = raw
+      ? raw.split(/\s*[\/｜|，,]\s*/).map((s) => s.trim()).filter(Boolean)
+      : [];
+    while (parts.length < 3) parts.push(defaults[parts.length]);
+    return parts.slice(0, 3).map((p, i) => normalizeLegendLabel(p, defaults[i]));
+  }
+
+  function normalizeLegendText(value) {
+    const s = String(value == null ? '' : value).trim();
+    if (!s) return DEFAULT_LEGEND_TEXT;
+    return s.slice(0, 80);
+  }
+
+  function migrateLegendSettings(s) {
+    if (!s || typeof s !== 'object') return;
+    if (s.legendLabel1 || s.legendLabel3 || s.legendLabel5) {
+      const a = normalizeLegendLabel(s.legendLabel1, '第1天');
+      const b = normalizeLegendLabel(s.legendLabel3, '第3天');
+      const c = normalizeLegendLabel(s.legendLabel5, '第5天');
+      // 旧三栏 → 整段（含方块）
+      if (!s.legendText || !hasLegendBoxMarker(s.legendText)) {
+        s.legendText = `□ ${a} / □ ${b} / □ ${c}`;
+      }
+    }
+    if (!s.legendText) {
+      s.legendText = DEFAULT_LEGEND_TEXT;
+    } else {
+      let t = String(s.legendText).trim();
+      // 旧「仅文案、无 □」→ 自动补方块，保持三项可读
+      if (t && !hasLegendBoxMarker(t) && /[\/｜|，,]/.test(t)) {
+        const parts = legendPartsFromText(t);
+        t = `□ ${parts[0]} / □ ${parts[1]} / □ ${parts[2]}`;
+      }
+      s.legendText = normalizeLegendText(t);
+    }
+  }
+
+  function renderLegendContentHtml(text) {
+    const raw = normalizeLegendText(text);
+    const boxHtml = '<span class="check-box" aria-hidden="true"></span>';
+    // 按方块标记切分，把 □ 渲成真实勾选框，其余转义
+    const re = new RegExp(LEGEND_BOX_TOKEN, 'g');
+    let html = '';
+    let last = 0;
+    let m;
+    while ((m = re.exec(raw))) {
+      if (m.index > last) html += escapeHtml(raw.slice(last, m.index));
+      html += boxHtml;
+      last = m.index + m[0].length;
+    }
+    if (last < raw.length) html += escapeHtml(raw.slice(last));
+    return html || escapeHtml(DEFAULT_LEGEND_TEXT);
+  }
+
+  function pushUndo(entry) {
+    undoStack.push(entry);
+    if (undoStack.length > 20) undoStack.shift();
+    syncUndoBtn();
+  }
+
+  function syncUndoBtn() {
+    if (!els.undoBtn) return;
+    const can = undoStack.length > 0;
+    els.undoBtn.disabled = !can;
+    els.undoBtn.classList.remove('hidden');
+    els.undoBtn.title = can
+      ? `撤销上一步（Ctrl+Z）· 还可撤 ${undoStack.length} 步`
+      : '暂无可撤销操作（清空 / 删除 / 导入 / 合并 / 固定排序后可用 Ctrl+Z）';
+  }
+
+  function syncApplyWordSortBtn() {
+    if (!els.applyWordSortBtn) return;
+    const show = normalizeWordSort(settings.wordSort) !== 'manual';
+    els.applyWordSortBtn.classList.toggle('hidden', !show);
+  }
+
+  function syncRetryFailedImportBtn() {
+    if (!els.retryFailedImportBtn) return;
+    const n = pendingImportReviews.get(activeSheetId)?.length || 0;
+    els.retryFailedImportBtn.classList.toggle('hidden', !n);
+    els.retryFailedImportBtn.disabled = !n || csvImporting;
+    els.retryFailedImportBtn.textContent = n ? `处理失败词 (${n})` : '处理失败词';
+  }
+
+  function setMiniMenuOpen(panel, btn, open) {
+    if (!panel) return;
+    panel.classList.toggle('hidden', !open);
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function closeAllMiniMenus() {
+    setMiniMenuOpen(els.sheetActionsPanel, els.sheetActionsBtn, false);
+    setMiniMenuOpen(els.newSheetMenuPanel, els.newSheetMenuBtn, false);
+    setMiniMenuOpen(els.importMenuPanel, els.importMenuBtn, false);
+    setMiniMenuOpen(els.pdfOptionsPanel, els.pdfOptionsBtn, false);
+    setMiniMenuOpen(els.pdfPresetsPanel, els.pdfPresetsBtn, false);
+    setDailyPresetFieldsOpen(false);
+  }
+
+  const PRINT_PRESETS = {
+    exam: {
+      columnCount: 3,
+      wordFontSizePt: 8.5,
+      titleFontSizePt: 12,
+      pageMarginXMm: 8,
+      pageMarginYMm: 8,
+      exportShuffle: true,
+      exportAnswerPage: true,
+      exportBlankWords: false,
+    },
+    daily: {
+      columnCount: 2,
+      wordFontSizePt: 11,
+      titleFontSizePt: 14,
+      pageMarginXMm: 10,
+      pageMarginYMm: 12,
+      exportShuffle: false,
+      exportAnswerPage: false,
+      exportBlankWords: false,
+    },
+    spelling: { exportBlankWords: true },
+  };
+
+  function setDailyPresetFieldsOpen(open) {
+    setMiniMenuOpen(els.dailyPresetFields, els.presetDailyBtn, open);
+  }
+
+  function syncPrintPresetButtons() {
+    const active = settings.printPreset?.name || 'default';
+    for (const [button, name] of [
+      [els.presetDefaultBtn, 'default'],
+      [els.presetExamBtn, 'exam'],
+      [els.presetDailyBtn, 'daily'],
+      [els.presetSpellingBtn, 'spelling'],
+    ]) {
+      button.setAttribute('aria-pressed', String(name === active));
+    }
+  }
+
+  function applyPrintPreset(name) {
+    readSettingsFromUi();
+    const active = settings.printPreset;
+    if ((active?.name || 'default') === name) return;
+
+    if (active && Object.hasOwn(PRINT_PRESETS, active.name)) {
+      for (const [key, value] of Object.entries(PRINT_PRESETS[active.name])) {
+        if (settings[key] === value && Object.hasOwn(active.previous || {}, key)) {
+          settings[key] = active.previous[key];
+        }
+      }
+    }
+
+    const preset = PRINT_PRESETS[name];
+    settings.printPreset = preset
+      ? { name, previous: Object.fromEntries(Object.keys(preset).map((key) => [key, settings[key]])) }
+      : null;
+    if (preset) Object.assign(settings, preset);
+
+    applySettingsToUi();
+    applyPageLayout();
+    noteLayoutSettingsChanged();
+    renderSheetPreview({ resetPage: true });
+    schedulePersist();
+    const messages = {
+      default: '已取消导出预设',
+      exam: '已套用「期末突击」：三列更密 · 乱序 · 答案页',
+      daily: '已套用「每日背诵」：两列略大字 · 不乱序',
+      spelling: '已套用「拼写版」：保留释义，单词留白',
+    };
+    setStatus(els.exportStatus, messages[name], 'muted');
+  }
+
+  function detectLegacyPrintPreset(savedSettings = {}) {
+    const layoutMatches = (name) => Object.entries(PRINT_PRESETS[name])
+      .every(([key, value]) => savedSettings[key] === value);
+    const name = layoutMatches('exam') ? 'exam'
+      : layoutMatches('daily') ? 'daily'
+      : layoutMatches('spelling') ? 'spelling'
+      : null;
+    if (!name) return null;
+    const defaults = productDefaultSettings();
+    return { name, previous: Object.fromEntries(Object.keys(PRINT_PRESETS[name]).map((key) => [key, defaults[key]])) };
+  }
+
+  function clampChunkSize(n) {
+    const v = Math.round(Number(n));
+    if (!Number.isFinite(v) || v <= 0) return 0;
+    return Math.min(200, Math.max(1, v));
+  }
+
+  function currentPdfPagination() {
+    const chunkSize = settings.printPreset?.name === 'daily' ? clampChunkSize(settings.exportChunkSize) : 0;
+    return {
+      chunkSize,
+      columnCount: chunkSize > 0 ? clampColumnCount(settings.exportChunkColumns) : null,
+      balancedColumns: chunkSize > 0,
+    };
+  }
+
+  function normalizePracticePageCount(value) {
+    const count = Number(value);
+    return Number.isSafeInteger(count) && count > 0 ? Math.min(200, count) : 0;
+  }
+
+  function syncPracticePageInputs(count) {
+    for (const input of [els.exportBlankPracticePagesInput, els.settingsBlankPracticePagesInput]) {
+      input.value = String(count);
+    }
+  }
+
+  /** 把词条尽量均分到各列（前几列可多 1 个） */
+  function splitWordsIntoEqualColumns(words, colCount) {
+    const cols = Math.max(1, clampColumnCount(colCount));
+    const list = Array.isArray(words) ? words : [];
+    const buckets = Array.from({ length: cols }, () => []);
+    if (!list.length) return buckets;
+    const base = Math.floor(list.length / cols);
+    const rem = list.length % cols;
+    let i = 0;
+    for (let c = 0; c < cols; c++) {
+      const size = base + (c < rem ? 1 : 0);
+      buckets[c] = list.slice(i, i + size);
+      i += size;
+    }
+    return buckets;
+  }
+
+  function chunkWords(list, size) {
+    const n = clampChunkSize(size);
+    const words = Array.isArray(list) ? list : [];
+    if (!n || !words.length) return words.length ? [words] : [];
+    const out = [];
+    for (let i = 0; i < words.length; i += n) out.push(words.slice(i, i + n));
+    return out;
+  }
+
+  function syncCancelImportBtn() {
+    if (!els.cancelImportBtn) return;
+    els.cancelImportBtn.classList.toggle('hidden', !csvImporting);
+  }
+
+  function rememberExportPath(filePath) {
+    const p = String(filePath || '').trim();
+    if (!p) return;
+    lastExportPath = p;
+    const idx = Math.max(p.lastIndexOf('/'), p.lastIndexOf('\\'));
+    if (idx > 0) {
+      settings.lastExportDir = p.slice(0, idx);
+      if (els.defaultExportDirInput) els.defaultExportDirInput.value = settings.lastExportDir;
+    }
+  }
+
+  function syncCollectHardBtn() {
+    if (!els.collectHardBtn) return;
+    const sheet = activeSheet();
+    const show = Boolean(sheet && normalizeKind(sheet.kind) === 'hard');
+    els.collectHardBtn.classList.toggle('hidden', !show);
+  }
+
+  function productDefaultSettings() {
+    return {
+      needZh: true,
+      needEn: false,
+      useUs: true,
+      useUk: false,
+      markAccent: true,
+      phoneticLeft: true,
+      defaultMeaningCount: 1,
+      paperSize: 'A4',
+      columnCount: 2,
+      customPaperWidthMm: 210,
+      customPaperHeightMm: 297,
+      wordFontSizePt: 9.5,
+      titleFontSizePt: 14,
+      legendFontSizePt: 8,
+      legendText: DEFAULT_LEGEND_TEXT,
+      checkBoxSizeMm: 3,
+      checkBoxGapMm: 1.2,
+      lastExportDir: '',
+      sheetSort: 'manual',
+      wordSort: 'manual',
+      importMode: 'append',
+      pageMarginXMm: 8,
+      pageMarginYMm: 10,
+      dictSource: 'online',
+      onlineProvider: 'auto',
+      localDictPath: '',
+      localDictFallbackOnline: false,
+      titleFontFamily: 'simsun',
+      wordFontFamily: 'times',
+      meaningFontFamily: 'sheet',
+      exportShuffle: false,
+      exportAnswerPage: false,
+      exportBlankWords: false,
+      exportBlankPracticePages: 0,
+      exportChunkSize: 0,
+      exportChunkColumns: 2,
+      printPreset: null,
+      importSelectMeanings: false,
+      exportCsvWord: true,
+      exportCsvPhoneticUk: true,
+      exportCsvPhoneticUs: true,
+      exportCsvMeaning: true,
+      exportCsvConfirmDialog: false,
+      exportAskPathEveryTime: true,
+      showHomeQuickSettings: false,
+      onboardingDone: false,
+    };
+  }
+
+  async function resetSettingsToDefaults() {
+    const keepFonts = normalizeCustomFonts(settings.customFonts);
+    const keepApis = normalizeCustomOnlineApis(settings.customOnlineApis);
+    settings = {
+      ...productDefaultSettings(),
+      customFonts: keepFonts,
+      customOnlineApis: keepApis,
+    };
+    applySettingsToUi();
+    await syncCustomFontsFromSettings();
+    syncPhoneticFieldsVisibility();
+    syncPhoneticAlignClass();
+    noteLayoutSettingsChanged();
+    renderAll();
+    schedulePersist();
+    setStatus(els.exportStatus, '已恢复默认设置');
   }
 
   function clampMarginMm(n, fallback) {
@@ -341,11 +1188,18 @@
     const paper = currentPaper();
     const cols = clampColumnCount(settings.columnCount);
     const wordPt = clampWordFontPt(settings.wordFontSizePt);
+    const titlePt = clampTitleFontPt(settings.titleFontSizePt);
+    const legendPt = clampLegendFontPt(settings.legendFontSizePt);
     const marginX = clampMarginMm(settings.pageMarginXMm, 8);
     const marginY = clampMarginMm(settings.pageMarginYMm, 10);
     settings.paperSize = paper.id;
     settings.columnCount = cols;
     settings.wordFontSizePt = wordPt;
+    settings.titleFontSizePt = titlePt;
+    settings.legendFontSizePt = legendPt;
+    migrateLegendSettings(settings);
+    settings.checkBoxSizeMm = clampCheckMm(settings.checkBoxSizeMm, 3, 1.5, 8);
+    settings.checkBoxGapMm = clampCheckMm(settings.checkBoxGapMm, 1.2, 0.2, 4);
     settings.pageMarginXMm = marginX;
     settings.pageMarginYMm = marginY;
 
@@ -354,8 +1208,18 @@
     root.style.setProperty('--page-h', `${paper.heightMm}mm`);
     root.style.setProperty('--sheet-cols', String(cols));
     root.style.setProperty('--entry-word-size', `${wordPt}pt`);
+    root.style.setProperty('--sheet-title-size', `${titlePt}pt`);
+    root.style.setProperty('--legend-size', `${legendPt}pt`);
+    root.style.setProperty('--check-size', `${settings.checkBoxSizeMm}mm`);
+    root.style.setProperty('--check-gap', `${settings.checkBoxGapMm}mm`);
     root.style.setProperty('--sheet-pad-x', `${marginX}mm`);
     root.style.setProperty('--sheet-pad-y', `${marginY}mm`);
+    settings.titleFontFamily = normalizeFontFamily(settings.titleFontFamily, 'simsun');
+    settings.wordFontFamily = normalizeFontFamily(settings.wordFontFamily, 'times');
+    settings.meaningFontFamily = normalizeFontFamily(settings.meaningFontFamily, 'sheet');
+    root.style.setProperty('--font-title', fontStack(settings.titleFontFamily, 'simsun'));
+    root.style.setProperty('--font-word', fontStack(settings.wordFontFamily, 'times'));
+    root.style.setProperty('--font-meaning', fontStack(settings.meaningFontFamily, 'sheet'));
     document.body.dataset.paper = paper.id;
     document.body.dataset.cols = String(cols);
 
@@ -365,6 +1229,8 @@
 
   function readSettingsFromUi() {
     settings = {
+      printPreset: settings.printPreset,
+      onboardingDone: settings.onboardingDone === true,
       needZh: els.needZhToggle.checked,
       needEn: els.needEnToggle.checked,
       useUs: els.useUsToggle.checked,
@@ -391,6 +1257,43 @@
       wordFontSizePt: clampWordFontPt(
         els.wordFontSizeInput ? els.wordFontSizeInput.value : settings.wordFontSizePt
       ),
+      titleFontSizePt: clampTitleFontPt(
+        els.titleFontSizeInput ? els.titleFontSizeInput.value : settings.titleFontSizePt
+      ),
+      legendFontSizePt: clampLegendFontPt(
+        els.legendFontSizeInput ? els.legendFontSizeInput.value : settings.legendFontSizePt
+      ),
+      legendText: normalizeLegendText(
+        els.legendTextInput ? els.legendTextInput.value : settings.legendText
+      ),
+      checkBoxSizeMm: clampCheckMm(
+        els.checkBoxSizeInput ? els.checkBoxSizeInput.value : settings.checkBoxSizeMm,
+        3,
+        1.5,
+        8
+      ),
+      checkBoxGapMm: clampCheckMm(
+        els.checkBoxGapInput ? els.checkBoxGapInput.value : settings.checkBoxGapMm,
+        1.2,
+        0.2,
+        4
+      ),
+      lastExportDir: String(settings.lastExportDir || ''),
+      sheetSort:
+        els.sheetSortSelect && ['manual', 'name', 'updated'].includes(els.sheetSortSelect.value)
+          ? els.sheetSortSelect.value
+          : settings.sheetSort === 'name' || settings.sheetSort === 'updated'
+            ? settings.sheetSort
+            : 'manual',
+      wordSort: normalizeWordSort(
+        els.wordSortSelect ? els.wordSortSelect.value : settings.wordSort
+      ),
+      importMode: (() => {
+        const fromQuick = els.importModeSelect && els.importModeSelect.value;
+        const fromSettings = els.importModeSelectSettings && els.importModeSelectSettings.value;
+        const v = fromSettings || fromQuick || settings.importMode;
+        return v === 'new' ? 'new' : 'append';
+      })(),
       pageMarginXMm: clampMarginMm(
         els.pageMarginXInput ? els.pageMarginXInput.value : settings.pageMarginXMm,
         8
@@ -400,18 +1303,47 @@
         10
       ),
       dictSource: els.dictSourceSelect && els.dictSourceSelect.value === 'local' ? 'local' : 'online',
+      onlineProvider: normalizeOnlineProvider(
+        els.onlineProviderSelect && els.onlineProviderSelect.value !== '__add_custom__'
+          ? els.onlineProviderSelect.value
+          : settings.onlineProvider
+      ),
+      customOnlineApis: normalizeCustomOnlineApis(settings.customOnlineApis),
       localDictPath: els.localDictPathInput
         ? String(els.localDictPathInput.value || '').trim()
         : settings.localDictPath || '',
       localDictFallbackOnline: els.localDictFallbackToggle
         ? els.localDictFallbackToggle.checked
-        : settings.localDictFallbackOnline !== false,
+        : settings.localDictFallbackOnline === true,
+      titleFontFamily: normalizeFontFamily(
+        els.titleFontSelect ? els.titleFontSelect.value : settings.titleFontFamily,
+        'simsun'
+      ),
+      wordFontFamily: normalizeFontFamily(
+        els.wordFontSelect ? els.wordFontSelect.value : settings.wordFontFamily,
+        'times'
+      ),
+      meaningFontFamily: normalizeFontFamily(
+        els.meaningFontSelect ? els.meaningFontSelect.value : settings.meaningFontFamily,
+        'sheet'
+      ),
+      customFonts: normalizeCustomFonts(settings.customFonts),
       exportShuffle: els.exportShuffleToggle
         ? els.exportShuffleToggle.checked
         : Boolean(settings.exportShuffle),
       exportAnswerPage: els.exportAnswerPageToggle
         ? els.exportAnswerPageToggle.checked
         : Boolean(settings.exportAnswerPage),
+      exportBlankWords: els.exportBlankWordsToggle
+        ? els.exportBlankWordsToggle.checked
+        : Boolean(settings.exportBlankWords),
+      exportBlankPracticePages: normalizePracticePageCount(els.exportBlankPracticePagesInput.value),
+      exportChunkSize: els.exportChunkSizeInput
+        ? clampChunkSize(els.exportChunkSizeInput.value)
+        : clampChunkSize(settings.exportChunkSize),
+      exportChunkColumns: els.exportChunkColsSelect
+        ? clampColumnCount(els.exportChunkColsSelect.value)
+        : clampColumnCount(settings.exportChunkColumns || settings.columnCount),
       importSelectMeanings: els.importSelectMeaningsToggle
         ? els.importSelectMeaningsToggle.checked
         : Boolean(settings.importSelectMeanings),
@@ -430,9 +1362,15 @@
       exportCsvConfirmDialog: els.exportCsvConfirmDialogToggle
         ? els.exportCsvConfirmDialogToggle.checked
         : Boolean(settings.exportCsvConfirmDialog),
+      exportAskPathEveryTime: els.exportAskPathToggle
+        ? els.exportAskPathToggle.checked
+        : settings.exportAskPathEveryTime !== false,
+      lastExportDir: els.defaultExportDirInput
+        ? String(els.defaultExportDirInput.value || '').trim()
+        : String(settings.lastExportDir || ''),
       showHomeQuickSettings: els.showHomeQuickSettingsToggle
         ? els.showHomeQuickSettingsToggle.checked
-        : settings.showHomeQuickSettings !== false,
+        : Boolean(settings.showHomeQuickSettings),
     };
     if (els.defaultMeaningCountInput) {
       els.defaultMeaningCountInput.value = String(settings.defaultMeaningCount);
@@ -442,16 +1380,44 @@
     if (els.customPaperWidthInput) els.customPaperWidthInput.value = String(settings.customPaperWidthMm);
     if (els.customPaperHeightInput) els.customPaperHeightInput.value = String(settings.customPaperHeightMm);
     if (els.wordFontSizeInput) els.wordFontSizeInput.value = String(settings.wordFontSizePt);
+    if (els.titleFontSizeInput) els.titleFontSizeInput.value = String(settings.titleFontSizePt);
+    if (els.legendFontSizeInput) els.legendFontSizeInput.value = String(settings.legendFontSizePt);
+    if (els.legendTextInput) els.legendTextInput.value = settings.legendText;
+    if (els.checkBoxSizeInput) els.checkBoxSizeInput.value = String(settings.checkBoxSizeMm);
+    if (els.checkBoxGapInput) els.checkBoxGapInput.value = String(settings.checkBoxGapMm);
+    if (els.sheetSortSelect) els.sheetSortSelect.value = settings.sheetSort || 'manual';
+    if (els.wordSortSelect) els.wordSortSelect.value = normalizeWordSort(settings.wordSort);
+    if (els.importModeSelect) els.importModeSelect.value = settings.importMode === 'new' ? 'new' : 'append';
+    if (els.importModeSelectSettings) {
+      els.importModeSelectSettings.value = settings.importMode === 'new' ? 'new' : 'append';
+    }
     if (els.pageMarginXInput) els.pageMarginXInput.value = String(settings.pageMarginXMm);
     if (els.pageMarginYInput) els.pageMarginYInput.value = String(settings.pageMarginYMm);
     if (els.dictSourceSelect) els.dictSourceSelect.value = settings.dictSource;
+    rebuildOnlineProviderSelect(settings.onlineProvider);
+    renderCustomOnlineApiList();
+    if (els.titleFontSelect) els.titleFontSelect.value = settings.titleFontFamily;
+    if (els.wordFontSelect) els.wordFontSelect.value = settings.wordFontFamily;
+    if (els.meaningFontSelect) els.meaningFontSelect.value = settings.meaningFontFamily;
     if (els.localDictPathInput) els.localDictPathInput.value = settings.localDictPath || '';
     if (els.localDictFallbackToggle) {
-      els.localDictFallbackToggle.checked = settings.localDictFallbackOnline !== false;
+      els.localDictFallbackToggle.checked = settings.localDictFallbackOnline === true;
     }
     if (els.exportShuffleToggle) els.exportShuffleToggle.checked = Boolean(settings.exportShuffle);
     if (els.exportAnswerPageToggle) {
       els.exportAnswerPageToggle.checked = Boolean(settings.exportAnswerPage);
+    }
+    if (els.exportBlankWordsToggle) {
+      els.exportBlankWordsToggle.checked = Boolean(settings.exportBlankWords);
+    }
+    syncPracticePageInputs(normalizePracticePageCount(settings.exportBlankPracticePages));
+    if (els.exportChunkSizeInput) {
+      els.exportChunkSizeInput.value = String(clampChunkSize(settings.exportChunkSize));
+    }
+    if (els.exportChunkColsSelect) {
+      els.exportChunkColsSelect.value = String(
+        clampColumnCount(settings.exportChunkColumns || settings.columnCount)
+      );
     }
     if (els.importSelectMeaningsToggle) {
       els.importSelectMeaningsToggle.checked = Boolean(settings.importSelectMeanings);
@@ -469,12 +1435,21 @@
     if (els.exportCsvConfirmDialogToggle) {
       els.exportCsvConfirmDialogToggle.checked = Boolean(settings.exportCsvConfirmDialog);
     }
+    if (els.exportAskPathToggle) {
+      els.exportAskPathToggle.checked = settings.exportAskPathEveryTime !== false;
+    }
+    if (els.defaultExportDirInput) {
+      els.defaultExportDirInput.value = String(settings.lastExportDir || '');
+    }
     if (els.showHomeQuickSettingsToggle) {
-      els.showHomeQuickSettingsToggle.checked = settings.showHomeQuickSettings !== false;
+      els.showHomeQuickSettingsToggle.checked = settings.showHomeQuickSettings === true;
     }
     syncPhoneticTogglesAcrossUi();
     syncHomeQuickSettingsVisibility();
     syncLocalDictFieldsVisibility();
+    syncApplyWordSortBtn();
+    syncRetryFailedImportBtn();
+    syncCollectHardBtn();
     applyPageLayout();
   }
 
@@ -491,7 +1466,7 @@
   }
 
   function syncHomeQuickSettingsVisibility() {
-    const show = settings.showHomeQuickSettings !== false;
+    const show = settings.showHomeQuickSettings === true;
     if (els.showHomeQuickSettingsToggle) els.showHomeQuickSettingsToggle.checked = show;
     if (!els.quickSettingsBody || !els.toggleQuickSettingsBtn) return;
     // 总开关关闭：整块（含折叠按钮）隐藏
@@ -503,17 +1478,29 @@
       return;
     }
     bar && bar.classList.remove('hidden');
-    // 展开状态记在按钮 aria-expanded；默认展开
-    const expanded = els.toggleQuickSettingsBtn.getAttribute('aria-expanded') !== 'false';
+    // 展开状态记在按钮 aria-expanded；默认收起
+    const expanded = els.toggleQuickSettingsBtn.getAttribute('aria-expanded') === 'true';
     els.quickSettingsBody.classList.toggle('hidden', !expanded);
   }
 
   function syncLocalDictFieldsVisibility() {
     if (!els.localDictFields || !els.dictSourceSelect) return;
-    els.localDictFields.classList.toggle('hidden', els.dictSourceSelect.value !== 'local');
+    const isLocal = els.dictSourceSelect.value === 'local';
+    els.localDictFields.classList.toggle('hidden', !isLocal);
+    if (els.onlineProviderField) {
+      // 本地模式下仍可选接口：用于「未命中回退在线」
+      els.onlineProviderField.classList.toggle('is-fallback-only', isLocal);
+    }
+    const pathVal = els.localDictPathInput
+      ? String(els.localDictPathInput.value || '').trim()
+      : String(settings.localDictPath || '').trim();
+    if (els.localDictEmpty) {
+      els.localDictEmpty.classList.toggle('hidden', !(isLocal && !pathVal));
+    }
   }
 
   function applySettingsToUi() {
+    syncPrintPresetButtons();
     els.needZhToggle.checked = settings.needZh !== false;
     els.needEnToggle.checked = Boolean(settings.needEn);
     els.useUsToggle.checked = settings.useUs !== false;
@@ -526,20 +1513,49 @@
     settings.customPaperWidthMm = clampPaperMm(settings.customPaperWidthMm, 210);
     settings.customPaperHeightMm = clampPaperMm(settings.customPaperHeightMm, 297);
     settings.wordFontSizePt = clampWordFontPt(settings.wordFontSizePt);
+    settings.titleFontSizePt = clampTitleFontPt(settings.titleFontSizePt);
+    settings.legendFontSizePt = clampLegendFontPt(settings.legendFontSizePt);
+    migrateLegendSettings(settings);
+    settings.checkBoxSizeMm = clampCheckMm(settings.checkBoxSizeMm, 3, 1.5, 8);
+    settings.checkBoxGapMm = clampCheckMm(settings.checkBoxGapMm, 1.2, 0.2, 4);
+    settings.lastExportDir = String(settings.lastExportDir || '');
+    settings.sheetSort =
+      settings.sheetSort === 'name' || settings.sheetSort === 'updated' ? settings.sheetSort : 'manual';
+    settings.wordSort = normalizeWordSort(settings.wordSort);
+    settings.importMode = settings.importMode === 'new' ? 'new' : 'append';
     settings.pageMarginXMm = clampMarginMm(settings.pageMarginXMm, 8);
     settings.pageMarginYMm = clampMarginMm(settings.pageMarginYMm, 10);
     settings.dictSource = settings.dictSource === 'local' ? 'local' : 'online';
+    settings.customOnlineApis = normalizeCustomOnlineApis(settings.customOnlineApis);
+    settings.onlineProvider = normalizeOnlineProvider(settings.onlineProvider);
     settings.localDictPath = String(settings.localDictPath || '');
-    settings.localDictFallbackOnline = settings.localDictFallbackOnline !== false;
+    settings.localDictFallbackOnline = settings.localDictFallbackOnline === true;
+    settings.customFonts = normalizeCustomFonts(settings.customFonts);
+    // 旧版 default：标题→宋体、单词→Times；显式「混合衬线」为 sheet
+    if (settings.titleFontFamily === 'default') settings.titleFontFamily = 'simsun';
+    if (settings.wordFontFamily === 'default') settings.wordFontFamily = 'times';
+    if (settings.meaningFontFamily === 'default') settings.meaningFontFamily = 'sheet';
+    settings.titleFontFamily = normalizeFontFamily(settings.titleFontFamily, 'simsun');
+    settings.wordFontFamily = normalizeFontFamily(settings.wordFontFamily, 'times');
+    settings.meaningFontFamily = normalizeFontFamily(settings.meaningFontFamily, 'sheet');
     settings.exportShuffle = Boolean(settings.exportShuffle);
     settings.exportAnswerPage = Boolean(settings.exportAnswerPage);
+    settings.exportBlankWords = Boolean(settings.exportBlankWords);
+    settings.exportBlankPracticePages = normalizePracticePageCount(settings.exportBlankPracticePages);
+    settings.exportChunkSize = clampChunkSize(settings.exportChunkSize);
+    settings.exportChunkColumns = clampColumnCount(
+      settings.exportChunkColumns || settings.columnCount
+    );
     settings.importSelectMeanings = Boolean(settings.importSelectMeanings);
     settings.exportCsvWord = settings.exportCsvWord !== false;
     settings.exportCsvPhoneticUk = settings.exportCsvPhoneticUk !== false;
     settings.exportCsvPhoneticUs = settings.exportCsvPhoneticUs !== false;
     settings.exportCsvMeaning = settings.exportCsvMeaning !== false;
     settings.exportCsvConfirmDialog = Boolean(settings.exportCsvConfirmDialog);
-    settings.showHomeQuickSettings = settings.showHomeQuickSettings !== false;
+    settings.exportAskPathEveryTime = settings.exportAskPathEveryTime !== false;
+    settings.lastExportDir = String(settings.lastExportDir || '');
+    settings.showHomeQuickSettings = settings.showHomeQuickSettings === true;
+    settings.onboardingDone = settings.onboardingDone === true;
     if (els.defaultMeaningCountInput) {
       els.defaultMeaningCountInput.value = String(settings.defaultMeaningCount);
     }
@@ -548,15 +1564,39 @@
     if (els.customPaperWidthInput) els.customPaperWidthInput.value = String(settings.customPaperWidthMm);
     if (els.customPaperHeightInput) els.customPaperHeightInput.value = String(settings.customPaperHeightMm);
     if (els.wordFontSizeInput) els.wordFontSizeInput.value = String(settings.wordFontSizePt);
+    if (els.titleFontSizeInput) els.titleFontSizeInput.value = String(settings.titleFontSizePt);
+    if (els.legendFontSizeInput) els.legendFontSizeInput.value = String(settings.legendFontSizePt);
+    if (els.legendTextInput) els.legendTextInput.value = settings.legendText;
+    if (els.checkBoxSizeInput) els.checkBoxSizeInput.value = String(settings.checkBoxSizeMm);
+    if (els.checkBoxGapInput) els.checkBoxGapInput.value = String(settings.checkBoxGapMm);
+    if (els.sheetSortSelect) els.sheetSortSelect.value = settings.sheetSort || 'manual';
+    if (els.wordSortSelect) els.wordSortSelect.value = settings.wordSort || 'manual';
+    if (els.importModeSelect) els.importModeSelect.value = settings.importMode === 'new' ? 'new' : 'append';
+    if (els.importModeSelectSettings) {
+      els.importModeSelectSettings.value = settings.importMode === 'new' ? 'new' : 'append';
+    }
     if (els.pageMarginXInput) els.pageMarginXInput.value = String(settings.pageMarginXMm);
     if (els.pageMarginYInput) els.pageMarginYInput.value = String(settings.pageMarginYMm);
     if (els.dictSourceSelect) els.dictSourceSelect.value = settings.dictSource;
+    rebuildOnlineProviderSelect(settings.onlineProvider);
+    renderCustomOnlineApiList();
+    if (els.titleFontSelect) els.titleFontSelect.value = settings.titleFontFamily;
+    if (els.wordFontSelect) els.wordFontSelect.value = settings.wordFontFamily;
+    if (els.meaningFontSelect) els.meaningFontSelect.value = settings.meaningFontFamily;
     if (els.localDictPathInput) els.localDictPathInput.value = settings.localDictPath;
     if (els.localDictFallbackToggle) {
       els.localDictFallbackToggle.checked = settings.localDictFallbackOnline;
     }
     if (els.exportShuffleToggle) els.exportShuffleToggle.checked = settings.exportShuffle;
     if (els.exportAnswerPageToggle) els.exportAnswerPageToggle.checked = settings.exportAnswerPage;
+    if (els.exportBlankWordsToggle) els.exportBlankWordsToggle.checked = settings.exportBlankWords;
+    syncPracticePageInputs(settings.exportBlankPracticePages);
+    if (els.exportChunkSizeInput) {
+      els.exportChunkSizeInput.value = String(settings.exportChunkSize || 0);
+    }
+    if (els.exportChunkColsSelect) {
+      els.exportChunkColsSelect.value = String(settings.exportChunkColumns || 2);
+    }
     if (els.importSelectMeaningsToggle) {
       els.importSelectMeaningsToggle.checked = settings.importSelectMeanings;
     }
@@ -571,6 +1611,12 @@
     if (els.exportCsvConfirmDialogToggle) {
       els.exportCsvConfirmDialogToggle.checked = settings.exportCsvConfirmDialog;
     }
+    if (els.exportAskPathToggle) {
+      els.exportAskPathToggle.checked = settings.exportAskPathEveryTime !== false;
+    }
+    if (els.defaultExportDirInput) {
+      els.defaultExportDirInput.value = String(settings.lastExportDir || '');
+    }
     if (els.showHomeQuickSettingsToggle) {
       els.showHomeQuickSettingsToggle.checked = settings.showHomeQuickSettings;
     }
@@ -579,6 +1625,10 @@
     syncLocalDictFieldsVisibility();
     syncPhoneticFieldsVisibility();
     syncPhoneticAlignClass();
+    syncApplyWordSortBtn();
+    syncRetryFailedImportBtn();
+    syncCollectHardBtn();
+    syncUndoBtn();
     applyPageLayout();
   }
 
@@ -644,7 +1694,34 @@
     return `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(w)}&type=${type}`;
   }
 
+  function speakButtonFor(accent) {
+    return accent === 'uk' ? els.playUkBtn : els.playUsBtn;
+  }
+
+  function clearSpeakPlaying() {
+    [els.playUsBtn, els.playUkBtn].forEach((btn) => {
+      if (!btn) return;
+      btn.classList.remove('is-playing');
+      btn.setAttribute('aria-pressed', 'false');
+      const idleLabel = btn.id === 'playUkBtn' ? '朗读英式发音' : '朗读美式发音';
+      btn.title = idleLabel;
+      btn.setAttribute('aria-label', idleLabel);
+    });
+  }
+
+  function setSpeakPlaying(accent, playing) {
+    clearSpeakPlaying();
+    if (!playing) return;
+    const btn = speakButtonFor(accent);
+    if (!btn) return;
+    btn.classList.add('is-playing');
+    btn.setAttribute('aria-pressed', 'true');
+    btn.title = '停止播放';
+    btn.setAttribute('aria-label', '停止播放');
+  }
+
   function stopPronunciation() {
+    clearSpeakPlaying();
     if (!activeAudio) return;
     try {
       activeAudio.pause();
@@ -656,6 +1733,12 @@
   }
 
   async function playPronunciation(accent) {
+    const btn = speakButtonFor(accent);
+    if (btn && btn.classList.contains('is-playing') && activeAudio) {
+      stopPronunciation();
+      return;
+    }
+
     const word = (els.editWord.value || els.wordInput.value || '').trim();
     let url = accent === 'uk' ? audioUkUrl : audioUsUrl;
     if (!url) url = youdaoVoiceUrl(word, accent);
@@ -666,17 +1749,49 @@
     stopPronunciation();
     const audio = new Audio(url);
     activeAudio = audio;
+    const onDone = () => {
+      if (activeAudio === audio) activeAudio = null;
+      clearSpeakPlaying();
+    };
+    audio.addEventListener('ended', onDone);
+    audio.addEventListener('error', onDone);
+    setSpeakPlaying(accent, true);
     try {
       await audio.play();
     } catch (err) {
-      if (activeAudio === audio) activeAudio = null;
+      onDone();
       setStatus(els.lookupStatus, `发音失败：${err.message || err}`, 'error');
+    }
+  }
+
+  let activeSettingsTab = 'display';
+
+  function setSettingsTab(tabId) {
+    const id = String(tabId || 'display');
+    activeSettingsTab = id;
+    const nav = els.settingsNav || (els.settingsDialog && els.settingsDialog.querySelector('#settingsNav'));
+    if (nav) {
+      nav.querySelectorAll('[data-settings-tab]').forEach((btn) => {
+        const on = btn.getAttribute('data-settings-tab') === id;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    if (els.settingsDialog) {
+      els.settingsDialog.querySelectorAll('[data-settings-panel]').forEach((panel) => {
+        const on = panel.getAttribute('data-settings-panel') === id;
+        panel.classList.toggle('is-active', on);
+        if (on) panel.removeAttribute('hidden');
+        else panel.setAttribute('hidden', '');
+      });
     }
   }
 
   function openSettings() {
     if (!els.settingsDialog) return;
-    if (typeof els.settingsDialog.showModal === 'function') els.settingsDialog.showModal();
+    setSettingsTab(activeSettingsTab || 'display');
+    // 非模态：可对着右侧预览改设置；标题栏可拖动
+    if (typeof els.settingsDialog.show === 'function') els.settingsDialog.show();
     else els.settingsDialog.setAttribute('open', '');
   }
 
@@ -684,6 +1799,10 @@
     if (!els.settingsDialog) return;
     if (typeof els.settingsDialog.close === 'function') els.settingsDialog.close();
     else els.settingsDialog.removeAttribute('open');
+  }
+
+  function isSettingsOpen() {
+    return Boolean(els.settingsDialog && (els.settingsDialog.open || els.settingsDialog.hasAttribute('open')));
   }
 
   function syncPhoneticAlignClass() {
@@ -696,27 +1815,42 @@
     els.phoneticUkField.classList.toggle('hidden', !els.useUkToggle.checked);
   }
 
-  async function persist() {
-    if (!allowPersist) return;
-    const sheet = activeSheet();
-    if (sheet) sheet.updatedAt = new Date().toISOString();
-    readSettingsFromUi();
+  async function persist(opts = {}) {
+    if (!allowPersist) return true;
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    hasUnsavedChanges = false;
+    savesInProgress += 1;
+    // 不在此刷新 sheet.updatedAt：仅改设置时不应影响「按更新」排序
     try {
-      const res = await window.api.saveData({ sheets, activeSheetId, settings });
+      readSettingsFromUi();
+      const pendingImports = [...pendingImportReviews].filter(([id]) => sheets.some((sheet) => sheet.id === id));
+      const res = await window.api.saveData({ sheets, activeSheetId, settings, pendingImports });
       if (res && res.ok) {
-        const t = res.updatedAt ? new Date(res.updatedAt).toLocaleString() : '';
-        setStatus(els.saveStatus, t ? `已保存 · ${t}` : '已保存', 'muted');
+        if (opts.announce) setStatus(els.saveStatus, '已保存', 'muted');
+        else if (els.saveStatus.classList.contains('error')) setStatus(els.saveStatus, '', 'muted');
+        return true;
       }
+      throw new Error(res?.error || '未知错误');
     } catch (err) {
+      hasUnsavedChanges = true;
       setStatus(els.saveStatus, `保存失败：${err.message || err}`, 'error');
+      return false;
+    } finally {
+      savesInProgress -= 1;
     }
   }
 
   function schedulePersist() {
     if (!allowPersist) return;
+    hasUnsavedChanges = true;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(persist, 250);
   }
+
+  window.__flushStore = () => (
+    hasUnsavedChanges || savesInProgress > 0 ? persist() : true
+  );
 
   function parsePos(text) {
     const m = String(text || '').match(/^([a-z]+)\.\s*/i);
@@ -888,6 +2022,8 @@
 
     syncMeaningFromChoices();
     els.candidateBox.classList.remove('hidden');
+    syncDuplicateStatus();
+    els.addWordBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
   function beginEditWord(id) {
@@ -912,6 +2048,7 @@
     els.enChoices.innerHTML = '';
     els.zhChoices.innerHTML = '';
     els.candidateBox.classList.remove('hidden');
+    syncDuplicateStatus();
     setStatus(els.lookupStatus, `编辑：${word.word || ''} · 改拼写后回车可重查并覆盖`);
     // 下一帧再聚焦，避免与预览点击抢焦点导致偶发无法选中
     requestAnimationFrame(() => {
@@ -927,6 +2064,7 @@
   function hideCandidate() {
     stopPronunciation();
     els.candidateBox.classList.add('hidden');
+    syncDuplicateStatus();
     els.enChoices.innerHTML = '';
     els.zhChoices.innerHTML = '';
     els.editMeaning.value = '';
@@ -951,7 +2089,14 @@
     });
   }
 
+  function blockWhileImporting() {
+    if (!csvImporting) return false;
+    setStatus(els.exportStatus, '请等导入完成，或先取消导入', 'muted');
+    return true;
+  }
+
   async function lookup() {
+    if (els.lookupBtn.disabled || blockWhileImporting()) return;
     const word = els.wordInput.value.trim();
     if (!word) {
       setStatus(els.lookupStatus, '请输入单词', 'error');
@@ -980,6 +2125,8 @@
         needEn,
         needZh,
         dictSource: settings.dictSource,
+        onlineProvider: settings.onlineProvider,
+        customOnlineApis: settings.customOnlineApis,
         localDictPath: settings.localDictPath,
         localDictFallbackOnline: settings.localDictFallbackOnline,
       });
@@ -1000,12 +2147,13 @@
         return;
       }
       showCandidate(res, candOpts);
+      const providerHint = onlineProviderLabel(res.onlineProvider || settings.onlineProvider);
       const srcHint =
         res.source === 'local'
           ? '本地词库'
           : res.source === 'online-fallback'
-            ? '在线回退'
-            : '在线';
+            ? `在线回退（${providerHint}）`
+            : `在线（${providerHint}）`;
       setStatus(
         els.lookupStatus,
         preserveEditing
@@ -1047,6 +2195,7 @@
   }
 
   function addCurrentWord() {
+    if (csvImporting && !importChoiceResolver) return;
     const sheet = activeSheet();
     if (!sheet) return;
     const word = els.editWord.value.trim();
@@ -1067,6 +2216,8 @@
       meaning: els.editMeaning.value.trim(),
     };
 
+    const duplicateCount = countMatchingWords(sheet, word, editingWordId);
+    const duplicateNote = duplicateCount ? ` · 此前已有 ${duplicateCount} 条同名单词` : '';
     if (editingWordId) {
       const target = sheet.words.find((w) => w.id === editingWordId);
       if (!target) return;
@@ -1075,14 +2226,9 @@
       target.lookupFailed = !String(payload.meaning || '').trim();
       noteSheetContentChanged(sheet);
       hideCandidate();
-      setStatus(els.lookupStatus, wasOverwrite ? `已覆盖：${word}` : `已保存：${word}`);
+      setStatus(els.lookupStatus, `${wasOverwrite ? '已覆盖' : '已保存'}：${word}${duplicateNote}`);
       els.wordInput.value = '';
     } else {
-      const dup = sheet.words.find((w) => String(w.word || '').toLowerCase() === word.toLowerCase());
-      if (dup && !confirm(`「${word}」已在列表中，仍要加入？`)) {
-        if (csvImporting) resolveImportChoice('skip');
-        return;
-      }
       sheet.words.push({
         id: uid('w'),
         ...payload,
@@ -1091,7 +2237,7 @@
       noteSheetContentChanged(sheet);
       els.wordInput.value = '';
       hideCandidate();
-      setStatus(els.lookupStatus, `已加入：${word}`);
+      setStatus(els.lookupStatus, `已加入：${word}${duplicateNote}`);
     }
 
     renderAll();
@@ -1111,7 +2257,15 @@
   function removeWord(id) {
     const sheet = activeSheet();
     if (!sheet) return;
-    sheet.words = sheet.words.filter((w) => w.id !== id);
+    const idx = sheet.words.findIndex((w) => w.id === id);
+    if (idx < 0) return;
+    const removed = sheet.words[idx];
+    pushUndo({
+      type: 'remove-words',
+      sheetId: sheet.id,
+      words: [{ index: idx, word: JSON.parse(JSON.stringify(removed)) }],
+    });
+    sheet.words.splice(idx, 1);
     noteSheetContentChanged(sheet);
     renderAll();
     schedulePersist();
@@ -1120,6 +2274,14 @@
   function moveWord(id, dir) {
     const sheet = activeSheet();
     if (!sheet) return;
+    if (normalizeWordSort(settings.wordSort) !== 'manual') {
+      setStatus(els.exportStatus, '当前为自动排序，请先切到「排序：手动」再调整顺序', 'muted');
+      return;
+    }
+    if (String(wordFilterQuery || '').trim()) {
+      setStatus(els.exportStatus, '筛选中无法调整顺序，请先清空筛选', 'muted');
+      return;
+    }
     const i = sheet.words.findIndex((w) => w.id === id);
     if (i < 0) return;
     const j = i + dir;
@@ -1130,6 +2292,89 @@
     noteSheetContentChanged(sheet);
     renderAll();
     schedulePersist();
+  }
+
+  function toggleHardWord(id) {
+    const sheet = activeSheet();
+    if (!sheet) return;
+    const w = sheet.words.find((x) => x.id === id);
+    if (!w) return;
+    w.hard = !w.hard;
+    noteSheetContentChanged(sheet);
+    renderSheetPreview();
+    schedulePersist();
+    setStatus(
+      els.exportStatus,
+      w.hard ? `已标为难词：${w.word}` : `已取消难词：${w.word}`,
+      'muted'
+    );
+  }
+
+  function collectHardWords() {
+    if (blockWhileImporting()) return;
+    const sheet = activeSheet();
+    if (!sheet || normalizeKind(sheet.kind) !== 'hard') {
+      setStatus(els.exportStatus, '请先切换到难记纸再收集', 'muted');
+      return;
+    }
+    const already = new Set(
+      sheet.words
+        .map((w) =>
+          String(w && w.word ? w.word : '')
+            .trim()
+            .toLowerCase()
+        )
+        .filter(Boolean)
+    );
+    /** @type {Map<string, any>} */
+    const byKey = new Map();
+    for (const src of sheets) {
+      if (!src || !Array.isArray(src.words)) continue;
+      for (const w of src.words) {
+        if (!w || !w.hard) continue;
+        const key = String(w.word || '')
+          .trim()
+          .toLowerCase();
+        if (!key || already.has(key) || byKey.has(key)) continue;
+        byKey.set(key, {
+          id: uid('w'),
+          word: String(w.word || '').trim(),
+          phoneticUs: w.phoneticUs || '',
+          phoneticUk: w.phoneticUk || '',
+          phonetic: w.phonetic || '',
+          meaning: w.meaning || '',
+          hard: true,
+          lookupFailed: Boolean(w.lookupFailed),
+          createdAt: new Date().toISOString(),
+        });
+      }
+    }
+    const collected = [...byKey.values()];
+    if (!collected.length) {
+      setStatus(
+        els.exportStatus,
+        already.size
+          ? '没有新的难词可追加（已有词已跳过，原标记保留）'
+          : '还没有标记难词：在预览词条旁点「难」',
+        'muted'
+      );
+      return;
+    }
+    const previousWords = JSON.parse(JSON.stringify(sheet.words));
+    pushUndo({
+      type: 'import-batch',
+      sheetId: sheet.id,
+      previousWords,
+    });
+    sheet.words.push(...collected);
+    noteSheetContentChanged(sheet);
+    renderAll();
+    schedulePersist();
+    setStatus(
+      els.exportStatus,
+      `已追加 ${collected.length} 个难词到「${sheetListTitle(sheet)}」（可撤销）`,
+      'muted'
+    );
   }
 
   function meaningSizeClass(text) {
@@ -1165,11 +2410,13 @@
     syncExportedBadgeUi(current);
 
     els.sheetList.innerHTML = '';
+    rebuildMergeSourceSelect();
     if (!sheets.length) {
       els.sheetList.innerHTML = `<li class="muted" style="font-size:12px;padding:8px">还没有记忆纸，点上方新建</li>`;
       return;
     }
-    sheets.forEach((s) => {
+    const sorted = sortedSheetsForDisplay();
+    sorted.forEach((s) => {
       const li = document.createElement('li');
       const active = s.id === activeSheetId;
       const kind = normalizeKind(s.kind);
@@ -1189,6 +2436,11 @@
     });
   }
 
+  function legendLabels() {
+    const parts = legendPartsFromText(settings.legendText);
+    return { d1: parts[0], d3: parts[1], d5: parts[2] };
+  }
+
   function legendHtml(pageIndex, pageCount) {
     const pageMark =
       pageCount > 1
@@ -1196,16 +2448,15 @@
         : '';
     return `
       <div class="legend">
-        <span class="legend-item"><span class="check-box"></span>第1天</span>
-        <span class="legend-item"><span class="check-box"></span>第3天</span>
-        <span class="legend-item"><span class="check-box"></span>第5天</span>
+        <span class="legend-inline">${renderLegendContentHtml(settings.legendText)}</span>
         ${pageMark}
       </div>
     `;
   }
 
-  function pageHeaderHtml(title, pageIndex, pageCount) {
-    const cont = pageIndex > 0 ? '<span class="title-cont">（续）</span>' : '';
+  function pageHeaderHtml(title, pageIndex, pageCount, opts = {}) {
+    const showCont = opts.showCont !== false;
+    const cont = showCont && pageIndex > 0 ? '<span class="title-cont">（续）</span>' : '';
     return `
       <header class="sheet-header">
         <h1>${escapeHtml(title)}${cont}</h1>
@@ -1214,10 +2465,11 @@
     `;
   }
 
-  function entryHtml(w, index, total, isSpell, meaningMode) {
+  function entryHtml(w, index, total, isSpell, meaningMode, canReorder = true) {
     const size = meaningSizeClass(w.meaning);
     const phonetic = formatPhoneticDisplay(w);
     const hasPhonetic = Boolean(phonetic);
+    const labels = legendLabels();
     const meaningHtml = meaningMode
       ? `<div class="entry-meaning ${size}">${escapeHtml(w.meaning || '')}</div>`
       : `<div class="entry-meaning blank"></div>`;
@@ -1225,22 +2477,40 @@
       ? `<div class="entry-word blank" aria-label="拼写留白"></div>`
       : `<div class="entry-word">${escapeHtml(w.word)}</div>`;
     const failClass = w.lookupFailed ? ' lookup-failed' : '';
-    const titleHint = w.lookupFailed ? '未查到释义，点击修改' : '点击编辑';
+    const hardOn = Boolean(w.hard);
+    const hardClass = hardOn ? ' is-hard' : '';
+    const titleHint = w.lookupFailed
+      ? '未查到释义，点击修改'
+      : hardOn
+        ? '难词 · 点击编辑'
+        : '点击编辑';
+    const hardBtn = `<button type="button" class="reorder-btn hard-flag${
+      hardOn ? ' is-on' : ''
+    }" data-act="hard" data-id="${w.id}" tabindex="-1" title="${
+      hardOn ? '取消难词标记' : '标为难词'
+    }">难</button>`;
+    const reorderHtml = canReorder
+      ? `<div class="entry-reorder no-print" aria-hidden="true">
+              <button type="button" class="reorder-btn" data-act="up" data-id="${w.id}" ${index === 0 ? 'disabled' : ''} tabindex="-1" title="上移">↑</button>
+              <button type="button" class="reorder-btn" data-act="down" data-id="${w.id}" ${index === total - 1 ? 'disabled' : ''} tabindex="-1" title="下移">↓</button>
+              ${hardBtn}
+              <button type="button" class="reorder-btn danger" data-act="del" data-id="${w.id}" tabindex="-1" title="删除">×</button>
+            </div>`
+      : `<div class="entry-reorder no-print" aria-hidden="true">
+              ${hardBtn}
+              <button type="button" class="reorder-btn danger" data-act="del" data-id="${w.id}" tabindex="-1" title="删除">×</button>
+            </div>`;
     return `
-      <article class="entry ${hasPhonetic ? 'has-phonetic' : 'no-phonetic'}${failClass}" data-word-id="${w.id}" title="${escapeAttr(titleHint)}">
+      <article class="entry ${hasPhonetic ? 'has-phonetic' : 'no-phonetic'}${failClass}${hardClass}" data-word-id="${w.id}" title="${escapeAttr(titleHint)}">
         <div class="entry-row">
           ${wordHtml}
           <div class="entry-phonetic${hasPhonetic ? '' : ' is-empty'}">${escapeHtml(phonetic)}</div>
           ${meaningHtml}
           <div class="entry-checks">
-            <div class="entry-reorder no-print" aria-hidden="true">
-              <button type="button" class="reorder-btn" data-act="up" data-id="${w.id}" ${index === 0 ? 'disabled' : ''} tabindex="-1" title="上移">↑</button>
-              <button type="button" class="reorder-btn" data-act="down" data-id="${w.id}" ${index === total - 1 ? 'disabled' : ''} tabindex="-1" title="下移">↓</button>
-              <button type="button" class="reorder-btn danger" data-act="del" data-id="${w.id}" tabindex="-1" title="删除">×</button>
-            </div>
-            <span class="check-box" title="第1天"></span>
-            <span class="check-box" title="第3天"></span>
-            <span class="check-box" title="第5天"></span>
+            ${reorderHtml}
+            <span class="check-box" title="${escapeAttr(labels.d1)}"></span>
+            <span class="check-box" title="${escapeAttr(labels.d3)}"></span>
+            <span class="check-box" title="${escapeAttr(labels.d5)}"></span>
           </div>
         </div>
       </article>
@@ -1380,9 +2650,6 @@
           startFreshPage();
           colsEl.appendChild(art);
           alignPhoneticWordColumns(root);
-          if (columnsOverflow(colsEl)) {
-            // 单条过高也强制放本页，避免死循环
-          }
         }
       } else {
         current.push(w);
@@ -1393,6 +2660,17 @@
     root.remove();
     cleanupMeasureRoots();
     return pages.length ? pages : [words];
+  }
+
+  function updateSheetStatsMeta(wordCount, pageCount) {
+    if (!els.sheetStatsMeta) return;
+    const n = Math.max(0, Number(wordCount) || 0);
+    const p = Math.max(0, Number(pageCount) || 0);
+    if (!n) {
+      els.sheetStatsMeta.textContent = '';
+      return;
+    }
+    els.sheetStatsMeta.textContent = `${n} 词 · 约 ${Math.max(1, p)} 页`;
   }
 
   function updatePageNav() {
@@ -1424,24 +2702,170 @@
     return arr;
   }
 
-  function buildPagedHtml(words, kind, isSpell, meaningMode, title, kindClass, pageClassExtra = '') {
-    if (!words.length) return { html: '', pageCount: 0 };
-    const pages = paginateWords(words, kind, isSpell, meaningMode, title);
-    const total = words.length;
-    let globalIndex = 0;
-    const html = pages
-      .map((pageWords, pageIndex) => {
-        const entries = pageWords
+  let shuffledPdfOrder = null;
+
+  function pdfWordOrder(sheet, shuffle) {
+    if (!shuffle) {
+      shuffledPdfOrder = null;
+      return sortWordsForDisplay(sheet.words, settings.wordSort);
+    }
+    const entries = new Set(sheet.words);
+    if (
+      shuffledPdfOrder?.sheetId !== sheet.id ||
+      shuffledPdfOrder.words.length !== sheet.words.length ||
+      shuffledPdfOrder.words.some((word) => !entries.has(word))
+    ) {
+      shuffledPdfOrder = { sheetId: sheet.id, words: shuffleCopy(sheet.words) };
+    }
+    return shuffledPdfOrder.words;
+  }
+
+  function renderEntriesInColumns(
+    pageWords,
+    total,
+    startIndex,
+    isSpell,
+    meaningMode,
+    canReorder,
+    balanced,
+    colCount
+  ) {
+    if (!balanced) {
+      let globalIndex = startIndex;
+      const entries = pageWords
+        .map((w) => {
+          const item = entryHtml(w, globalIndex, total, isSpell, meaningMode, canReorder);
+          globalIndex += 1;
+          return item;
+        })
+        .join('');
+      return { html: `<div class="sheet-columns">${entries}</div>`, nextIndex: globalIndex };
+    }
+    const cols = splitWordsIntoEqualColumns(pageWords, colCount);
+    let globalIndex = startIndex;
+    const colHtml = cols
+      .map((colWords) => {
+        const inner = colWords
           .map((w) => {
-            const item = entryHtml(w, globalIndex, total, isSpell, meaningMode);
+            const item = entryHtml(w, globalIndex, total, isSpell, meaningMode, canReorder);
             globalIndex += 1;
             return item;
           })
           .join('');
+        return `<div class="sheet-col">${inner}</div>`;
+      })
+      .join('');
+    const columnGap = colCount === 1 ? 0 : colCount >= 3 ? 3.5 : 5;
+    return {
+      html: `<div class="sheet-columns is-balanced" style="--sheet-cols:${colCount};--sheet-col-gap:${columnGap}mm">${colHtml}</div>`,
+      nextIndex: globalIndex,
+    };
+  }
+
+  function paginateBalancedChunks(words, chunkSize, colCount, kindClass, title, blankWords, meaningMode) {
+    const root = document.createElement('div');
+    root.className = 'sheet-measure-root';
+    root.setAttribute('aria-hidden', 'true');
+    // 测量时给份数标签预留空间，避免长标题在实际页面多折一行。
+    root.innerHTML = `<div class="sheet sheet-page${kindClass}">${pageHeaderHtml(
+      `${title} · ${words.length}/${words.length}`, 0, 1, { showCont: false }
+    )}</div>`;
+    document.body.appendChild(root);
+    const page = root.firstElementChild;
+    const fits = (entries) => {
+      page.querySelector('.sheet-columns')?.remove();
+      page.insertAdjacentHTML('beforeend', renderEntriesInColumns(
+        entries, words.length, 0, blankWords, meaningMode, false, true, colCount
+      ).html);
+      const columns = page.lastElementChild;
+      fitColumnsHeight(page, columns);
+      alignPhoneticWordColumns(root);
+      return !columnsOverflow(columns);
+    };
+    const pages = [];
+    try {
+      for (const chunk of chunkWords(words, chunkSize)) {
+        let offset = 0;
+        while (offset < chunk.length) {
+          const remaining = chunk.slice(offset);
+          if (fits(remaining)) {
+            pages.push(remaining);
+            break;
+          }
+          let low = 1;
+          let high = remaining.length - 1;
+          while (low < high) {
+            const mid = Math.ceil((low + high) / 2);
+            if (fits(remaining.slice(0, mid))) low = mid;
+            else high = mid - 1;
+          }
+          pages.push(remaining.slice(0, low));
+          offset += low;
+        }
+      }
+      return pages;
+    } finally {
+      root.remove();
+    }
+  }
+
+  /**
+   * @param {any[]} words
+   * @param {string} kind
+   * @param {boolean} isSpell
+   * @param {boolean} meaningMode
+   * @param {string} title
+   * @param {string} kindClass
+   * @param {string=} pageClassExtra
+   * @param {boolean=} canReorder
+   * @param {{ balanced?: boolean, columnCount?: number, chunkSize?: number, pageOffset?: number, repeatToPageCount?: number }=} layout
+   */
+  function buildPagedHtml(
+    words,
+    kind,
+    isSpell,
+    meaningMode,
+    title,
+    kindClass,
+    pageClassExtra = '',
+    canReorder = true,
+    layout = {}
+  ) {
+    if (!words.length) return { html: '', pageCount: 0 };
+    const balanced = Boolean(layout.balanced);
+    const colCount = clampColumnCount(
+      layout.columnCount != null ? layout.columnCount : settings.columnCount
+    );
+    const chunkSize = clampChunkSize(layout.chunkSize);
+    let pages = balanced && chunkSize > 0
+      ? paginateBalancedChunks(words, chunkSize, colCount, kindClass, title, isSpell, meaningMode)
+      : paginateWords(words, kind, isSpell, meaningMode, title);
+    const requestedPages = normalizePracticePageCount(layout.repeatToPageCount);
+    if (requestedPages) {
+      const sourcePages = pages;
+      pages = Array.from({ length: requestedPages }, (_, i) => sourcePages[i % sourcePages.length]);
+    }
+    const total = words.length;
+    let globalIndex = 0;
+    const html = pages
+      .map((pageWords, pageIndex) => {
+        const chunkLabeled = balanced && chunkSize > 0 && pages.length > 1;
+        const pageTitle = chunkLabeled ? `${title} · ${pageIndex + 1}/${pages.length}` : title;
+        const rendered = renderEntriesInColumns(
+          pageWords,
+          total,
+          globalIndex,
+          isSpell,
+          meaningMode,
+          canReorder,
+          balanced,
+          colCount
+        );
+        globalIndex = rendered.nextIndex;
         return `
-          <div class="sheet sheet-page${kindClass}${pageClassExtra}" data-page="${pageIndex + 1}">
-            ${pageHeaderHtml(title, pageIndex, pages.length)}
-            <div class="sheet-columns">${entries}</div>
+          <div class="sheet sheet-page${kindClass}${pageClassExtra}" data-page="${(layout.pageOffset || 0) + pageIndex + 1}">
+            ${pageHeaderHtml(pageTitle, pageIndex, pages.length, { showCont: !chunkLabeled })}
+            ${rendered.html}
           </div>
         `;
       })
@@ -1455,8 +2879,14 @@
   function renderSheetPreview(opts = {}) {
     const sheet = activeSheet();
     els.sheet.className = 'sheet-stack';
+    if (opts.resetPage) {
+      previewPageIndex = 0;
+      els.sheet.parentElement.scrollTop = 0;
+    }
 
     if (!sheet) {
+      syncWordFilterMeta(0, 0);
+      updateSheetStatsMeta(0, 0);
       els.sheet.innerHTML = `<div class="sheet sheet-page"><div class="empty-sheet">请先新建记忆纸</div></div>`;
       previewPageCount = 1;
       previewPageIndex = 0;
@@ -1466,11 +2896,29 @@
 
     const kind = normalizeKind(sheet.kind);
     const isSpell = kind === 'spell';
+    const blankWords =
+      isSpell ||
+      Boolean(
+        opts.blankWords != null ? opts.blankWords : settings.exportBlankWords
+      );
     const title = sheetPrintTitle(sheet);
     const kindClass = kind !== 'normal' ? ` ${kind}` : '';
-    const words = Array.isArray(opts.words) ? opts.words : sheet.words;
+    const sourceWords = Array.isArray(opts.words) ? opts.words : sheet.words;
+    const sortedSource = Array.isArray(opts.words) ? sourceWords : pdfWordOrder(sheet, settings.exportShuffle);
+    const words = Array.isArray(opts.words)
+      ? sortedSource
+      : filterWordsByQuery(sortedSource, wordFilterQuery);
+    const canReorder =
+      !Array.isArray(opts.words) &&
+      !settings.exportShuffle &&
+      normalizeWordSort(settings.wordSort) === 'manual' &&
+      !String(wordFilterQuery || '').trim();
 
-    if (!words.length) {
+    if (!Array.isArray(opts.words)) {
+      syncWordFilterMeta(words.length, sourceWords.length);
+    }
+
+    if (!words.length && !sourceWords.length) {
       els.sheet.innerHTML = `
         <div class="sheet sheet-page${kindClass}">
           ${pageHeaderHtml(title, 0, 1)}
@@ -1480,21 +2928,71 @@
               <li>输入单词并查询</li>
               <li>勾选释义后加入</li>
             </ol>
+            <div class="empty-sheet-actions no-print">
+              <button type="button" class="btn primary sm" data-act="load-sample">一键导入示例词</button>
+            </div>
           </div>
         </div>
       `;
       previewPageCount = 1;
       previewPageIndex = 0;
+      updateSheetStatsMeta(0, 0);
       updatePageNav();
       return;
     }
 
-    const meaningMode = isSpell || sheet.printMeaning !== false;
-    const practice = buildPagedHtml(words, kind, isSpell, meaningMode, title, kindClass);
+    if (!words.length && sourceWords.length) {
+      els.sheet.innerHTML = `
+        <div class="sheet sheet-page${kindClass}">
+          ${pageHeaderHtml(title, 0, 1)}
+          <div class="empty-sheet">无匹配「${escapeHtml(wordFilterQuery)}」的词条</div>
+        </div>
+      `;
+      previewPageCount = 1;
+      previewPageIndex = 0;
+      updateSheetStatsMeta(sourceWords.length, 0);
+      updatePageNav();
+      return;
+    }
+
+    const meaningMode = blankWords || sheet.printMeaning !== false;
+    const pagination = opts.chunkSize != null ? opts : currentPdfPagination();
+    const layoutOpts = {
+      balanced: Boolean(pagination.balancedColumns),
+      columnCount: pagination.columnCount ?? settings.columnCount,
+      chunkSize: clampChunkSize(pagination.chunkSize),
+    };
+    const practice = buildPagedHtml(
+      words,
+      kind,
+      blankWords,
+      meaningMode,
+      title,
+      kindClass,
+      '',
+      canReorder,
+      layoutOpts
+    );
     let html = practice.html;
     let pageCount = practice.pageCount;
+    const extraPracticePages = normalizePracticePageCount(opts.extraPracticePages ?? settings.exportBlankPracticePages);
+    if (extraPracticePages) {
+      const extra = buildPagedHtml(
+        words,
+        kind,
+        true,
+        true,
+        `${title} · 拼写练习`,
+        kindClass,
+        ' blank-practice-page',
+        false,
+        { ...layoutOpts, repeatToPageCount: extraPracticePages, pageOffset: pageCount }
+      );
+      html += extra.html;
+      pageCount += extra.pageCount;
+    }
 
-    if (opts.includeAnswerPage) {
+    if (opts.includeAnswerPage ?? settings.exportAnswerPage) {
       const answerTitle = `${title} · 答案`;
       const answer = buildPagedHtml(
         words,
@@ -1503,7 +3001,9 @@
         true,
         answerTitle,
         kindClass,
-        ' answer-page'
+        ' answer-page',
+        false,
+        { ...layoutOpts, pageOffset: pageCount }
       );
       html += answer.html;
       pageCount += answer.pageCount;
@@ -1519,6 +3019,7 @@
     });
     alignPhoneticWordColumns(els.sheet);
     requestAnimationFrame(() => alignPhoneticWordColumns(els.sheet));
+    updateSheetStatsMeta(words.length, pageCount);
     if (opts.hideNav) {
       els.pageNav.classList.add('hidden');
     } else {
@@ -1555,6 +3056,7 @@
     if (els.printMeaningToggleLabel) {
       els.printMeaningToggleLabel.textContent = '打印时显示释义';
     }
+    syncCollectHardBtn();
   }
 
   function applyPrintMeaningFromToggle(checked) {
@@ -1609,8 +3111,9 @@
       .slice(0, 3)
       .map((w) => w.word)
       .join('、');
-    const more = failed.length > 3 ? `等 ${failed.length} 个` : `${failed.length} 个`;
-    els.lookupFailBanner.textContent = `未查到：${sample}${failed.length > 3 ? ` ${more}` : `（${more}）`}，点击红色词条可修改`;
+    const suffix =
+      failed.length > 3 ? ` 等 ${failed.length} 个` : failed.length > 1 ? `（${failed.length}）` : '';
+    setStatus(els.lookupFailBanner, `未查到：${sample}${suffix}，点击红色词条可修改`, 'error');
     els.lookupFailBanner.classList.remove('hidden');
   }
 
@@ -1619,37 +3122,68 @@
     syncEditorFromActive();
     renderSheetPreview();
     syncLookupFailBanner();
+    syncDuplicateStatus();
+    syncRetryFailedImportBtn();
+  }
+
+  function clearWordFilterUi() {
+    wordFilterQuery = '';
+    if (els.wordFilterInput) els.wordFilterInput.value = '';
+    syncWordFilterMeta(0, 0);
+  }
+
+  function syncWordFilterMeta(shown, total) {
+    if (!els.wordFilterMeta) return;
+    const q = String(wordFilterQuery || '').trim();
+    if (!q || !total) {
+      els.wordFilterMeta.textContent = '';
+      els.wordFilterMeta.classList.add('hidden');
+      return;
+    }
+    els.wordFilterMeta.textContent = `筛选 ${shown}/${total} · 导出整张纸`;
+    els.wordFilterMeta.classList.remove('hidden');
   }
 
   function switchSheet(id) {
+    if (blockWhileImporting()) return;
     if (!sheets.some((s) => s.id === id)) return;
     activeSheetId = id;
     hideCandidate();
     setDropdownOpen(false);
+    clearWordFilterUi();
     renderAll();
     schedulePersist();
   }
 
   function newSheet(kind) {
+    if (blockWhileImporting()) return;
     const sheet = createSheet(kind);
     sheets.unshift(sheet);
     activeSheetId = sheet.id;
     hideCandidate();
     setDropdownOpen(true);
+    clearWordFilterUi();
     renderAll();
     schedulePersist();
-    if (els.listTitleInput && !els.listTitleInput.disabled) {
-      els.listTitleInput.focus();
-      els.listTitleInput.select();
+    if (els.printTitleInput && !els.printTitleInput.disabled) {
+      els.printTitleInput.focus();
+      els.printTitleInput.select();
     } else {
       els.wordInput.focus();
     }
   }
 
   function deleteSheetById(id) {
+    if (blockWhileImporting()) return;
     const sheet = sheets.find((s) => s.id === id);
     if (!sheet) return;
-    if (!confirm(`确定删除「${sheetListTitle(sheet)}」？此操作不可恢复。`)) return;
+    const idx = sheets.findIndex((s) => s.id === id);
+    pushUndo({
+      type: 'delete-sheet',
+      index: idx,
+      sheet: JSON.parse(JSON.stringify(sheet)),
+      activeSheetId,
+    });
     sheets = sheets.filter((s) => s.id !== id);
     if (activeSheetId === id) {
       activeSheetId = sheets[0] ? sheets[0].id : null;
@@ -1657,6 +3191,7 @@
     }
     renderAll();
     schedulePersist();
+    setStatus(els.exportStatus, `已删除「${sheetListTitle(sheet)}」（可撤销）`, 'muted');
   }
 
   function escapeHtml(s) {
@@ -1671,37 +3206,72 @@
     return escapeHtml(s).replace(/'/g, '&#39;');
   }
 
-  window.__setPrintMode = (on) => {
-    document.body.classList.toggle('print-mode', Boolean(on));
-  };
+  let exportLayoutBackup = null;
 
   window.__prepareExport = (opts = {}) => {
     const sheet = activeSheet();
     if (!sheet) return;
-    const words = opts.shuffle ? shuffleCopy(sheet.words) : sheet.words.slice();
+    const words = pdfWordOrder(sheet, opts.shuffle);
+    const chunkSize = clampChunkSize(opts.chunkSize);
+    const balanced = Boolean(opts.balancedColumns) || chunkSize > 0;
+    const colOverride =
+      opts.columnCount != null && Number.isFinite(Number(opts.columnCount))
+        ? clampColumnCount(opts.columnCount)
+        : null;
+
+    exportLayoutBackup = {
+      columnCount: settings.columnCount,
+    };
+    if (colOverride != null) {
+      settings.columnCount = colOverride;
+      applyPageLayout();
+    }
+
     document.body.classList.add('print-mode');
     renderSheetPreview({
       words,
       includeAnswerPage: Boolean(opts.answerPage),
+      extraPracticePages: normalizePracticePageCount(opts.extraPracticePages),
+      blankWords:
+        opts.blankWords != null
+          ? Boolean(opts.blankWords)
+          : Boolean(settings.exportBlankWords),
       hideNav: true,
+      balancedColumns: balanced,
+      columnCount: colOverride != null ? colOverride : settings.columnCount,
+      chunkSize,
     });
   };
 
   window.__finishExport = () => {
     document.body.classList.remove('print-mode');
+    if (exportLayoutBackup) {
+      settings.columnCount = exportLayoutBackup.columnCount;
+      exportLayoutBackup = null;
+      applyPageLayout();
+    }
     cleanupMeasureRoots();
     renderSheetPreview();
   };
 
   async function exportCurrentPdf() {
+    if (els.exportPdfBtn.disabled) return;
+    closeAllMiniMenus();
     const sheet = activeSheet();
     if (!sheet || !sheet.words.length) {
       setStatus(els.exportStatus, '请先添加单词', 'error');
       return;
     }
     readSettingsFromUi();
+    const pagination = currentPdfPagination();
     els.exportPdfBtn.disabled = true;
-    setStatus(els.exportStatus, '正在导出…', 'muted');
+    setStatus(
+      els.exportStatus,
+      pagination.chunkSize > 0
+        ? `正在按份导出（每份 ${pagination.chunkSize} 词 · ${pagination.columnCount} 列均分）…`
+        : '正在导出…',
+      'muted'
+    );
     try {
       const paper = currentPaper();
       const res = await window.api.exportPdf({
@@ -1712,13 +3282,19 @@
         pageHeightMm: paper.heightMm,
         shuffle: Boolean(settings.exportShuffle),
         answerPage: Boolean(settings.exportAnswerPage),
+        blankWords: Boolean(settings.exportBlankWords),
+        extraPracticePages: settings.exportBlankPracticePages,
+        ...pagination,
+        lastExportDir: settings.lastExportDir || '',
+        exportAskPathEveryTime: settings.exportAskPathEveryTime !== false,
       });
       if (res.canceled) setStatus(els.exportStatus, '已取消', 'muted');
       else if (res.ok) {
         sheet.pdfExported = true;
+        rememberExportPath(res.path);
         renderSheetList();
         schedulePersist();
-        setStatus(els.exportStatus, `已导出：${res.path}`, 'muted');
+        setStatus(els.exportStatus, '导出成功', 'muted');
       } else setStatus(els.exportStatus, `导出失败：${res.error || '未知错误'}`, 'error');
     } catch (err) {
       setStatus(els.exportStatus, `导出失败：${err.message || err}`, 'error');
@@ -1748,10 +3324,13 @@
       return;
     }
     try {
+      const sortedRows = sortWordsForDisplay(sheet.words, settings.wordSort);
       const res = await window.api.exportCsv({
         fileBase: sheetPrintTitle(sheet),
         columns,
-        rows: sheet.words.map((w) => ({
+        lastExportDir: settings.lastExportDir || '',
+        exportAskPathEveryTime: settings.exportAskPathEveryTime !== false,
+        rows: sortedRows.map((w) => ({
           word: w.word || '',
           phoneticUs: w.phoneticUs || w.phonetic || '',
           phoneticUk: w.phoneticUk || '',
@@ -1759,23 +3338,419 @@
         })),
       });
       if (res.canceled) setStatus(els.exportStatus, '已取消', 'muted');
-      else if (res.ok) setStatus(els.exportStatus, `CSV 已导出：${res.path}`, 'muted');
-      else setStatus(els.exportStatus, `导出失败：${res.error || '未知错误'}`, 'error');
+      else if (res.ok) {
+        rememberExportPath(res.path);
+        schedulePersist();
+        setStatus(
+          els.exportStatus,
+          '导出成功',
+          'muted'
+        );
+      } else setStatus(els.exportStatus, `导出失败：${res.error || '未知错误'}`, 'error');
     } catch (err) {
       setStatus(els.exportStatus, `导出失败：${err.message || err}`, 'error');
+    }
+  }
+
+  function normalizeWordSort(value) {
+    const v = String(value || 'manual');
+    if (
+      v === 'word-asc' ||
+      v === 'word-desc' ||
+      v === 'created-asc' ||
+      v === 'created-desc'
+    ) {
+      return v;
+    }
+    return 'manual';
+  }
+
+  function sortWordsForDisplay(words, mode) {
+    const list = Array.isArray(words) ? words.slice() : [];
+    const sortMode = normalizeWordSort(mode);
+    if (sortMode === 'manual' || list.length < 2) return list;
+    const cmpWord = (a, b) =>
+      String(a.word || '')
+        .toLowerCase()
+        .localeCompare(String(b.word || '').toLowerCase(), 'en', { sensitivity: 'base' });
+    const cmpCreated = (a, b) =>
+      String(a.createdAt || '').localeCompare(String(b.createdAt || ''));
+    if (sortMode === 'word-asc') list.sort(cmpWord);
+    else if (sortMode === 'word-desc') list.sort((a, b) => -cmpWord(a, b));
+    else if (sortMode === 'created-asc') list.sort(cmpCreated);
+    else if (sortMode === 'created-desc') list.sort((a, b) => -cmpCreated(a, b));
+    return list;
+  }
+
+  function filterWordsByQuery(words, query) {
+    const q = String(query || '').trim().toLowerCase();
+    if (!q) return words;
+    return words.filter((w) => {
+      const hay = `${w.word || ''} ${w.meaning || ''} ${w.phoneticUs || ''} ${w.phoneticUk || ''}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  function sortedSheetsForDisplay() {
+    const mode = settings.sheetSort || 'manual';
+    if (mode === 'manual') return sheets.slice();
+    const list = sheets.slice();
+    if (mode === 'name') {
+      list.sort((a, b) => sheetListTitle(a).localeCompare(sheetListTitle(b), 'zh'));
+    } else if (mode === 'updated') {
+      list.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+    }
+    return list;
+  }
+
+  function copyActiveSheet() {
+    if (blockWhileImporting()) return;
+    const sheet = activeSheet();
+    if (!sheet) return;
+    const clone = JSON.parse(JSON.stringify(sheet));
+    clone.id = uid('sheet');
+    clone.title = `${sheetListTitle(sheet)} 副本`;
+    clone.printTitle = `${sheetPrintTitle(sheet)} 副本`;
+    clone.pdfExported = false;
+    clone.createdAt = new Date().toISOString();
+    clone.updatedAt = clone.createdAt;
+    sheets.unshift(clone);
+    activeSheetId = clone.id;
+    renderAll();
+    schedulePersist();
+    setStatus(els.exportStatus, `已复制：${clone.title}`, 'muted');
+  }
+
+  function rebuildMergeSourceSelect() {
+    if (!els.mergeSourceSelect) return;
+    const sheet = activeSheet();
+    const prev = els.mergeSourceSelect.value;
+    const others = sheets.filter((s) => !sheet || s.id !== sheet.id);
+    els.mergeSourceSelect.innerHTML = '';
+    const ph = document.createElement('option');
+    ph.value = '';
+    ph.textContent = others.length ? '选择目标…' : '无可合并纸';
+    els.mergeSourceSelect.appendChild(ph);
+    for (const s of others) {
+      const opt = document.createElement('option');
+      opt.value = s.id;
+      opt.textContent = `${sheetListTitle(s)} · ${s.words.length}词`;
+      els.mergeSourceSelect.appendChild(opt);
+    }
+    if (prev && others.some((s) => s.id === prev)) els.mergeSourceSelect.value = prev;
+    els.mergeSourceSelect.disabled = !others.length;
+  }
+
+  /** 把当前纸合并到目标纸，并删除当前纸 */
+  function mergeIntoSheetId(targetId) {
+    if (blockWhileImporting()) return;
+    const sheet = activeSheet();
+    const target = sheets.find((s) => s.id === targetId);
+    if (!sheet || !target || target.id === sheet.id) return;
+    closeAllMiniMenus();
+    const fromTitle = sheetListTitle(sheet);
+    const toTitle = sheetListTitle(target);
+    const removedIndex = sheets.findIndex((s) => s.id === sheet.id);
+    pushUndo({
+      type: 'merge-words',
+      sheetId: target.id,
+      previousWords: JSON.parse(JSON.stringify(target.words)),
+      removedSource: JSON.parse(JSON.stringify(sheet)),
+      removedSourceIndex: removedIndex,
+      previousActiveId: activeSheetId,
+    });
+    const existing = new Set(target.words.map((w) => String(w.word || '').toLowerCase()));
+    let added = 0;
+    for (const w of sheet.words || []) {
+      const key = String(w.word || '').toLowerCase();
+      if (!key || existing.has(key)) continue;
+      target.words.push({
+        ...JSON.parse(JSON.stringify(w)),
+        id: uid('w'),
+        createdAt: new Date().toISOString(),
+      });
+      existing.add(key);
+      added += 1;
+    }
+    sheets = sheets.filter((s) => s.id !== sheet.id);
+    activeSheetId = target.id;
+    noteSheetContentChanged(target);
+    renderAll();
+    schedulePersist();
+    setStatus(
+      els.exportStatus,
+      `已将「${fromTitle}」合并到「${toTitle}」+${added} 词，并删除原纸（可撤销）`,
+      'muted'
+    );
+  }
+
+  function mergeWordsFromOtherSheet() {
+    const sheet = activeSheet();
+    if (!sheet) return;
+    const targetId = els.mergeSourceSelect ? String(els.mergeSourceSelect.value || '') : '';
+    if (!targetId) {
+      const others = sheets.filter((s) => s.id !== sheet.id);
+      if (!others.length) {
+        setStatus(els.exportStatus, '没有可合并的其他记忆纸', 'error');
+        return;
+      }
+      setStatus(els.exportStatus, '请先在「合并到」下拉中选择目标记忆纸', 'error');
+      if (els.mergeSourceSelect) els.mergeSourceSelect.focus();
+      return;
+    }
+    mergeIntoSheetId(targetId);
+  }
+
+  function applyWordSortPermanently() {
+    if (blockWhileImporting()) return;
+    const sheet = activeSheet();
+    if (!sheet || !sheet.words.length) {
+      setStatus(els.exportStatus, '当前没有可排序的词条', 'error');
+      return;
+    }
+    const mode = normalizeWordSort(settings.wordSort);
+    if (mode === 'manual') {
+      setStatus(els.exportStatus, '已是手动顺序，无需固定', 'muted');
+      return;
+    }
+    pushUndo({
+      type: 'reorder-words',
+      sheetId: sheet.id,
+      previousWords: JSON.parse(JSON.stringify(sheet.words)),
+      previousSort: mode,
+    });
+    sheet.words = sortWordsForDisplay(sheet.words, mode);
+    settings.wordSort = 'manual';
+    if (els.wordSortSelect) els.wordSortSelect.value = 'manual';
+    noteSheetContentChanged(sheet);
+    renderAll();
+    schedulePersist();
+    setStatus(els.exportStatus, '已把排序写回词表，并切回手动（可撤销）', 'muted');
+  }
+
+  function yieldToUi() {
+    return new Promise((resolve) => setTimeout(resolve, 0));
+  }
+
+  async function loadSampleWords() {
+    const sample = [
+      'abandon',
+      'aesthetic',
+      'chronic',
+      'significant',
+      'laboratory',
+      'persistent',
+      'elaborate',
+      'fragile',
+    ];
+    // 示例始终自动查词加入，不受「逐一选择释义」影响
+    await runWordImport({
+      rows: sample.map((word) => ({ word })),
+      suggestedTitle: '示例词表',
+      autoMeanings: true,
+    });
+  }
+
+  function performUndo() {
+    if (blockWhileImporting()) return;
+    const entry = undoStack.pop();
+    syncUndoBtn();
+    if (!entry) return;
+    if (entry.type === 'clear-words') {
+      const sheet = sheets.find((s) => s.id === entry.sheetId);
+      if (!sheet) return;
+      sheet.words = entry.words || [];
+      noteSheetContentChanged(sheet);
+      renderAll();
+      schedulePersist();
+      setStatus(els.exportStatus, '已撤销清空', 'muted');
+      return;
+    }
+    if (entry.type === 'remove-words') {
+      const sheet = sheets.find((s) => s.id === entry.sheetId);
+      if (!sheet) return;
+      for (const item of entry.words || []) {
+        const idx = Math.min(Math.max(0, item.index), sheet.words.length);
+        sheet.words.splice(idx, 0, item.word);
+      }
+      noteSheetContentChanged(sheet);
+      renderAll();
+      schedulePersist();
+      setStatus(els.exportStatus, '已撤销删除', 'muted');
+      return;
+    }
+    if (entry.type === 'delete-sheet') {
+      const idx = Math.min(Math.max(0, entry.index), sheets.length);
+      sheets.splice(idx, 0, entry.sheet);
+      activeSheetId = entry.activeSheetId || entry.sheet.id;
+      renderAll();
+      schedulePersist();
+      setStatus(els.exportStatus, '已撤销删纸', 'muted');
+      return;
+    }
+    if (entry.type === 'merge-words' || entry.type === 'reorder-words' || entry.type === 'import-batch') {
+      if (entry.createdSheetId) {
+        sheets = sheets.filter((s) => s.id !== entry.createdSheetId);
+        activeSheetId = entry.previousActiveId || (sheets[0] && sheets[0].id) || null;
+      }
+      const sheet = sheets.find((s) => s.id === entry.sheetId);
+      if (sheet && entry.previousWords) {
+        sheet.words = entry.previousWords;
+        noteSheetContentChanged(sheet);
+      }
+      if (entry.type === 'merge-words' && entry.removedSource) {
+        const idx = Math.min(
+          Math.max(0, entry.removedSourceIndex == null ? sheets.length : entry.removedSourceIndex),
+          sheets.length
+        );
+        sheets.splice(idx, 0, entry.removedSource);
+        activeSheetId =
+          entry.previousActiveId || entry.removedSource.id || activeSheetId;
+      }
+      if (entry.previousSort) {
+        settings.wordSort = normalizeWordSort(entry.previousSort);
+        if (els.wordSortSelect) els.wordSortSelect.value = settings.wordSort;
+      }
+      renderAll();
+      schedulePersist();
+      setStatus(
+        els.exportStatus,
+        entry.type === 'import-batch'
+          ? '已撤销导入'
+          : entry.type === 'merge-words'
+            ? '已撤销合并（已恢复原纸）'
+            : '已撤销排序写回',
+        'muted'
+      );
     }
   }
 
   function setImportButtonsDisabled(disabled) {
     if (els.importFileBtn) els.importFileBtn.disabled = disabled;
     if (els.importClipboardBtn) els.importClipboardBtn.disabled = disabled;
+    if (els.importMenuBtn) els.importMenuBtn.disabled = disabled;
+    if (els.retryFailedImportBtn) els.retryFailedImportBtn.disabled = disabled || !pendingImportReviews.get(activeSheetId)?.length;
+  }
+
+  const importReviewDialog = document.getElementById('importReviewDialog');
+  const importReviewList = document.getElementById('importReviewList');
+  const importReviewSummary = document.getElementById('importReviewSummary');
+  const saveImportReviewBtn = document.getElementById('saveImportReviewBtn');
+
+  function reviewRows() {
+    return pendingImportReviews.get(reviewSheetId) || [];
+  }
+
+  function refreshReviewSummary() {
+    const rows = reviewRows();
+    const sheet = sheets.find((item) => item.id === reviewSheetId);
+    importReviewSummary.textContent = `「${sheetListTitle(sheet)}」还有 ${rows.length} 条待处理。填写释义或重新查词后，可一起加入。`;
+    saveImportReviewBtn.disabled = !rows.some((row) => row.meaning?.trim());
+    syncRetryFailedImportBtn();
+  }
+
+  function renderImportReview() {
+    const rows = reviewRows();
+    importReviewList.replaceChildren();
+    for (const row of rows) {
+      const item = document.createElement('li');
+      item.className = 'import-review-item';
+      item.innerHTML = `
+        <div class="import-review-row">
+          <label for="review-${escapeAttr(row.id)}" class="import-review-word">${escapeHtml(row.word)}</label>
+          <button type="button" class="btn ghost sm" data-action="retry">重试</button>
+          <button type="button" class="btn ghost sm" data-action="skip">跳过</button>
+        </div>
+        <textarea id="review-${escapeAttr(row.id)}" rows="1" placeholder="输入释义"></textarea>
+        <p class="status muted" role="status"></p>`;
+      const input = item.querySelector('textarea');
+      const message = item.querySelector('[role="status"]');
+      const retry = item.querySelector('[data-action="retry"]');
+      input.value = row.meaning || '';
+      input.addEventListener('input', () => {
+        row.meaning = input.value;
+        refreshReviewSummary();
+        schedulePersist();
+      });
+      item.querySelector('[data-action="skip"]').addEventListener('click', () => {
+        const current = reviewRows();
+        current.splice(current.indexOf(row), 1);
+        schedulePersist();
+        renderImportReview();
+      });
+      retry.addEventListener('click', async () => {
+        retry.disabled = true;
+        const previousMeaning = input.value;
+        setStatus(message, '查询中…', 'muted');
+        try {
+          const needEn = Boolean(settings.needEn);
+          const needZh = Boolean(settings.needZh) || !needEn;
+          const result = await lookupForImport(row.word, needEn, needZh);
+          if (!item.isConnected) return;
+          const meaning = result.ok ? buildMeaningFromLookup(result, { needEn, needZh }) : '';
+          if (!meaning) {
+            setStatus(message, result.error || '仍未查到释义，可手动填写', 'error');
+            return;
+          }
+          Object.assign(row, phoneticsFromLookup(result));
+          if (input.value === previousMeaning) row.meaning = input.value = meaning;
+          setStatus(message, input.value === meaning ? '已填入查询结果' : '已保留手动输入', 'muted');
+          refreshReviewSummary();
+          schedulePersist();
+        } catch (err) {
+          setStatus(message, err.message || String(err), 'error');
+        } finally {
+          retry.disabled = false;
+        }
+      });
+      importReviewList.append(item);
+    }
+    refreshReviewSummary();
+    if (!rows.length && importReviewDialog.open) importReviewDialog.close();
+  }
+
+  function openImportReview(sheetId = activeSheetId) {
+    if (!pendingImportReviews.get(sheetId)?.length || importReviewDialog.open) return;
+    reviewSheetId = sheetId;
+    renderImportReview();
+    importReviewDialog.showModal();
+  }
+
+  saveImportReviewBtn.addEventListener('click', () => {
+    const sheet = sheets.find((item) => item.id === reviewSheetId);
+    const rows = reviewRows();
+    const complete = rows.filter((row) => row.meaning?.trim());
+    if (!sheet || !complete.length) return;
+    pushUndo({ type: 'import-batch', sheetId: sheet.id, previousWords: sheet.words.slice() });
+    sheet.words.push(...complete.map((row) => ({ ...row, meaning: row.meaning.trim(), lookupFailed: false })));
+    pendingImportReviews.set(sheet.id, rows.filter((row) => !complete.includes(row)));
+    noteSheetContentChanged(sheet);
+    renderAll();
+    renderImportReview();
+    schedulePersist();
+    setStatus(els.exportStatus, `已加入 ${complete.length} 条处理后的词（可撤销）`, 'muted');
+  });
+
+  function lookupForImport(word, needEn, needZh) {
+    return window.api.lookupWord({
+      word, needEn, needZh,
+      dictSource: settings.dictSource,
+      onlineProvider: settings.onlineProvider,
+      customOnlineApis: settings.customOnlineApis,
+      localDictPath: settings.localDictPath,
+      localDictFallbackOnline: settings.localDictFallbackOnline,
+    });
   }
 
   /**
-   * @param {{ rows: {word:string}[], suggestedTitle?: string, path?: string }} payload
+   * @param {{ rows: {word:string}[], suggestedTitle?: string, path?: string, autoMeanings?: boolean }} payload
    */
   async function runWordImport(payload) {
     if (csvImporting) return;
+    if (els.lookupBtn.disabled) {
+      setStatus(els.exportStatus, '请等当前查词完成后再导入', 'muted');
+      return;
+    }
     const rows = Array.isArray(payload.rows) ? payload.rows : [];
     const words = rows.map((r) => String(r.word || '').trim()).filter(Boolean);
     if (!words.length) {
@@ -1784,19 +3759,27 @@
     }
 
     readSettingsFromUi();
-    const needEn = Boolean(settings.needEn);
-    const needZh = Boolean(settings.needZh);
-    const selectMeanings = Boolean(settings.importSelectMeanings);
+    let needEn = Boolean(settings.needEn);
+    let needZh = Boolean(settings.needZh);
+    // 示例/强制自动：跳过逐一选释义
+    const selectMeanings = payload.autoMeanings ? false : Boolean(settings.importSelectMeanings);
     if (!needEn && !needZh) {
-      setStatus(els.exportStatus, '请至少勾选英汉或英英后再导入', 'error');
-      return;
+      if (payload.autoMeanings) {
+        needZh = true;
+      } else {
+        setStatus(els.exportStatus, '请至少勾选英汉或英英后再导入', 'error');
+        return;
+      }
     }
 
-    const mode = confirm(
-      `将导入 ${words.length} 个词条（音标/释义自动查询）。\n\n确定 = 新建一张记忆纸\n取消 = 追加到当前记忆纸`
-    );
-    let sheet;
-    if (mode) {
+    // 无确认弹窗：按 importMode（追加 / 新建）
+    const importMode = settings.importMode === 'new' ? 'new' : 'append';
+    const previousActiveId = activeSheetId;
+    let createdSheetId = null;
+    let sheet = activeSheet();
+    let previousWords = sheet ? JSON.parse(JSON.stringify(sheet.words)) : [];
+
+    if (importMode === 'new' || !sheet) {
       sheet = createSheet('normal');
       if (payload.suggestedTitle) {
         sheet.title = String(payload.suggestedTitle).slice(0, 80);
@@ -1804,17 +3787,19 @@
       }
       sheets.unshift(sheet);
       activeSheetId = sheet.id;
-    } else {
-      sheet = activeSheet();
-      if (!sheet) {
-        sheet = createSheet('normal');
-        sheets.unshift(sheet);
-        activeSheetId = sheet.id;
-      }
+      createdSheetId = sheet.id;
+      previousWords = [];
+    } else if (!sheet.words.length && payload.suggestedTitle) {
+      const t = String(payload.suggestedTitle).slice(0, 80);
+      if (!String(sheet.title || '').trim()) sheet.title = t;
+      if (!String(sheet.printTitle || '').trim()) sheet.printTitle = t;
     }
 
+    hideCandidate();
     csvImporting = true;
+    importAbortRequested = false;
     setImportButtonsDisabled(true);
+    syncCancelImportBtn();
     if (selectMeanings && els.cancelCandidateBtn) {
       els.cancelCandidateBtn.textContent = '跳过';
     }
@@ -1822,28 +3807,26 @@
     let okCount = 0;
     let failCount = 0;
     let skipCount = 0;
+    let removedFailCount = 0;
     const total = words.length;
+    const failedIds = [];
 
     try {
       for (let i = 0; i < total; i++) {
+        if (importAbortRequested) break;
         const word = words[i];
-        sheet = activeSheet() || sheet;
         setStatus(els.exportStatus, `导入中 ${i + 1}/${total}`, 'muted');
+        if (i > 0 && i % 2 === 0) await yieldToUi();
+        if (importAbortRequested) break;
 
         let lookupRes = null;
         try {
-          lookupRes = await window.api.lookupWord({
-            word,
-            needEn,
-            needZh,
-            dictSource: settings.dictSource,
-            localDictPath: settings.localDictPath,
-            localDictFallbackOnline: settings.localDictFallbackOnline,
-          });
+          lookupRes = await lookupForImport(word, needEn, needZh);
         } catch (err) {
           lookupRes = { ok: false, error: String(err && err.message ? err.message : err) };
         }
 
+        if (importAbortRequested) break;
         const data =
           lookupRes && lookupRes.ok
             ? lookupRes
@@ -1870,13 +3853,17 @@
             lookupOk ? undefined : 'error'
           );
           const choice = await waitForImportChoice();
+          if (importAbortRequested) break;
           if (choice === 'added') {
             const added = sheet.words[sheet.words.length - 1];
-            if (added && String(added.word || '').toLowerCase() === word.toLowerCase()) {
-              added.lookupFailed = !lookupOk && !String(added.meaning || '').trim();
+            const failed = !lookupOk && !String(added.meaning || '').trim();
+            added.lookupFailed = failed;
+            if (failed) {
+              failedIds.push(added.id);
+              failCount += 1;
+            } else {
+              okCount += 1;
             }
-            if (lookupOk) okCount += 1;
-            else failCount += 1;
           } else {
             skipCount += 1;
             hideCandidate();
@@ -1884,39 +3871,83 @@
         } else {
           const phonetics = phoneticsFromLookup(data);
           const meaning = buildMeaningFromLookup(data, { needEn, needZh });
-          sheet.words.push({
+          const failed = !lookupOk || !String(meaning || '').trim();
+          const entry = {
             id: uid('w'),
             word,
             phoneticUs: phonetics.phoneticUs,
             phoneticUk: phonetics.phoneticUk,
             phonetic: '',
             meaning,
-            lookupFailed: !lookupOk || !String(meaning || '').trim(),
+            lookupFailed: failed,
             createdAt: new Date().toISOString(),
-          });
-          if (lookupOk) okCount += 1;
+          };
+          sheet.words.push(entry);
+          if (failed) failedIds.push(entry.id);
+          if (lookupOk && !failed) okCount += 1;
           else failCount += 1;
         }
       }
 
-      noteSheetContentChanged(sheet);
-      if (!selectMeanings) hideCandidate();
+      // 成功词直接入表，待处理的词留到导入完成后集中编辑。
+      if (failedIds.length) {
+        const before = sheet.words.length;
+        const failSet = new Set(failedIds);
+        const removed = sheet.words.filter((w) => failSet.has(w.id));
+        sheet.words = sheet.words.filter((w) => !failSet.has(w.id));
+        removedFailCount = before - sheet.words.length;
+        pendingImportReviews.set(sheet.id, [...(pendingImportReviews.get(sheet.id) || []), ...removed]);
+      }
+
+      hideCandidate();
+      const changed = Boolean(createdSheetId || okCount);
+      if (changed) {
+        noteSheetContentChanged(sheet);
+        pushUndo({
+          type: 'import-batch',
+          sheetId: sheet.id,
+          createdSheetId,
+          previousActiveId,
+          previousWords,
+        });
+      }
       renderAll();
       schedulePersist();
+      syncRetryFailedImportBtn();
 
       const parts = [`成功 ${okCount}`];
-      if (failCount) parts.push(`未查到 ${failCount}`);
+      const previousIds = new Set(previousWords.map((entry) => entry.id));
+      const seenWords = new Set(previousWords.map((entry) => wordKey(entry.word)));
+      let duplicateCount = 0;
+      for (const entry of sheet.words) {
+        if (previousIds.has(entry.id)) continue;
+        const key = wordKey(entry.word);
+        if (seenWords.has(key)) duplicateCount += 1;
+        seenWords.add(key);
+      }
+      if (duplicateCount) parts.push(`已保留重复词 ${duplicateCount} 条`);
+      if (failCount) {
+        parts.push(`待处理 ${removedFailCount} 条`);
+      }
       if (skipCount) parts.push(`跳过 ${skipCount}`);
+      if (importAbortRequested) parts.push('已取消');
+      if (changed) parts.push('可撤销');
+      setStatus(els.lookupStatus, '');
       setStatus(
         els.exportStatus,
         `导入完成：${parts.join(' · ')}${payload.path ? ` · ${payload.path}` : ''}`,
         failCount && !okCount ? 'error' : 'muted'
       );
     } finally {
+      const showReview = removedFailCount > 0 && !importAbortRequested;
       csvImporting = false;
+      importAbortRequested = false;
       importChoiceResolver = null;
       setImportButtonsDisabled(false);
+      syncRetryFailedImportBtn();
+      syncCancelImportBtn();
       if (els.cancelCandidateBtn) els.cancelCandidateBtn.textContent = '取消';
+      if (showReview) openImportReview(sheet.id);
     }
   }
 
@@ -1961,6 +3992,14 @@
     }
   }
 
+  function isEditableTarget(el) {
+    if (!el || !(el instanceof Element)) return false;
+    const tag = el.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+    if (el.isContentEditable) return true;
+    return Boolean(el.closest && el.closest('[contenteditable="true"]'));
+  }
+
   function handleMenuAction(payload) {
     const action = payload && payload.action;
     if (action === 'new-sheet') {
@@ -1977,7 +4016,7 @@
     }
     if (action === 'save') {
       readSettingsFromUi();
-      persist().then(() => setStatus(els.saveStatus, '已保存', 'muted'));
+      persist({ announce: true });
       return;
     }
     if (action === 'export-pdf') {
@@ -1986,6 +4025,18 @@
     }
     if (action === 'export-csv') {
       exportCurrentCsv();
+      return;
+    }
+    if (action === 'app-undo') {
+      if (isEditableTarget(document.activeElement)) {
+        try {
+          document.execCommand('undo');
+        } catch {
+          /* ignore */
+        }
+        return;
+      }
+      performUndo();
       return;
     }
     if (action === 'focus-lookup') {
@@ -2000,11 +4051,23 @@
   }
 
   // events
-  els.newNormalBtn.addEventListener('click', () => newSheet('normal'));
-  els.newHardBtn.addEventListener('click', () => newSheet('hard'));
-  els.newSpellBtn.addEventListener('click', () => newSheet('spell'));
+  if (els.newSheetMenuBtn && els.newSheetMenuPanel) {
+    els.newSheetMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = els.newSheetMenuPanel.classList.contains('hidden');
+      closeAllMiniMenus();
+      setMiniMenuOpen(els.newSheetMenuPanel, els.newSheetMenuBtn, open);
+    });
+  }
+  function onNewSheetKind(kind) {
+    closeAllMiniMenus();
+    newSheet(kind);
+  }
+  if (els.newNormalBtn) els.newNormalBtn.addEventListener('click', () => onNewSheetKind('normal'));
+  if (els.newHardBtn) els.newHardBtn.addEventListener('click', () => onNewSheetKind('hard'));
   els.sheetDropdownBtn.addEventListener('click', (e) => {
     e.stopPropagation();
+    closeAllMiniMenus();
     setDropdownOpen(!els.sheetDropdown.classList.contains('open'));
   });
   els.sheetList.addEventListener('click', (e) => {
@@ -2016,7 +4079,8 @@
       return;
     }
     const item = e.target.closest('.sheet-item');
-    if (!item || item.classList.contains('active')) return;
+    if (!item) return;
+    if (item.classList.contains('active')) return;
     switchSheet(item.dataset.id);
   });
 
@@ -2025,6 +4089,7 @@
     const sheet = activeSheet();
     if (!sheet) return;
     sheet.title = els.listTitleInput.value;
+    sheet.updatedAt = new Date().toISOString();
     refreshSheetNameUi();
     schedulePersist();
   });
@@ -2074,11 +4139,41 @@
   });
   document.addEventListener('click', (e) => {
     if (!els.sheetDropdown.contains(e.target)) setDropdownOpen(false);
+    if (!els.sheetActionsMenu.contains(e.target)) {
+      setMiniMenuOpen(els.sheetActionsPanel, els.sheetActionsBtn, false);
+    }
+    if (els.newSheetMenu && !els.newSheetMenu.contains(e.target)) {
+      setMiniMenuOpen(els.newSheetMenuPanel, els.newSheetMenuBtn, false);
+    }
+    if (els.importMenu && !els.importMenu.contains(e.target)) {
+      setMiniMenuOpen(els.importMenuPanel, els.importMenuBtn, false);
+    }
+    if (!els.pdfOptionsMenu.contains(e.target)) {
+      setMiniMenuOpen(els.pdfOptionsPanel, els.pdfOptionsBtn, false);
+    }
+    if (!els.pdfPresetsMenu.contains(e.target)) {
+      setMiniMenuOpen(els.pdfPresetsPanel, els.pdfPresetsBtn, false);
+      setDailyPresetFieldsOpen(false);
+    }
   });
   document.addEventListener('keydown', (e) => {
+    if (importReviewDialog.open) return;
     if (e.key === 'Escape') {
+      for (const [panel, button] of [
+        [els.sheetActionsPanel, els.sheetActionsBtn],
+        [els.pdfOptionsPanel, els.pdfOptionsBtn],
+        [els.pdfPresetsPanel, els.pdfPresetsBtn],
+      ]) {
+        if (!panel.classList.contains('hidden')) {
+          setMiniMenuOpen(panel, button, false);
+          setDailyPresetFieldsOpen(false);
+          button.focus();
+          return;
+        }
+      }
       setDropdownOpen(false);
-      if (els.settingsDialog && els.settingsDialog.open) closeSettings();
+      closeAllMiniMenus();
+      if (isSettingsOpen()) closeSettings();
       if (els.csvExportDialog && els.csvExportDialog.open) {
         try {
           els.csvExportDialog.close('cancel');
@@ -2129,6 +4224,7 @@
   );
   els.clearZhChoicesBtn.addEventListener('click', clearZhChoices);
   els.addWordBtn.addEventListener('click', addCurrentWord);
+  els.editWord.addEventListener('input', syncDuplicateStatus);
   els.cancelCandidateBtn.addEventListener('click', () => {
     hideCandidate();
     if (resolveImportChoice('skip')) {
@@ -2143,9 +4239,70 @@
   if (els.playUsBtn) els.playUsBtn.addEventListener('click', () => playPronunciation('us'));
   if (els.playUkBtn) els.playUkBtn.addEventListener('click', () => playPronunciation('uk'));
   if (els.openSettingsBtn) els.openSettingsBtn.addEventListener('click', openSettings);
+  if (els.settingsNav) {
+    els.settingsNav.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-settings-tab]');
+      if (!btn) return;
+      setSettingsTab(btn.getAttribute('data-settings-tab'));
+    });
+    els.settingsNav.addEventListener('keydown', (e) => {
+      const tabs = [...els.settingsNav.querySelectorAll('[data-settings-tab]')];
+      if (!tabs.length) return;
+      const idx = tabs.findIndex((t) => t.classList.contains('is-active'));
+      let next = -1;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next < 0) return;
+      e.preventDefault();
+      setSettingsTab(tabs[next].getAttribute('data-settings-tab'));
+      tabs[next].focus();
+    });
+  }
   if (els.settingsDialog) {
     els.settingsDialog.addEventListener('close', () => {
       onSettingsChange(true);
+    });
+  }
+
+  const dataButtons = ['backupDataBtn', 'restoreBackupBtn', 'openDataFolderBtn'].map((id) => document.getElementById(id));
+  const dataSettingsStatus = document.getElementById('dataSettingsStatus');
+
+  for (const [index, action] of ['backupData', 'restoreBackup', 'openDataFolder'].entries()) {
+    dataButtons[index].addEventListener('click', async () => {
+      if (action !== 'openDataFolder' && blockWhileImporting()) {
+        setStatus(dataSettingsStatus, '等导入完成或取消后再备份和恢复。', 'error');
+        return;
+      }
+      const wasAllowed = allowPersist;
+      const restoring = action === 'restoreBackup';
+      dataButtons.forEach((button) => { button.disabled = true; });
+      setStatus(dataSettingsStatus, '');
+      try {
+        if (action !== 'openDataFolder' && !(await window.__flushStore())) {
+          throw new Error('当前数据保存失败，请先解决保存问题');
+        }
+        if (restoring) allowPersist = false;
+        const result = await window.api[action]();
+        if (result.canceled) return;
+        if (!result.ok) throw new Error(result.error || '操作失败');
+        if (restoring) {
+          undoStack = [];
+          hideCandidate();
+          clearWordFilterUi();
+          allowPersist = true;
+          await applyLoadedStore(result.store);
+          setStatus(dataSettingsStatus, `已恢复。恢复前的备份：${result.recoveryPath}`);
+        } else if (action === 'backupData') {
+          setStatus(dataSettingsStatus, `已备份到：${result.path}`);
+        }
+      } catch (err) {
+        setStatus(dataSettingsStatus, err.message || String(err), 'error');
+      } finally {
+        if (restoring && !allowPersist) allowPersist = wasAllowed;
+        dataButtons.forEach((button) => { button.disabled = false; });
+      }
     });
   }
 
@@ -2246,6 +4403,24 @@
   if (els.wordFontSizeInput) {
     els.wordFontSizeInput.addEventListener('change', () => onSettingsChange(true, { affectsPdf: true }));
   }
+  if (els.titleFontSizeInput) {
+    els.titleFontSizeInput.addEventListener('change', () => onSettingsChange(true, { affectsPdf: true }));
+  }
+  if (els.legendFontSizeInput) {
+    els.legendFontSizeInput.addEventListener('change', () => onSettingsChange(true, { affectsPdf: true }));
+  }
+  for (const legendEl of [els.legendTextInput, els.checkBoxSizeInput, els.checkBoxGapInput]) {
+    if (!legendEl) continue;
+    legendEl.addEventListener('change', () => onSettingsChange(true, { affectsPdf: true }));
+    legendEl.addEventListener('input', () => onSettingsChange(true, { affectsPdf: true }));
+  }
+  if (els.resetSettingsDefaultsBtn) {
+    els.resetSettingsDefaultsBtn.addEventListener('click', () => {
+      resetSettingsToDefaults().catch((err) => {
+        setStatus(els.exportStatus, `恢复默认失败：${err.message || err}`, 'error');
+      });
+    });
+  }
   if (els.pageMarginXInput) {
     els.pageMarginXInput.addEventListener('change', () => onSettingsChange(true, { affectsPdf: true }));
   }
@@ -2259,32 +4434,259 @@
   els.sheet.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-act]');
     if (btn) {
+      if (blockWhileImporting()) return;
       const id = btn.getAttribute('data-id');
       const act = btn.getAttribute('data-act');
+      if (act === 'load-sample') {
+        loadSampleWords().catch((err) =>
+          setStatus(els.exportStatus, `示例导入失败：${err.message || err}`, 'error')
+        );
+        return;
+      }
       if (act === 'del') removeWord(id);
       if (act === 'up') moveWord(id, -1);
       if (act === 'down') moveWord(id, 1);
+      if (act === 'hard') toggleHardWord(id);
       return;
     }
     const entry = e.target.closest('.entry[data-word-id]');
-    if (entry) beginEditWord(entry.getAttribute('data-word-id'));
+    if (entry && !blockWhileImporting()) beginEditWord(entry.getAttribute('data-word-id'));
   });
 
   els.clearAllBtn.addEventListener('click', () => {
+    if (blockWhileImporting()) return;
     const sheet = activeSheet();
     if (!sheet || !sheet.words.length) return;
-    if (!confirm('确定清空当前记忆纸的全部词条？')) return;
+    closeAllMiniMenus();
+    pushUndo({
+      type: 'clear-words',
+      sheetId: sheet.id,
+      words: JSON.parse(JSON.stringify(sheet.words)),
+    });
     sheet.words = [];
     noteSheetContentChanged(sheet);
     hideCandidate();
     renderAll();
     schedulePersist();
+    setStatus(els.exportStatus, '已清空（可撤销）', 'muted');
   });
 
   els.exportPdfBtn.addEventListener('click', () => exportCurrentPdf());
+  for (const [panel, button] of [
+    [els.sheetActionsPanel, els.sheetActionsBtn],
+    [els.pdfOptionsPanel, els.pdfOptionsBtn],
+    [els.pdfPresetsPanel, els.pdfPresetsBtn],
+  ]) {
+    button.addEventListener('click', () => {
+      const open = panel.classList.contains('hidden');
+      closeAllMiniMenus();
+      setMiniMenuOpen(panel, button, open);
+    });
+  }
   if (els.exportCsvBtn) els.exportCsvBtn.addEventListener('click', () => exportCurrentCsv());
-  if (els.importFileBtn) els.importFileBtn.addEventListener('click', () => importWordsFromFile());
-  if (els.importClipboardBtn) els.importClipboardBtn.addEventListener('click', () => importWordsFromClipboard());
+  if (els.importMenuBtn && els.importMenuPanel) {
+    els.importMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = els.importMenuPanel.classList.contains('hidden');
+      closeAllMiniMenus();
+      setMiniMenuOpen(els.importMenuPanel, els.importMenuBtn, open);
+    });
+  }
+  if (els.importFileBtn) {
+    els.importFileBtn.addEventListener('click', () => {
+      closeAllMiniMenus();
+      importWordsFromFile();
+    });
+  }
+  if (els.importClipboardBtn) {
+    els.importClipboardBtn.addEventListener('click', () => {
+      closeAllMiniMenus();
+      importWordsFromClipboard();
+    });
+  }
+  if (els.retryFailedImportBtn) {
+    els.retryFailedImportBtn.addEventListener('click', () => openImportReview());
+  }
+  for (const [button, preset] of [
+    [els.presetDefaultBtn, 'default'],
+    [els.presetExamBtn, 'exam'],
+    [els.presetSpellingBtn, 'spelling'],
+  ]) {
+    button.addEventListener('click', () => {
+      applyPrintPreset(preset);
+      setDailyPresetFieldsOpen(false);
+    });
+  }
+  els.presetDailyBtn.addEventListener('click', () => {
+    const open = els.dailyPresetFields.classList.contains('hidden') || settings.printPreset?.name !== 'daily';
+    applyPrintPreset('daily');
+    setDailyPresetFieldsOpen(open);
+  });
+  if (els.collectHardBtn) {
+    els.collectHardBtn.addEventListener('click', () => collectHardWords());
+  }
+  const onChunkExportSettingChange = () => {
+    readSettingsFromUi();
+    const n = clampChunkSize(settings.exportChunkSize);
+    els.exportChunkSizeInput.value = String(n);
+    const c = clampColumnCount(settings.exportChunkColumns || 2);
+    noteLayoutSettingsChanged();
+    renderSheetPreview({ resetPage: true });
+    schedulePersist();
+    if (n > 0) {
+      setStatus(els.exportStatus, `按份导出已开：每份 ${n} 词 · ${c} 列均分留白`, 'muted');
+    } else {
+      setStatus(els.exportStatus, '按份导出已关：导出 PDF 将按整表分页', 'muted');
+    }
+  };
+  if (els.exportChunkSizeInput) {
+    els.exportChunkSizeInput.addEventListener('change', onChunkExportSettingChange);
+  }
+  if (els.exportChunkColsSelect) {
+    els.exportChunkColsSelect.addEventListener('change', onChunkExportSettingChange);
+  }
+  if (els.cancelImportBtn) {
+    els.cancelImportBtn.addEventListener('click', () => {
+      if (!csvImporting) return;
+      importAbortRequested = true;
+      if (importChoiceResolver) resolveImportChoice('skip');
+      setStatus(els.exportStatus, '正在取消导入…', 'muted');
+    });
+  }
+  if (els.undoBtn) els.undoBtn.addEventListener('click', () => performUndo());
+  if (els.chooseExportDirBtn) {
+    els.chooseExportDirBtn.addEventListener('click', async () => {
+      try {
+        const res = await window.api.chooseExportDir();
+        if (!res || res.canceled) return;
+        if (!res.ok) {
+          setStatus(els.exportStatus, res.error || '选择目录失败', 'error');
+          return;
+        }
+        settings.lastExportDir = String(res.path || '').trim();
+        if (els.defaultExportDirInput) els.defaultExportDirInput.value = settings.lastExportDir;
+        schedulePersist();
+        setStatus(els.exportStatus, '已设置默认导出目录', 'muted');
+      } catch (err) {
+        setStatus(els.exportStatus, `选择目录失败：${err.message || err}`, 'error');
+      }
+    });
+  }
+  if (els.defaultExportDirInput) {
+    els.defaultExportDirInput.addEventListener('change', () => {
+      readSettingsFromUi();
+      schedulePersist();
+    });
+  }
+  if (els.exportAskPathToggle) {
+    els.exportAskPathToggle.addEventListener('change', () => {
+      readSettingsFromUi();
+      schedulePersist();
+    });
+  }
+  if (els.copySheetBtn) els.copySheetBtn.addEventListener('click', () => {
+    closeAllMiniMenus();
+    copyActiveSheet();
+  });
+  if (els.mergeSheetBtn) {
+    els.mergeSheetBtn.addEventListener('click', () => mergeWordsFromOtherSheet());
+  }
+  if (els.sheetSortSelect) {
+    els.sheetSortSelect.addEventListener('change', () => {
+      readSettingsFromUi();
+      renderSheetList();
+      schedulePersist();
+    });
+  }
+  if (els.wordFilterInput) {
+    els.wordFilterInput.addEventListener('input', () => {
+      wordFilterQuery = String(els.wordFilterInput.value || '');
+      renderSheetPreview();
+    });
+  }
+  if (els.wordSortSelect) {
+    els.wordSortSelect.addEventListener('change', () => {
+      readSettingsFromUi();
+      syncApplyWordSortBtn();
+      renderSheetPreview();
+      schedulePersist();
+      const mode = normalizeWordSort(settings.wordSort);
+      if (mode === 'manual') {
+        setStatus(els.exportStatus, '已恢复手动顺序（可用 ↑↓ 调整）', 'muted');
+      } else {
+        setStatus(els.exportStatus, '已按所选规则排序预览与导出（不改底层手动顺序）', 'muted');
+      }
+    });
+  }
+  if (els.applyWordSortBtn) {
+    els.applyWordSortBtn.addEventListener('click', () => {
+      closeAllMiniMenus();
+      applyWordSortPermanently();
+    });
+  }
+  function syncImportModeSelects(value) {
+    const v = value === 'new' ? 'new' : 'append';
+    settings.importMode = v;
+    if (els.importModeSelect) els.importModeSelect.value = v;
+    if (els.importModeSelectSettings) els.importModeSelectSettings.value = v;
+  }
+  if (els.importModeSelect) {
+    els.importModeSelect.addEventListener('change', () => {
+      syncImportModeSelects(els.importModeSelect.value);
+      schedulePersist();
+    });
+  }
+  if (els.importModeSelectSettings) {
+    els.importModeSelectSettings.addEventListener('change', () => {
+      syncImportModeSelects(els.importModeSelectSettings.value);
+      schedulePersist();
+    });
+  }
+  function filterSettingsByQuery(query) {
+    const q = String(query || '').trim().toLowerCase();
+    const panels = els.settingsDialog
+      ? [...els.settingsDialog.querySelectorAll('[data-settings-panel]')]
+      : [];
+    const navBtns = els.settingsNav
+      ? [...els.settingsNav.querySelectorAll('[data-settings-tab]')]
+      : [];
+    panels.forEach((panel) => {
+      panel.querySelectorAll('.is-search-hit').forEach((el) => el.classList.remove('is-search-hit'));
+    });
+    if (!q) {
+      navBtns.forEach((b) => b.classList.remove('is-dimmed'));
+      setSettingsTab(activeSettingsTab || 'display');
+      return;
+    }
+    let firstHit = null;
+    for (const panel of panels) {
+      const tab = panel.getAttribute('data-settings-panel');
+      const fields = [...panel.querySelectorAll('.settings-field, .toggle, .settings-hint, .settings-empty')];
+      let hit = false;
+      for (const field of fields) {
+        const text = String(field.textContent || '').toLowerCase();
+        if (text.includes(q)) {
+          hit = true;
+          field.classList.add('is-search-hit');
+        }
+      }
+      const titleEl = panel.querySelector('.settings-panel-title');
+      const title = String((titleEl && titleEl.textContent) || '').toLowerCase();
+      if (title.includes(q)) hit = true;
+      const nav = navBtns.find((b) => b.getAttribute('data-settings-tab') === tab);
+      if (nav) nav.classList.toggle('is-dimmed', !hit);
+      if (hit && !firstHit) firstHit = tab;
+    }
+    if (firstHit) setSettingsTab(firstHit);
+  }
+  if (els.settingsSearchInput) {
+    els.settingsSearchInput.addEventListener('input', () => {
+      filterSettingsByQuery(els.settingsSearchInput.value);
+    });
+  }
+  const openEcdict = () => window.api.openExternal('https://github.com/skywind3000/ECDICT');
+  if (els.openEcdictBtn) els.openEcdictBtn.addEventListener('click', openEcdict);
+  if (els.openEcdictBtn2) els.openEcdictBtn2.addEventListener('click', openEcdict);
   if (els.importSelectMeaningsToggle) {
     els.importSelectMeaningsToggle.addEventListener('change', () => onSettingsChange(false));
   }
@@ -2294,6 +4696,130 @@
       syncLocalDictFieldsVisibility();
       readSettingsFromUi();
       schedulePersist();
+    });
+  }
+  if (els.onlineProviderSelect) {
+    els.onlineProviderSelect.addEventListener('change', () => {
+      if (els.onlineProviderSelect.value === '__add_custom__') {
+        els.onlineProviderSelect.value = normalizeOnlineProvider(settings.onlineProvider);
+        syncCustomApiPanelVisibility(true);
+        if (els.customApiNameInput) els.customApiNameInput.focus();
+        return;
+      }
+      syncCustomApiPanelVisibility(false);
+      readSettingsFromUi();
+      schedulePersist();
+    });
+  }
+  if (els.cancelCustomApiBtn) {
+    els.cancelCustomApiBtn.addEventListener('click', () => syncCustomApiPanelVisibility(false));
+  }
+  if (els.addCustomApiBtn) {
+    els.addCustomApiBtn.addEventListener('click', () => {
+      const name = String((els.customApiNameInput && els.customApiNameInput.value) || '').trim();
+      const urlTemplate = String((els.customApiUrlInput && els.customApiUrlInput.value) || '').trim();
+      if (!urlTemplate) {
+        setStatus(els.exportStatus, '请填写 URL 模板', 'error');
+        return;
+      }
+      if (!/\{word\}/i.test(urlTemplate)) {
+        setStatus(els.exportStatus, 'URL 模板须包含 {word}', 'error');
+        return;
+      }
+      try {
+        const probe = urlTemplate.replace(/\{word\}/gi, 'test');
+        const u = new URL(probe);
+        if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error('bad protocol');
+      } catch {
+        setStatus(els.exportStatus, 'URL 无效，需为 http(s) 且含 {word}', 'error');
+        return;
+      }
+      const api = {
+        id: uid('api'),
+        name: name || '自定义接口',
+        urlTemplate,
+      };
+      settings.customOnlineApis = normalizeCustomOnlineApis([...(settings.customOnlineApis || []), api]);
+      settings.onlineProvider = `custom:${api.id}`;
+      rebuildOnlineProviderSelect(settings.onlineProvider);
+      renderCustomOnlineApiList();
+      syncCustomApiPanelVisibility(false);
+      readSettingsFromUi();
+      schedulePersist();
+      setStatus(els.exportStatus, `已添加：${api.name}`);
+    });
+  }
+  if (els.customOnlineApiList) {
+    els.customOnlineApiList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove-api]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-remove-api');
+      const key = `custom:${id}`;
+      const target = normalizeCustomOnlineApis(settings.customOnlineApis).find((a) => a.id === id);
+      if (!target) return;
+      settings.customOnlineApis = normalizeCustomOnlineApis(settings.customOnlineApis).filter(
+        (a) => a.id !== id
+      );
+      if (settings.onlineProvider === key) settings.onlineProvider = 'auto';
+      rebuildOnlineProviderSelect();
+      renderCustomOnlineApiList();
+      readSettingsFromUi();
+      schedulePersist();
+      setStatus(els.exportStatus, `已移除：${target.name}`);
+    });
+  }
+  setupSettingsDialogDrag();
+  for (const fontEl of [els.titleFontSelect, els.wordFontSelect, els.meaningFontSelect]) {
+    if (!fontEl) continue;
+    fontEl.addEventListener('change', () => onSettingsChange(true, { affectsPdf: true }));
+  }
+  if (els.importCustomFontBtn) {
+    els.importCustomFontBtn.addEventListener('click', async () => {
+      try {
+        const res = await window.api.importCustomFont();
+        if (!res || res.canceled) return;
+        if (!res.ok || !res.font) {
+          setStatus(els.exportStatus, res.error || '导入字体失败', 'error');
+          return;
+        }
+        const next = normalizeCustomFonts([...(settings.customFonts || []), res.font]);
+        settings.customFonts = next;
+        await syncCustomFontsFromSettings();
+        // 导入后默认切到单词字体，方便立刻预览
+        const key = customFontKey(res.font.id);
+        if (els.wordFontSelect) els.wordFontSelect.value = key;
+        settings.wordFontFamily = normalizeFontFamily(key);
+        applyPageLayout();
+        renderAll();
+        schedulePersist();
+        setStatus(els.exportStatus, `已导入字体：${res.font.family}`);
+      } catch (err) {
+        setStatus(els.exportStatus, `导入字体失败：${err.message || err}`, 'error');
+      }
+    });
+  }
+  if (els.customFontList) {
+    els.customFontList.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-remove-font]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-remove-font');
+      const target = (settings.customFonts || []).find((f) => f.id === id);
+      if (!target) return;
+      try {
+        await window.api.removeCustomFont({ fileName: target.fileName });
+      } catch {
+        // 文件删不掉也从设置里拿掉
+      }
+      const key = customFontKey(id);
+      settings.customFonts = normalizeCustomFonts(settings.customFonts).filter((f) => f.id !== id);
+      for (const field of ['titleFontFamily', 'wordFontFamily', 'meaningFontFamily']) {
+        if (settings[field] === key) settings[field] = 'default';
+      }
+      await syncCustomFontsFromSettings();
+      applyPageLayout();
+      renderAll();
+      schedulePersist();
+      setStatus(els.exportStatus, `已移除字体：${target.family}`);
     });
   }
   if (els.chooseLocalDictBtn) {
@@ -2322,9 +4848,31 @@
     readSettingsFromUi();
     schedulePersist();
   };
-  if (els.exportShuffleToggle) els.exportShuffleToggle.addEventListener('change', onExportOptChange);
+  const onBlankWordsChange = () => {
+    readSettingsFromUi();
+    renderSheetPreview();
+    noteLayoutSettingsChanged();
+    schedulePersist();
+  };
+  if (els.exportShuffleToggle) {
+    els.exportShuffleToggle.addEventListener('change', onBlankWordsChange);
+  }
   if (els.exportAnswerPageToggle) {
-    els.exportAnswerPageToggle.addEventListener('change', onExportOptChange);
+    els.exportAnswerPageToggle.addEventListener('change', onBlankWordsChange);
+  }
+  if (els.exportBlankWordsToggle) {
+    els.exportBlankWordsToggle.addEventListener('change', () => {
+      onBlankWordsChange();
+      setStatus(els.exportStatus, settings.exportBlankWords ? '主稿单词已设为留白' : '主稿已恢复显示单词', 'muted');
+    });
+  }
+  for (const input of [els.exportBlankPracticePagesInput, els.settingsBlankPracticePagesInput]) {
+    input.addEventListener('change', () => {
+      syncPracticePageInputs(normalizePracticePageCount(input.value));
+      onBlankWordsChange();
+      const count = settings.exportBlankPracticePages;
+      setStatus(els.exportStatus, count ? `将附加 ${count} 页空白单词练习` : '已关闭附加空白单词页', 'muted');
+    });
   }
   [
     els.exportCsvWordToggle,
@@ -2348,9 +4896,20 @@
     const rawSheets = Array.isArray(store.sheets) ? store.sheets : [];
     const needsMigrate = rawSheets.some((s) => s && typeof s.printTitle !== 'string');
     sheets = rawSheets.map((s) => normalizeSheet(s));
+    pendingImportReviews.clear();
+    for (const pair of store.pendingImports || []) {
+      if (!Array.isArray(pair) || !sheets.some((sheet) => sheet.id === pair[0]) || !Array.isArray(pair[1])) continue;
+      pendingImportReviews.set(pair[0], pair[1].filter((row) => row && typeof row.id === 'string' && typeof row.word === 'string'));
+    }
     activeSheetId = store.activeSheetId || (sheets[0] && sheets[0].id) || null;
     settings = { ...settings, ...(store.settings || {}) };
+    if (!Object.hasOwn(store.settings || {}, 'printPreset')) {
+      settings.printPreset = detectLegacyPrintPreset(store.settings);
+    }
+    migrateLegendSettings(settings);
     applySettingsToUi();
+    syncUndoBtn();
+    await syncCustomFontsFromSettings();
     if (!sheets.length) {
       const first = createSheet('normal');
       sheets = [first];
@@ -2388,11 +4947,15 @@
       } else {
         allowPersist = true;
         await applyLoadedStore(store || emptyClientStore());
-        const t = store && store.updatedAt ? new Date(store.updatedAt).toLocaleString() : '';
-        setStatus(els.saveStatus, t ? `已加载 · ${t}` : '就绪', 'muted');
+        // 启动不刷「已加载 · 时间」，避免占状态行
+        if (els.saveStatus) {
+          els.saveStatus.textContent = '';
+          els.saveStatus.classList.remove('error');
+          els.saveStatus.classList.add('muted');
+        }
       }
     } catch (err) {
-      allowPersist = true;
+      allowPersist = false;
       setStatus(els.saveStatus, `加载失败：${err.message || err}`, 'error');
       const first = createSheet('normal');
       sheets = [first];
@@ -2401,6 +4964,48 @@
       renderAll();
     }
     els.wordInput.focus();
+    maybeShowWelcome();
+  }
+
+  function markOnboardingDone() {
+    settings.onboardingDone = true;
+    schedulePersist();
+  }
+
+  function closeWelcome() {
+    if (!els.welcomeDialog) return;
+    try {
+      if (els.welcomeDialog.open) els.welcomeDialog.close();
+    } catch {
+      els.welcomeDialog.removeAttribute('open');
+    }
+  }
+
+  function maybeShowWelcome() {
+    if (!els.welcomeDialog || settings.onboardingDone) return;
+    try {
+      els.welcomeDialog.showModal();
+    } catch {
+      els.welcomeDialog.setAttribute('open', '');
+    }
+  }
+
+  if (els.welcomeSampleBtn) {
+    els.welcomeSampleBtn.addEventListener('click', () => {
+      markOnboardingDone();
+      closeWelcome();
+      loadSampleWords().catch((err) =>
+        setStatus(els.exportStatus, `示例导入失败：${err.message || err}`, 'error')
+      );
+    });
+  }
+  if (els.welcomeDialog) {
+    els.welcomeDialog.addEventListener('close', () => {
+      if (!settings.onboardingDone) markOnboardingDone();
+    });
+  }
+  if (els.welcomeStartBtn) {
+    els.welcomeStartBtn.addEventListener('click', () => markOnboardingDone());
   }
 
   function emptyClientStore() {

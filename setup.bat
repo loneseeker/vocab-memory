@@ -4,25 +4,7 @@ setlocal EnableExtensions
 cd /d "%~dp0"
 
 set "MARKER=%~dp0.setup-ok"
-set "ELECTRON=%~dp0node_modules\electron\dist\electron.exe"
 set "FORCE=%~1"
-
-if /I "%FORCE%"=="--force" goto :do_setup
-
-if exist "%MARKER%" if exist "%ELECTRON%" (
-  exit /b 0
-)
-
-if exist "%MARKER%" if not exist "%ELECTRON%" (
-  echo [配置] 检测到依赖缺失，将重新配置…
-  del /f /q "%MARKER%" >nul 2>&1
-)
-
-:do_setup
-echo ========================================
-echo   单词记忆纸 · 一键配置
-echo ========================================
-echo.
 
 where node >nul 2>&1
 if errorlevel 1 (
@@ -39,6 +21,15 @@ if errorlevel 1 (
   exit /b 1
 )
 
+if /I not "%FORCE%"=="--force" if exist "%MARKER%" (
+  node -e "require.resolve('electron')" >nul 2>&1
+  if not errorlevel 1 goto :check_electron
+)
+
+echo ========================================
+echo   单词记忆纸 · 一键配置
+echo ========================================
+echo.
 echo [1/2] 安装依赖（首次可能需要几分钟）…
 call npm install
 if errorlevel 1 (
@@ -48,21 +39,23 @@ if errorlevel 1 (
   exit /b 1
 )
 
-if not exist "%ELECTRON%" (
+:check_electron
+REM Electron 45 会在首次解析模块路径时下载运行文件。
+node -e "require('node:fs').accessSync(require('electron'))"
+if errorlevel 1 (
   echo.
-  echo [错误] 未找到 Electron 可执行文件：
-  echo   %ELECTRON%
-  echo 请运行：setup.bat --force
+  echo [错误] Electron 运行文件不可用。请检查上方信息及 GitHub 下载连接，然后重新启动。
   if exist "%MARKER%" del /f /q "%MARKER%" >nul 2>&1
   exit /b 1
 )
+
+if /I not "%FORCE%"=="--force" if exist "%MARKER%" exit /b 0
 
 if not exist "%~dp0data" mkdir "%~dp0data" >nul 2>&1
 
 > "%MARKER%" (
   echo setup=ok
   echo time=%DATE% %TIME%
-  echo electron=node_modules\electron\dist\electron.exe
 )
 
 echo.

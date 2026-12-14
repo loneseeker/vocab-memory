@@ -1,6 +1,6 @@
 'use strict';
 
-const HEADER_CELLS = new Set([
+const WORD_HEADERS = new Set([
   'word',
   'words',
   '单词',
@@ -8,6 +8,10 @@ const HEADER_CELLS = new Set([
   '词汇',
   'vocabulary',
   'lemma',
+]);
+
+const HEADER_CELLS = new Set([
+  ...WORD_HEADERS,
   'phonetic',
   'phoneticus',
   'phoneticuk',
@@ -20,7 +24,7 @@ const HEADER_CELLS = new Set([
   '音标',
 ]);
 
-function parseCsvishLine(line) {
+function parseCsvishLine(line, delimiter = '') {
   const cells = [];
   let cur = '';
   let inQuotes = false;
@@ -35,7 +39,7 @@ function parseCsvishLine(line) {
       } else cur += ch;
     } else if (ch === '"') {
       inQuotes = true;
-    } else if (ch === ',' || ch === '\t' || ch === ';' || ch === '|' || ch === '\uFF0C' || ch === '\u3001') {
+    } else if (delimiter ? ch === delimiter : /[,\t;|\uFF0C\u3001]/.test(ch)) {
       cells.push(cur);
       cur = '';
     } else {
@@ -43,12 +47,12 @@ function parseCsvishLine(line) {
     }
   }
   cells.push(cur);
-  return cells.map((c) => c.trim()).filter(Boolean);
+  return cells.map((c) => c.trim());
 }
 
 function splitLooseCells(line) {
   if (/[\t,;|]/.test(line) || /[\uFF0C\u3001]/.test(line)) {
-    return parseCsvishLine(line);
+    return parseCsvishLine(line).filter(Boolean);
   }
   // 多空格分列；否则整行当作一个词组
   if (/\s{2,}/.test(line)) {
@@ -60,7 +64,6 @@ function splitLooseCells(line) {
 function looksLikeWordToken(cell) {
   const t = String(cell || '').trim();
   if (!t || t.length > 80) return false;
-  if (HEADER_CELLS.has(t.toLowerCase())) return false;
   // 需含拉丁字母；允许连字符、撇号、空格（词组）
   if (!/[A-Za-z]/.test(t)) return false;
   if (/^https?:\/\//i.test(t)) return false;
@@ -76,24 +79,35 @@ function extractWordsFromText(text) {
   const raw = String(text || '').replace(/^\uFEFF/, '');
   if (!raw.trim()) return [];
 
-  const lines = raw.split(/\r?\n/);
+  const lines = raw.trimStart().split(/\r\n|\n|\r/);
+  const header = lines[0];
+  const delimiter = [',', '\t', ';', '|', '，', '、'].find((candidate) => {
+    const cells = parseCsvishLine(header, candidate);
+    return cells.length > 1 && cells.filter((cell) => WORD_HEADERS.has(cell.toLowerCase())).length === 1;
+  });
+  const wordColumn = delimiter
+    ? parseCsvishLine(header, delimiter).findIndex((cell) => WORD_HEADERS.has(cell.toLowerCase()))
+    : -1;
   const out = [];
-  const seen = new Set();
 
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line) continue;
-    const cells = splitLooseCells(line);
+  for (let i = wordColumn >= 0 ? 1 : 0; i < lines.length; i++) {
+    let line = lines[i];
+    if (!line.trim()) continue;
+    if (delimiter) {
+      let openQuote = false;
+      do {
+        openQuote = openQuote !== ((lines[i].match(/"/g) || []).length % 2 === 1);
+        if (!openQuote || i + 1 >= lines.length) break;
+        line += `\n${lines[++i]}`;
+      } while (true);
+    }
+    const cells = delimiter ? [parseCsvishLine(line, delimiter)[wordColumn]] : splitLooseCells(line);
     if (!cells.length) continue;
 
-    // 跳过纯表头行
-    if (cells.every((c) => HEADER_CELLS.has(c.toLowerCase()))) continue;
+    if (!delimiter && i === 0 && lines.length > 1 && cells.every((c) => HEADER_CELLS.has(c.toLowerCase()))) continue;
 
     for (const cell of cells) {
       if (!looksLikeWordToken(cell)) continue;
-      const key = cell.toLowerCase();
-      if (seen.has(key)) continue;
-      seen.add(key);
       out.push(cell);
     }
   }
