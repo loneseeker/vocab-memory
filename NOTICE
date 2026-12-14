@@ -1,0 +1,14 @@
+单词记忆纸 (vocab-memory)
+Copyright (c) 2026 PZH and contributors
+
+This product is licensed under the MIT License. See LICENSE.
+
+Third-party components (non-exhaustive):
+
+- Electron — https://www.electronjs.org/ (Electron license / Chromium / Node.js)
+- sql.js — https://github.com/sql-js/sql.js (MIT)
+- JSZip — https://github.com/Stuk/jszip (MIT / GPLv3 dual; used under MIT terms)
+- Free Dictionary API — https://dictionaryapi.dev/ (third-party online service)
+- Youdao dict public endpoints — https://www.youdao.com/ (third-party online service)
+- ECDICT (optional local dictionary data, not shipped) — https://github.com/skywind3000/ECDICT
+  Users must comply with ECDICT’s own license when downloading/using its data files.

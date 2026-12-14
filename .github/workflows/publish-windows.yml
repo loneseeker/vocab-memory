@@ -1,0 +1,77 @@
+name: Publish verified Windows build
+
+on:
+  workflow_dispatch:
+    inputs:
+      run-id:
+        description: Successful Windows checks run ID
+        required: true
+        type: string
+      version:
+        description: Release version without the v prefix
+        required: true
+        type: string
+      notes:
+        description: Release notes in Markdown
+        required: false
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ inputs.run-id }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Verify the selected build
+        id: verified
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          sha=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID" |
+            jq -er --arg repo "$GH_REPO" '
+              select(.head_repository.full_name == $repo and .head_branch == "master" and
+                .event == "workflow_dispatch" and .conclusion == "success" and
+                .path == ".github/workflows/windows-checks.yml") | .head_sha')
+          version=$(gh api "repos/$GH_REPO/contents/package.json?ref=$sha" --jq .content |
+            base64 --decode | jq -er .version)
+          [[ "$version" == "$VERSION" ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-release-candidate
+          path: verified-build
+          run-id: ${{ inputs.run-id }}
+          github-token: ${{ github.token }}
+
+      - name: Package and publish
+        shell: bash
+        env:
+          BUILD_SHA: ${{ steps.verified.outputs.sha }}
+          RELEASE_NOTES: ${{ inputs.notes }}
+        run: |
+          set -euo pipefail
+          portable=$(find verified-build -type d -name '单词记忆纸-便携版' -print -quit)
+          installer=$(find verified-build -type f -name "*-Setup-$VERSION.exe" -print -quit)
+          [[ -n "$portable" && -n "$installer" ]]
+          [[ -f "$portable/单词记忆纸.exe" && ! -e "$portable/data/words.json" ]]
+          jq -e '.sheets | length == 0' "$portable/resources/data/words.json" > /dev/null
+          mkdir assets
+          stem="VocabMemory-$VERSION-Windows-x64"
+          cp "$installer" "assets/$stem-Setup.exe"
+          (cd "$(dirname "$portable")" && zip -q -r "$GITHUB_WORKSPACE/assets/$stem-portable.zip" "$(basename "$portable")")
+          (cd assets && sha256sum "$stem-Setup.exe" "$stem-portable.zip" > SHA256SUMS.txt)
+          printf '%s\n' "${RELEASE_NOTES:-Windows x64 版单词记忆纸。便携版请先完整解压。}" > release-notes.md
+          gh release create "v$VERSION" assets/* --target "$BUILD_SHA" \
+            --title "单词记忆纸 $VERSION" --notes-file release-notes.md

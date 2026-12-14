@@ -1,0 +1,94 @@
+{
+  "name": "vocab-memory",
+  "version": "1.1.0",
+  "description": "可打印的单词记忆纸：查词、排版、PDF 导出",
+  "main": "src/main.js",
+  "author": "PZH",
+  "license": "MIT",
+  "homepage": "https://github.com/loneseeker/vocab-memory#readme",
+  "bugs": {
+    "url": "https://github.com/loneseeker/vocab-memory/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/loneseeker/vocab-memory.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "smoke": "node scripts/smoke-check.js",
+    "test:electron": "electron scripts/electron-regression.cjs",
+    "dist": "electron-builder --win && node scripts/finalize-dist.js",
+    "dist:portable": "electron-builder --win dir && node scripts/finalize-dist.js",
+    "dist:setup": "electron-builder --win nsis && node scripts/finalize-dist.js",
+    "screenshot": "node scripts/capture-screenshot.js"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.vocab.memory",
+    "productName": "单词记忆纸",
+    "copyright": "Copyright © 2026 PZH",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "NOTICE",
+      "LICENSE"
+    ],
+    "asarUnpack": [
+      "**/node_modules/sql.js/dist/*.wasm"
+    ],
+    "extraResources": [
+      {
+        "from": "build/data",
+        "to": "data",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "单词记忆纸",
+      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "installerLanguages": [
+        "zh_CN",
+        "en_US"
+      ],
+      "language": "2052"
+    }
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "sql.js": "^1.17.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "sheets": [],
+  "activeSheetId": null,
+  "settings": {
+    "needZh": true,
+    "needEn": false,
+    "useUs": true,
+    "useUk": false,
+    "markAccent": true,
+    "phoneticLeft": true,
+    "defaultMeaningCount": 1,
+    "paperSize": "A4",
+    "columnCount": 2,
+    "customPaperWidthMm": 210,
+    "customPaperHeightMm": 297,
+    "wordFontSizePt": 9.5,
+    "pageMarginXMm": 8,
+    "pageMarginYMm": 10
+  },
+  "updatedAt": null
+}
